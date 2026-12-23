@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L05 · 구도와 세로 화면 | 유튜브·쇼츠 영상제작 12강</title>
+<meta name="description" content="구도는 화면이라는 네모 안에 피사체를 어디에, 얼마나, 어떤 방향으로 배치할지 정하는 일입니다. 똑같은 사람을 찍어도 놓는 자리만 바꾸면 영상이 훨씬 안정되고 전문가처럼 보입니다. 이번 강에서는 가로 화면의 기본 구">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 유튜브·쇼츠 영상제작 12강 · 공통 스타일 v1 ===== */
+:root{
+  --paper:#faf7f2; --card:#ffffff; --ink:#1c1b19; --ink-2:#4a4740; --ink-3:#7a766c;
+  --line:#e4ded3; --rec:#e5322d; --rec-soft:#fdeceb; --blue:#2563c9; --blue-soft:#e8f0fc;
+  --green:#1f8a5b; --green-soft:#e6f4ec; --amber:#c27a06; --amber-soft:#fdf3e1;
+  --violet:#6b46c1; --violet-soft:#efe9fb;
+  --body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --head:'Black Han Sans','Noto Sans KR',sans-serif;
+  --w:760px; --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+img,video,svg{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+p{margin:0 0 1em}
+strong{font-weight:700}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;background:#fff;border:1px solid #cfc8bb;border-bottom-width:3px;
+  border-radius:6px;padding:1px 7px;white-space:nowrap;color:var(--ink)}
+.path{font-weight:700;background:var(--blue-soft);color:#173f82;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2);font-size:1em}
+
+/* ----- 상단 바 ----- */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:var(--w);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:15px}
+.topbar .brand{font-family:var(--head);font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px var(--rec-soft);flex:none}
+.topbar .spacer{flex:1}
+.topbar a.home{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+
+/* ----- 본문 틀 ----- */
+main{max-width:var(--w);margin:0 auto;padding:28px 20px 80px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.3;letter-spacing:-.01em;margin:0}
+h1{font-size:40px;margin:.2em 0 .35em}
+h2{font-size:29px;margin:0 0 .7em;display:flex;gap:12px;align-items:flex-start}
+h2 .no{flex:none;font-size:15px;font-family:var(--body);font-weight:700;color:#fff;background:var(--ink);border-radius:999px;
+  padding:3px 12px;margin-top:6px;letter-spacing:.02em}
+h3{font-size:23px;margin:1.6em 0 .6em}
+h4{font-size:18px;margin:1.2em 0 .4em;font-weight:700}
+section.block{margin:56px 0 0;padding-top:8px}
+.lead{font-size:19px;color:var(--ink-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--rec);text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.meta li{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink-2)}
+
+/* ----- 강 안의 목차 ----- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:28px 0 0}
+.toc b{display:block;font-size:14px;color:var(--ink-3);margin-bottom:6px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 16px}
+.toc a{color:var(--ink);text-decoration:none;font-size:15.5px}
+.toc a:hover{color:var(--rec)}
+
+/* ----- 목표 ----- */
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:g}
+.goals li{counter-increment:g;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 14px 64px;position:relative}
+.goals li::before{content:counter(g);position:absolute;left:18px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--rec);color:#fff;
+  font-family:var(--head);font-size:18px;display:grid;place-items:center;line-height:1}
+
+/* ----- 개념 카드 ----- */
+.concept{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;margin:22px 0}
+.concept>h3{margin-top:0}
+.cstep{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:12px 0;border-top:1px dashed var(--line)}
+.cstep:first-of-type{border-top:0}
+.cstep>.k{font-size:14px;font-weight:700;color:var(--ink-3);padding-top:3px}
+.cstep>.v>p:last-child{margin-bottom:0}
+.cstep.def .v{font-size:18.5px;font-weight:700}
+.cstep.ana .k{color:var(--violet)}
+.cstep.ex .k{color:var(--blue)}
+.cstep.use .k{color:var(--green)}
+
+/* ----- 상자 ----- */
+.box{border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid}
+.box>b:first-child,.box>.bt{display:block;font-weight:700;margin-bottom:4px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.tip{background:var(--green-soft);border-color:#bfe3cf}
+.box.warn{background:var(--rec-soft);border-color:#f6c6c3}
+.box.note{background:var(--amber-soft);border-color:#f1d9a8}
+.box.info{background:var(--blue-soft);border-color:#c6d8f5}
+ul.tight,ol.tight{padding-left:1.3em;margin:0 0 1em}
+ul.tight li,ol.tight li{margin:.2em 0}
+
+/* ----- 그림 ----- */
+figure{margin:24px 0}
+figure.svg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+figure.svg svg{width:100%}
+figcaption{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+figure.svg figcaption{padding:0 4px}
+.svg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svg-grid>div{min-width:0}
+.svg-grid .cap{font-size:15px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+svg text{font-family:var(--body)}
+svg .h{font-family:var(--head)}
+
+/* 외부 에셋 자리 */
+figure.asset{margin:24px 0}
+figure.asset img,figure.asset video{width:100%;border-radius:var(--r);border:1px solid var(--line);background:#ece7de}
+figure.asset .ph{aspect-ratio:16/9;width:100%;border-radius:var(--r);border:2px dashed #b9b2a5;background:repeating-linear-gradient(135deg,#ebe7e0 0 14px,#e3ded5 14px 28px);
+  display:grid;place-items:center;text-align:center;padding:20px;color:#5b574f;font-size:16px;line-height:1.5}
+figure.asset .ph b{display:block;font-family:var(--head);font-weight:400;font-size:24px;color:var(--ink);margin-bottom:4px}
+figure.asset.tall .ph{aspect-ratio:9/16;max-width:360px;margin:0 auto}
+figure.asset.cover .ph{aspect-ratio:21/9}
+figure.asset.cover img{aspect-ratio:21/9;object-fit:cover}
+
+/* ----- 표(모바일에서 카드형으로 쌓임) ----- */
+table.t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px;margin:18px 0}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t th{background:#f2ede4;font-weight:700;font-size:14.5px}
+.t tr:last-child td{border-bottom:0}
+
+/* ----- 실습 단계 ----- */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 18px 56px;border-left:2px solid var(--line);margin-left:18px}
+ol.steps>li:last-child{border-left-color:transparent}
+ol.steps>li::before{content:counter(s);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:700;display:grid;place-items:center;font-size:16px}
+ol.steps>li>b:first-child{display:block;font-size:18px;margin-bottom:2px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15.5px;background:#f4f0e9;border-radius:10px;padding:8px 12px;margin:8px 0}
+.keys>span:nth-child(odd){font-weight:700;color:var(--ink-3)}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:22px 0}
+.lab>h3{margin-top:0}
+.lab .time{font-size:14px;font-weight:700;color:var(--rec);margin-left:8px;font-family:var(--body)}
+
+/* ----- 실수 ----- */
+.mistake{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0;background:var(--card)}
+.mistake .x,.mistake .o{padding:12px 18px 12px 50px;position:relative}
+.mistake .x{background:#fff6f5}
+.mistake .x::before,.mistake .o::before{position:absolute;left:16px;top:12px;font-weight:900;font-size:18px}
+.mistake .x::before{content:"✕";color:var(--rec)}
+.mistake .o::before{content:"✓";color:var(--green)}
+.mistake .x b,.mistake .o b{display:block}
+
+/* ----- 체크리스트 ----- */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.checklist input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid #b5ad9f;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.checklist input:checked{background:var(--green);border-color:var(--green)}
+.checklist input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checklist input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.checklist label:has(input:checked){background:var(--green-soft);border-color:#bfe3cf}
+.checklist label:has(input:checked) span{color:var(--ink-2)}
+.progress{font-size:14px;color:var(--ink-3);margin:10px 0 0}
+
+/* ----- 과제 ----- */
+.hw{background:var(--ink);color:#f4f1ea;border-radius:var(--r);padding:22px 24px}
+.hw h3{color:#fff;margin-top:0}
+.hw a{color:#9cc2ff}
+.hw ol{padding-left:1.3em;margin:0 0 1em}
+.hw .due{font-size:14.5px;color:#c9c3b6;margin:0}
+
+/* ----- 용어집 ----- */
+dl.gloss{margin:0;display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+dl.gloss>div{display:grid;grid-template-columns:210px 1fr;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}
+dl.gloss>div:first-child{border-top:0}
+dl.gloss dt{font-weight:700}
+dl.gloss dt small{display:block;font-weight:400;color:var(--ink-3);font-size:14px}
+dl.gloss dd{margin:0}
+
+/* ----- 출처 ----- */
+ol.src{font-size:15px;padding-left:1.4em;color:var(--ink-2)}
+ol.src li{margin:.35em 0}
+ol.src .d{color:var(--ink-3);font-size:14px}
+
+/* ----- 정답 접기 ----- */
+details.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.ans[open] summary{margin-bottom:6px}
+
+/* ----- 이전/다음 ----- */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--ink-3);font-size:13.5px}
+.pager a.next{text-align:right}
+.pager span.empty{display:block}
+footer.foot{max-width:var(--w);margin:0 auto;padding:24px 20px 48px;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+/* ===== 목차 페이지 ===== */
+.hero{padding:20px 0 8px}
+.hero h1{font-size:46px}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.parts{display:grid;gap:36px;margin-top:36px}
+.part>h2{font-size:24px;margin-bottom:14px}
+.part>h2 .no{background:var(--rec)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;text-decoration:none;color:var(--ink);
+  transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0}
+a.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,30,10,.08);border-color:#d6cdbd}
+.card .code{font-family:var(--head);font-size:15px;color:var(--rec);display:flex;justify-content:space-between;gap:8px}
+.card .code .st{font-family:var(--body);font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--green-soft);color:var(--green)}
+.card .code .st.soon{background:#efebe4;color:var(--ink-3)}
+.card h3{font-size:21px;margin:0}
+.card p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.card .tools{font-size:13px;color:var(--ink-3);margin-top:auto;padding-top:6px}
+div.card{opacity:.92}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--ink-2);margin:12px 0 0;padding:0;list-style:none}
+.legend b{display:inline-block;min-width:22px;text-align:center;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;margin-right:6px}
+
+/* ===== 반응형 ===== */
+@media (max-width:640px){
+  body{font-size:17px}
+  main{padding:20px 16px 64px}
+  h1{font-size:32px} .hero h1{font-size:34px}
+  h2{font-size:24px}
+  h3{font-size:21px}
+  .concept,.lab{padding:18px 16px}
+  .cstep{grid-template-columns:1fr;gap:2px}
+  .svg-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  dl.gloss>div{grid-template-columns:1fr;gap:2px}
+  ol.steps>li{padding-left:40px;margin-left:16px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+  table.t,table.t thead,table.t tbody,table.t tr,table.t th,table.t td{display:block;width:100%}
+  table.t thead{display:none}
+  table.t tr{border-bottom:1px solid var(--line);padding:6px 0}
+  table.t tr:last-child{border-bottom:0}
+  table.t td{border:0;padding:4px 14px}
+  table.t td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--ink-3)}
+  .topbar .in{padding:8px 16px}
+}
+
+/* ===== 인쇄(A4) ===== */
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--paper:#fff}
+  body{font-size:10.5pt;line-height:1.65;background:#fff}
+  .topbar,.toc,.pager,.progress,footer.foot{display:none!important}
+  main{max-width:none;padding:0}
+  h1{font-size:24pt} h2{font-size:17pt} h3{font-size:13.5pt}
+  section.block{margin-top:10mm}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  figure,.concept .cstep,.mistake,.lab ol.steps>li,.goals li,table.t tr,dl.gloss>div,.box,.checklist label{break-inside:avoid;page-break-inside:avoid}
+  .concept,.lab,figure.svg{border-color:#ccc}
+  .hw{background:#fff;color:#000;border:2px solid #000}
+  .hw h3{color:#000} .hw .due{color:#333}
+  a{color:#000;text-decoration:none}
+  ol.src a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+  details.ans{display:block} details.ans>*{display:block}
+  .checklist input{border-color:#555}
+  figure.asset .ph{background:#f2f2f2}
+  .cards{grid-template-columns:1fr 1fr}
+  a.card{break-inside:avoid}
+  figure.svg svg{max-width:120mm!important;margin:0 auto}
+  .svg-grid svg{max-width:none!important}
+  figure.asset.cover .ph{aspect-ratio:auto;height:45mm}
+  *{box-shadow:none!important}
+}
+.cstep>.wide{grid-column:1/-1;min-width:0}
+@media (max-width:640px){figure.svg{padding:10px}}
+@media (max-width:640px){.concept{padding:18px 14px} .concept .wide figure.svg{margin-left:-6px;margin-right:-6px;padding:8px}}
+</style>
+<style>
+.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--ink);color:#fff;margin-right:6px;vertical-align:2px}
+.tag.r{background:var(--rec)}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2)}
+.svg{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+.svg svg{display:block;width:100%;min-width:560px;height:auto}
+.svg text{font-family:"Noto Sans KR",sans-serif}
+.hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.hook{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.hook h4{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.hook h4 span{font-family:"Black Han Sans",sans-serif;font-weight:400;color:var(--rec);font-size:22px}
+.hook .say{background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:500}
+.hook .say::before{content:"예시 대본 ";font-size:13px;font-weight:700;color:var(--rec);display:block}
+.hook p{font-size:15.5px;margin:6px 0;color:var(--ink-2)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:620px}
+.form td[contenteditable],.form .fill{background:#fffdf6;min-height:44px}
+.form td[contenteditable]:focus,.fill:focus,.memo:focus{outline:3px solid var(--rec);outline-offset:-3px}
+.fill{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:52px;margin:8px 0}
+.fill:empty::before,.memo:empty::before{content:attr(data-ph);color:#a3a19b}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.choices label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15.5px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--rec);flex:none}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.cut{border:1px solid var(--line);border-radius:10px;padding:10px}
+.cut .frame{aspect-ratio:9/16;max-height:300px;margin:0 auto 8px;border:2px solid var(--ink);border-radius:8px;position:relative;background:repeating-linear-gradient(0deg,transparent 0 23px,#f1efe9 23px 24px)}
+.cut .frame span{position:absolute;top:6px;left:8px;font:700 15px/1 "Noto Sans KR";background:var(--ink);color:#fff;padding:3px 7px;border-radius:4px}
+.memo{display:block;min-height:66px;font-size:14.5px;line-height:1.6;border-top:1px dashed var(--line);padding-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px "Noto Sans KR";min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+.saved{font-size:14px;color:var(--ink-2);align-self:center}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:640px){.hooks{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+:root{--tint:#f3efe7;--slate:#5b7083}
+/* 원래 스타일 위에 얹는 보정 */
+figure.svg .svg{border:0;padding:0;background:transparent;overflow-x:auto}
+figure.svg .svg svg{min-width:560px;width:100%;height:auto}
+figure.svg svg text{font-family:'Noto Sans KR',sans-serif}
+.svg text{font-family:'Noto Sans KR',sans-serif}
+.box.note{font-size:16px}
+.concept .cstep .v p{margin:0 0 .5em}
+.mistake .o b.fix{display:block}
+.hw ol{margin:0}
+ul.checklist{list-style:none;padding:0}
+table.t.form td[contenteditable]{min-height:44px;background:#fffdf6}
+table.t.form td[contenteditable]:empty::after{content:"\00a0"}
+.lead{margin-top:0}
+dl.gloss dt small{display:block}
+@media (max-width:640px){figure.svg .svg svg{min-width:520px}}
+@media print{figure.svg .svg svg{min-width:0}}
+
+/* 이 강 전용 */
+
+
+.note{font-size:15px;color:var(--ink-2)}
+.path{font-weight:700}
+.ov{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--tint)}
+.ov.v{aspect-ratio:9/16}
+.ov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ov .ph{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:10px;border:2px dashed #b9b6ae;border-radius:10px;color:var(--ink-2);font-size:13.5px;line-height:1.5;aspect-ratio:auto}
+.ov .ph b:first-child{display:block;font:700 15px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.missing .ov img{display:none}.missing .ov .ph{display:grid}
+.ov svg.g{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ov svg.g text{font-family:"Noto Sans KR",sans-serif;font-weight:700;paint-order:stroke;stroke:#16181d;stroke-width:14px;stroke-linejoin:round;fill:#fff}
+body.noguide .ov svg.g{display:none}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px}
+.card figure{margin:0}
+.card h4{margin:12px 0 4px;font-size:19px}
+.card p{font-size:15.5px;margin:6px 0}
+.card .use{color:var(--ink-2)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.pair figure{margin:0}
+.pair figcaption b.bad{color:var(--rec)}
+.pair figcaption b.good{color:#1f7a3f}
+.guidebar{position:sticky;top:0;z-index:4;background:#fff;padding:8px 0;display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--ink-2)}
+.side{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0}
+.side figure{margin:0}
+.sz svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+@media(max-width:600px){.cards,.pair{grid-template-columns:1fr}.side{grid-template-columns:1fr}.side .sz{max-width:280px;margin:0 auto}}
+@media print{.guidebar{display:none}.card,.pair,.side{break-inside:avoid}}
+</style>
+<script>
+/* 에셋 자리표시: 파일이 없으면 회색 상자에 ID · 담당 · 내용 표시 */
+var OWNER={G:'Gemini 이미지',V:'Gemini Veo 영상',C:'ChatGPT 이미지',S:'직접 캡처'};
+function ph(el){
+  var f=el.closest('figure');
+  if(!f||f.classList.contains('missing'))return;
+  var id=f.getAttribute('data-id')||'';
+  var who=OWNER[(id.split('_')[1]||'').charAt(0)]||'';
+  var what=el.getAttribute('alt')||el.getAttribute('aria-label')||'';
+  var box=document.createElement('div');
+  box.className='ph';
+  box.setAttribute('role','img');
+  box.setAttribute('aria-label',id+' 자리표시: '+what);
+  box.innerHTML='<div><b>'+id+'</b>'+who+' · '+what+'</div>';
+  el.replaceWith(box);
+  f.classList.add('missing');
+}
+/* 체크리스트: 클릭하면 체크, 같은 브라우저에서는 다시 열어도 유지 */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('figure.asset video').forEach(function(v){
+    if(v.error)ph(v);
+    v.addEventListener('error',function(){ph(v)});
+    var s=v.querySelector('source');
+    if(s)s.addEventListener('error',function(){ph(v)});
+  });
+  document.querySelectorAll('ul.checklist').forEach(function(list,li){
+    var boxes=list.querySelectorAll('input[type=checkbox]');
+    var out=list.parentNode.querySelector('.progress');
+    var key='yt12:'+location.pathname.split('/').pop()+':'+li;
+    var saved=[];
+    try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    function update(){
+      var n=0,st=[];
+      boxes.forEach(function(b,i){if(b.checked){n++;st.push(i)}});
+      if(out)out.textContent=boxes.length+'개 중 '+n+'개 완료';
+      try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}
+    }
+    boxes.forEach(function(b,i){
+      if(saved.indexOf(i)>-1)b.checked=true;
+      b.addEventListener('change',update);
+    });
+    update();
+  });
+});
+</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="rec-dot"></span>유튜브·쇼츠 영상제작 12강</a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">☰ 목차</a>
+</div></header>
+<main><figure class="asset cover" data-id="L05_C_00">
+<img alt="5강 표지: 3분할 격자가 그려진 액자와 교차점의 작은 인물, 모이는 선 일러스트" onerror="ph(this)" src="assets/L05/L05_C_00.webp"/>
+
+<figcaption>L05 표지 일러스트 · AI 생성 예시</figcaption></figure><span class="eyebrow"><span class="rec-dot"></span>L05 · 구도</span><h1>같은 장면, 다른 느낌:<br/>화면 안에 무엇을 어디에 둘까</h1><p class="lead">구도는 화면이라는 네모 안에 피사체를 어디에, 얼마나, 어떤 방향으로 배치할지 정하는 일입니다. 똑같은 사람을 찍어도 놓는 자리만 바꾸면 영상이 훨씬 안정되고 전문가처럼 보입니다. 이번 강에서는 가로 화면의 기본 구도와 함께, 쇼츠의 <b>세로 화면에서 얼굴과 자막을 어디에 둬야 하는지</b>까지 배웁니다.</p><nav aria-label="이 강의 목차" class="toc"><b>이 강의 순서</b><ol><li><a href="#goal">① 이번 강에서 배울 것</a></li><li><a href="#map">② 한눈에 보기</a></li><li><a href="#basic">③ 핵심 개념</a></li><li><a href="#lab">④ 따라 하기 실습</a></li><li><a href="#mist">⑤ 자주 하는 실수와 해결법</a></li><li><a href="#check">⑥ 체크리스트</a></li><li><a href="#hw">⑦ 과제</a></li><li><a href="#gloss">⑧ 용어집</a></li><li><a href="#src">⑨ 출처</a></li></ol></nav>
+<section class="block" id="goal"><h2><span class="no">①</span>이번 강에서 배울 것</h2>
+<ol class="goals">
+<li><b>3분할, 리딩 라인, 프레임 속 프레임, 대칭, 네거티브 스페이스</b>를 화면에서 알아보고 직접 찍을 수 있다.</li>
+<li><b>헤드룸·룩룸</b>을 맞추고, 두 사람을 찍을 때 <b>180도 법칙</b>을 지킬 수 있다.</li>
+<li>쇼츠 <b>세로 화면의 세이프존</b>을 알고, 얼굴과 자막이 앱 화면에 가려지지 않게 배치할 수 있다.</li>
+</ol>
+</section><section class="block" id="map"><h2><span class="no">②</span>한눈에 보기</h2>
+<p>이번 강의 구도 규칙은 결국 세 가지 질문입니다. 촬영 버튼을 누르기 전에 이 세 가지만 확인해도 화면이 달라집니다.</p>
+<figure class="svg">
+<div class="svg"><svg aria-label="구도 확인 세 가지 질문: 어디에 둘까, 어디를 비울까, 무엇이 가릴까" role="img" viewbox="0 0 720 230">
+<g text-anchor="middle">
+<rect fill="#f7f5f0" height="160" rx="12" stroke="#16181d" stroke-width="2" width="220" x="14" y="20"></rect>
+<g stroke="#5b7083" stroke-width="1.5"><path d="M60,54V146M106,54V146M30,84H136M30,116H136"></path></g><rect fill="none" height="92" stroke="#16181d" stroke-width="2" width="106" x="30" y="54"></rect><circle cx="60" cy="84" fill="#e23b2e" r="8"></circle>
+<text fill="#e23b2e" font-size="34" font-weight="700" x="190" y="96">1</text>
+<text font-size="16" font-weight="700" x="124" y="208">어디에 둘까?</text>
+<rect fill="#f7f5f0" height="160" rx="12" stroke="#16181d" stroke-width="2" width="220" x="250" y="20"></rect>
+<rect fill="none" height="92" stroke="#16181d" stroke-width="2" width="106" x="266" y="54"></rect><circle cx="292" cy="96" fill="#16181d" r="12"></circle><path d="M308,96H362" stroke="#e23b2e" stroke-width="3"></path><path d="M356,90L364,96L356,102" fill="none" stroke="#e23b2e" stroke-width="3"></path>
+<text fill="#e23b2e" font-size="34" font-weight="700" x="426" y="96">2</text>
+<text font-size="16" font-weight="700" x="360" y="208">어디를 비울까?</text>
+<rect fill="#f7f5f0" height="160" rx="12" stroke="#16181d" stroke-width="2" width="220" x="486" y="20"></rect>
+<rect fill="#fff" height="128" rx="6" stroke="#16181d" stroke-width="2" width="70" x="510" y="32"></rect><rect fill="#e23b2e" height="32" opacity=".35" width="70" x="510" y="128"></rect><rect fill="#e23b2e" height="70" opacity=".35" width="14" x="566" y="58"></rect><circle cx="540" cy="70" fill="#16181d" r="9"></circle>
+<text fill="#e23b2e" font-size="34" font-weight="700" x="650" y="96">3</text>
+<text font-size="16" font-weight="700" x="596" y="208">무엇이 가릴까?</text>
+</g>
+<g fill="#5b6068" font-size="13" text-anchor="middle"><text x="124" y="226">3분할·대칭·리딩 라인</text><text x="360" y="226">헤드룸·룩룸·네거티브 스페이스</text><text x="596" y="226">쇼츠 UI·세이프존</text></g>
+</svg></div>
+<figcaption>구도를 정하는 세 가지 질문. 이 강의 모든 내용이 이 세 질문 중 하나에 들어갑니다.</figcaption>
+</figure>
+</section><section class="block" id="basic"><h2><span class="no">③</span>핵심 개념</h2>
+<div class="guidebar"><button aria-pressed="true" id="guideBtn" type="button">가이드선 끄기</button><span>예시 이미지 위의 빨간·흰 선은 구도를 보여 주는 가이드선입니다.</span></div>
+
+<article class="concept"><h3>1. 기본 구도 5가지</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">구도(Composition)는 화면 안에 피사체와 배경을 배치하는 방법입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>방에 가구를 배치하는 것과 같습니다. 같은 가구라도 어디에 두느냐에 따라 방이 넓어 보이기도, 답답해 보이기도 합니다. 피사체는 가구, 화면은 방입니다.</p></div></div></article>
+
+<div class="cards">
+<div class="card" data-id="L05_G_01"><figure><div class="ov"><img alt="3분할 구도: 강변 산책로에서 인물이 왼쪽 3분의 1 선에 서 있다" onerror="this.closest('.card').classList.add('missing')" src="assets/L05/L05_G_01.webp"/><div class="ph"><div><b>L05_G_01</b>Gemini · 3분할</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><g opacity=".95" stroke="#fff" stroke-width="8"><path d="M533,0V900M1067,0V900M0,300H1600M0,600H1600"></path></g><g fill="#e23b2e"><circle cx="533" cy="300" r="24"></circle><circle cx="1067" cy="300" r="18"></circle><circle cx="533" cy="600" r="18"></circle><circle cx="1067" cy="600" r="18"></circle></g><circle cx="533" cy="300" fill="none" r="44" stroke="#e23b2e" stroke-width="6"></circle></svg></div>
+<figcaption class="note">AI 생성 예시 · 가이드선은 개념 표시</figcaption></figure>
+<h4>3분할 (Rule of thirds)</h4>
+<p>화면을 가로·세로로 3등분한 선 위나, 선이 만나는 네 점에 피사체를 둡니다. 정가운데보다 자연스럽고 생동감이 있습니다.</p>
+<p class="use"><b>언제:</b> 인터뷰, 풍경 속 인물, 거의 모든 장면의 기본. 수평선은 가운데가 아니라 위나 아래 선에 맞춥니다.</p></div>
+<div class="card" data-id="L05_G_02"><figure><div class="ov"><img alt="리딩 라인: 골목의 벽과 전깃줄이 끝에 선 인물을 향해 모인다" onerror="this.closest('.card').classList.add('missing')" src="assets/L05/L05_G_02.webp"/><div class="ph"><div><b>L05_G_02</b>Gemini · 리딩 라인</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><defs><marker id="la" markerheight="5" markerwidth="5" orient="auto" refx="7" refy="5" viewbox="0 0 10 10"><path d="M0,0L10,5L0,10z" fill="#e23b2e"></path></marker></defs><g fill="none" marker-end="url(#la)" stroke="#e23b2e" stroke-width="8"><path d="M40,880L740,470"></path><path d="M1560,880L860,470"></path><path d="M60,40L740,400"></path><path d="M1540,40L860,400"></path></g><circle cx="800" cy="435" fill="none" r="46" stroke="#fff" stroke-width="6"></circle></svg></div>
+<figcaption class="note">AI 생성 예시 · 가이드선은 개념 표시</figcaption></figure>
+<h4>리딩 라인 (Leading lines)</h4>
+<p>길, 벽, 난간, 전깃줄처럼 화면 속의 선이 피사체를 향해 모이게 찍습니다. 시청자의 눈이 선을 따라 저절로 주인공에게 갑니다.</p>
+<p class="use"><b>언제:</b> 걸어가는 장면, 복도·골목·계단, 장소를 소개하면서 주인공을 강조할 때.</p></div>
+<div class="card" data-id="L05_G_03"><figure><div class="ov"><img alt="프레임 속 프레임: 어두운 복도에서 문틀 너머 밝은 방에 앉은 인물" onerror="this.closest('.card').classList.add('missing')" src="assets/L05/L05_G_03.webp"/><div class="ph"><div><b>L05_G_03</b>Gemini · 프레임 속 프레임</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><rect fill="none" height="720" stroke="#e23b2e" stroke-dasharray="26 16" stroke-width="8" width="640" x="480" y="120"></rect><text font-size="81" text-anchor="middle" x="800" y="80">안쪽 프레임 (문틀)</text></svg></div>
+<figcaption class="note">AI 생성 예시 · 가이드선은 개념 표시</figcaption></figure>
+<h4>프레임 속 프레임 (Frame within a frame)</h4>
+<p>문틀, 창문, 아치, 나뭇가지처럼 화면 안의 또 다른 테두리로 피사체를 감쌉니다. 시선이 안쪽으로 모이고 화면에 깊이가 생깁니다.</p>
+<p class="use"><b>언제:</b> 몰래 지켜보는 느낌, 공간의 깊이를 보여 줄 때, 단조로운 장면에 변화를 줄 때.</p></div>
+<div class="card" data-id="L05_G_04"><figure><div class="ov"><img alt="대칭: 대칭형 복도 한가운데에 인물이 정면을 보고 서 있다" onerror="this.closest('.card').classList.add('missing')" src="assets/L05/L05_G_04.webp"/><div class="ph"><div><b>L05_G_04</b>Gemini · 대칭</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><path d="M800,0V900" stroke="#e23b2e" stroke-dasharray="30 18" stroke-width="7"></path><g fill="none" stroke="#fff" stroke-width="6"><path d="M620,780H760M840,780H980"></path><path d="M640,764L620,780L640,796M960,764L980,780L960,796"></path></g><text font-size="78" x="830" y="90">대칭축</text></svg></div>
+<figcaption class="note">AI 생성 예시 · 가이드선은 개념 표시</figcaption></figure>
+<h4>대칭 (Symmetry)</h4>
+<p>화면 가운데 선을 기준으로 양쪽을 거울처럼 맞춥니다. 3분할과 반대로 피사체를 정가운데에 둡니다. 안정감, 질서, 긴장감을 줍니다.</p>
+<p class="use"><b>언제:</b> 복도, 건물 정면, 음식 탑뷰, 카메라를 정면으로 보고 말하는 영상. 대칭이 살짝 어긋나면 실수처럼 보이니 정확히 맞춥니다.</p></div>
+<div class="card" data-id="L05_G_05"><figure><div class="ov"><img alt="네거티브 스페이스: 넓은 하늘과 바다 아래 오른쪽 구석에 작은 인물" onerror="this.closest('.card').classList.add('missing')" src="assets/L05/L05_G_05.webp"/><div class="ph"><div><b>L05_G_05</b>Gemini · 네거티브 스페이스</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><rect fill="#fff" height="560" opacity=".18" stroke="#fff" stroke-dasharray="22 14" stroke-width="5" width="1060" x="60" y="60"></rect><text font-size="91" text-anchor="middle" x="590" y="360">비워 둔 공간</text><circle cx="1290" cy="720" fill="none" r="96" stroke="#e23b2e" stroke-width="8"></circle></svg></div>
+<figcaption class="note">AI 생성 예시 · 가이드선은 개념 표시</figcaption></figure>
+<h4>네거티브 스페이스 (Negative space)</h4>
+<p>피사체를 작게 두고 주변을 크게 비웁니다. 빈 공간이 오히려 주인공을 돋보이게 하고, 여유·고요·외로움 같은 감정을 만듭니다.</p>
+<p class="use"><b>언제:</b> 감성 브이로그, 여행 오프닝, 그리고 <b>자막이나 제목을 넣을 자리</b>가 필요할 때. 썸네일에도 많이 씁니다.</p></div>
+<div class="card"><h4 style="margin-top:4px">구도는 「규칙」이 아니라 「선택」</h4>
+<p>다섯 가지는 정답이 아니라 도구입니다. 3분할은 자연스러움, 대칭은 안정감, 네거티브 스페이스는 여유처럼 <b>각각 다른 느낌</b>을 줍니다. 장면이 전하고 싶은 느낌에 맞춰 고르세요.</p>
+<p>하나의 화면에 둘 이상을 함께 쓸 수도 있습니다. 예를 들어 리딩 라인이 모이는 끝점을 3분할 교차점에 두면 두 효과가 겹쳐 더 강해집니다.</p>
+<p class="use"><b>격자선 켜기:</b> 스마트폰 카메라의 격자선을 켜 두면 3분할과 대칭을 바로 맞출 수 있습니다(실습에서 켭니다).</p></div>
+</div>
+
+<article class="concept"><h3 id="room">2. 헤드룸과 룩룸: 머리 위와 시선 앞의 여백</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">헤드룸(Headroom)은 인물의 머리 위와 화면 위쪽 끝 사이의 여백이고, 룩룸(Look room)은 인물이 바라보는 방향 앞쪽에 남겨 두는 여백입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>헤드룸은 천장의 높이와 같습니다. 천장이 너무 높으면 휑하고, 머리가 닿을 듯 낮으면 답답합니다. 룩룸은 걸어갈 길과 같습니다. 벽 바로 앞에 코를 박고 서 있으면 숨이 막혀 보입니다.</p></div></div></article>
+
+<div class="pair">
+<figure data-id="L05_G_06"><div class="ov"><img alt="헤드룸 나쁨: 머리 위 여백이 너무 넓고 인물이 화면 아래에 처져 있다" onerror="this.closest('figure').classList.add('missing')" src="assets/L05/L05_G_06.webp"/><div class="ph"><div><b>L05_G_06</b>Gemini · 헤드룸 나쁨</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><path d="M1480,20V380" stroke="#e23b2e" stroke-width="8"></path><path d="M1450,20H1510M1450,380H1510" stroke="#e23b2e" stroke-width="8"></path><text font-size="78" text-anchor="end" x="1410" y="230">여백이 너무 넓음</text><path d="M0,300H1600" opacity=".8" stroke="#fff" stroke-dasharray="18 12" stroke-width="4"></path></svg></div>
+<figcaption><b class="bad">✕ 나쁨</b> 머리 위가 휑하고 인물이 아래로 처짐 · AI 생성 예시</figcaption></figure>
+<figure data-id="L05_G_07"><div class="ov"><img alt="헤드룸 좋음: 눈이 위쪽 3분의 1 선에 오고 머리 위 여백이 조금 있다" onerror="this.closest('figure').classList.add('missing')" src="assets/L05/L05_G_07.webp"/><div class="ph"><div><b>L05_G_07</b>Gemini · 헤드룸 좋음</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><path d="M1480,20V110" stroke="#1f9d55" stroke-width="8"></path><path d="M1450,20H1510M1450,110H1510" stroke="#1f9d55" stroke-width="8"></path><path d="M0,300H1600" stroke="#fff" stroke-dasharray="18 12" stroke-width="5"></path><text font-size="74" x="40" y="270">눈높이 = 위쪽 1/3 선</text></svg></div>
+<figcaption><b class="good">○ 좋음</b> 눈이 위쪽 3분의 1 선, 머리 위는 손가락 한두 개 · AI 생성 예시</figcaption></figure>
+<figure data-id="L05_G_08"><div class="ov"><img alt="룩룸 나쁨: 인물이 오른쪽 끝에서 오른쪽을 보고 있어 시선 앞이 막혔다" onerror="this.closest('figure').classList.add('missing')" src="assets/L05/L05_G_08.webp"/><div class="ph"><div><b>L05_G_08</b>Gemini · 룩룸 나쁨</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><path d="M1360,380H1560" stroke="#e23b2e" stroke-width="10"></path><path d="M1540,360L1570,380L1540,400" fill="none" stroke="#e23b2e" stroke-width="10"></path><path d="M1590,300V460" stroke="#e23b2e" stroke-width="12"></path><text font-size="78" text-anchor="end" x="1330" y="300">시선 앞이 막힘</text></svg></div>
+<figcaption><b class="bad">✕ 나쁨</b> 보는 방향이 화면 끝에 막혀 답답함 · AI 생성 예시</figcaption></figure>
+<figure data-id="L05_G_09"><div class="ov"><img alt="룩룸 좋음: 인물이 왼쪽 3분의 1에서 오른쪽을 보고, 시선 앞에 여백이 있다" onerror="this.closest('figure').classList.add('missing')" src="assets/L05/L05_G_09.webp"/><div class="ph"><div><b>L05_G_09</b>Gemini · 룩룸 좋음</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1600 900"><path d="M533,0V900" opacity=".8" stroke="#fff" stroke-dasharray="18 12" stroke-width="4"></path><path d="M640,380H1420" stroke="#1f9d55" stroke-width="10"></path><path d="M1400,360L1430,380L1400,400" fill="none" stroke="#1f9d55" stroke-width="10"></path><text font-size="78" text-anchor="middle" x="1030" y="340">시선 앞 여백</text></svg></div>
+<figcaption><b class="good">○ 좋음</b> 인물은 왼쪽 1/3, 보는 방향(오른쪽)이 넓게 열림 · AI 생성 예시</figcaption></figure>
+</div>
+<div class="box warn"><b>기억할 두 줄</b><br/>① <b>눈은 위쪽 3분의 1 선에.</b> 그러면 헤드룸은 저절로 맞습니다. 얼굴이 가까울수록(CU) 헤드룸은 더 좁아지고, 정수리가 살짝 잘려도 괜찮습니다.<br/>② <b>보는 쪽을 넓게.</b> 인물이 오른쪽을 보면 왼쪽에 두고, 왼쪽을 보면 오른쪽에 둡니다. 걸어가는 사람도 가는 방향 앞을 비웁니다.</div>
+<div class="box note"><p>카메라를 정면으로 보고 말하는 영상(토킹헤드)은 시선이 렌즈를 향하므로 룩룸 대신 가운데 배치나 대칭을 써도 됩니다. 옆에 자막이나 그래픽을 넣을 거라면 인물을 한쪽 3분할 선에 두고 반대쪽을 비워 둡니다.</p></div>
+
+<article class="concept"><h3 id="r180">3. 180도 법칙: 두 사람 사이의 보이지 않는 선</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">180도 법칙은 마주 보는 두 인물을 잇는 가상의 선(이미지라인)을 정하고, 카메라를 항상 그 선의 한쪽에만 두는 규칙입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>축구 중계와 같습니다. 중계 카메라는 항상 경기장의 한쪽에서만 찍습니다. 갑자기 반대편 카메라로 바꾸면 우리 팀이 공격하는 방향이 뒤집혀 보여서 헷갈립니다.</p></div></div></article>
+
+<figure class="svg">
+<div class="svg"><svg aria-label="180도 법칙 평면도: 두 인물 A와 B 사이의 이미지라인, 같은 쪽의 카메라 1과 2는 괜찮고 선을 넘은 카메라 3은 화면 방향이 뒤집힌다" role="img" viewbox="0 0 720 470">
+<defs><g id="cm"><rect fill="#16181d" height="22" rx="4" width="26" x="-16" y="-11"></rect><path d="M10,-6L22,-11V11L10,6Z" fill="#16181d"></path></g></defs>
+<rect fill="#f7f5f0" height="300" rx="12" width="440" x="20" y="20"></rect>
+<rect fill="#e23b2e" height="110" opacity=".08" rx="12" width="440" x="20" y="20"></rect>
+<path d="M40,130H440" stroke="#e23b2e" stroke-dasharray="10 7" stroke-width="3"></path>
+<text fill="#e23b2e" font-size="13.5" font-weight="700" text-anchor="end" x="440" y="182">이미지라인 (넘지 않는 선)</text>
+<circle cx="150" cy="130" fill="#5b7083" r="26"></circle><text fill="#fff" font-size="20" font-weight="700" text-anchor="middle" x="150" y="137">A</text>
+<circle cx="330" cy="130" fill="#16181d" r="26"></circle><text fill="#fff" font-size="20" font-weight="700" text-anchor="middle" x="330" y="137">B</text>
+<path d="M180,130H196M300,130H284" stroke="#16181d" stroke-width="3"></path>
+<use href="#cm" transform="translate(130,262) rotate(-58)"></use><text font-size="15" font-weight="700" text-anchor="middle" x="104" y="300">카메라 1</text>
+<use href="#cm" transform="translate(350,262) rotate(-122)"></use><text font-size="15" font-weight="700" text-anchor="middle" x="376" y="300">카메라 2</text>
+<use href="#cm" transform="translate(240,52) rotate(90)"></use><text fill="#e23b2e" font-size="15" font-weight="700" x="276" y="48">카메라 3 ✕</text>
+<g fill="none" stroke-dasharray="4 4" stroke-width="1.5"><path d="M140,248L190,150" stroke="#16181d"></path><path d="M340,248L290,150" stroke="#16181d"></path><path d="M240,72V112" stroke="#e23b2e"></path></g>
+<text fill="#5b6068" font-size="14" text-anchor="middle" x="240" y="352">위에서 내려다본 촬영 현장</text>
+<g font-size="14" font-weight="700">
+<text x="490" y="40">카메라 1 화면</text><rect fill="#fff" height="90" rx="6" stroke="#16181d" stroke-width="2" width="200" x="490" y="50"></rect><circle cx="540" cy="95" fill="#5b7083" r="20"></circle><text fill="#fff" text-anchor="middle" x="540" y="101">A</text><path d="M566,95H600" stroke="#16181d" stroke-width="2.5"></path><path d="M594,89L602,95L594,101" fill="none" stroke="#16181d" stroke-width="2.5"></path><text fill="#5b6068" font-size="13" font-weight="400" text-anchor="end" x="682" y="100">오른쪽 봄</text>
+<text x="490" y="170">카메라 2 화면</text><rect fill="#fff" height="90" rx="6" stroke="#16181d" stroke-width="2" width="200" x="490" y="180"></rect><circle cx="640" cy="225" fill="#16181d" r="20"></circle><text fill="#fff" text-anchor="middle" x="640" y="231">B</text><path d="M614,225H580" stroke="#16181d" stroke-width="2.5"></path><path d="M586,219L578,225L586,231" fill="none" stroke="#16181d" stroke-width="2.5"></path><text fill="#5b6068" font-size="13" font-weight="400" x="498" y="230">왼쪽 봄</text>
+<text fill="#e23b2e" x="490" y="300">카메라 3 화면 ✕</text><rect fill="#fff" height="90" rx="6" stroke="#e23b2e" stroke-width="2.5" width="200" x="490" y="310"></rect><circle cx="640" cy="355" fill="#5b7083" r="20"></circle><text fill="#fff" text-anchor="middle" x="640" y="361">A</text><circle cx="540" cy="355" fill="#16181d" r="20"></circle><text fill="#fff" text-anchor="middle" x="540" y="361">B</text><text fill="#e23b2e" font-size="12.5" font-weight="400" text-anchor="middle" x="590" y="392">A와 B의 자리가 뒤바뀜</text>
+</g>
+<text fill="#16181d" font-size="14" text-anchor="middle" x="360" y="450">카메라 1·2는 같은 쪽 → A는 늘 오른쪽을, B는 늘 왼쪽을 본다 · 카메라 3은 선을 넘어 방향이 뒤집힌다</text>
+</svg></div>
+<figcaption>180도 법칙 평면도. 카메라는 빨간 선의 아래쪽(한쪽)에서만 움직입니다.</figcaption>
+</figure>
+<p><b>왜 지켜야 하나:</b> 카메라 1과 2로 번갈아 찍으면 A는 항상 화면 오른쪽을, B는 항상 왼쪽을 봅니다. 그래서 두 사람이 서로 마주 보고 대화하는 것처럼 보입니다. 그런데 선을 넘은 카메라 3을 섞으면 A가 갑자기 왼쪽을 보게 되어, 시청자는 두 사람이 같은 쪽을 보고 있다고 착각합니다.</p>
+<p><b>유튜브에서는:</b> 두 사람이 마주 앉은 인터뷰·대담, 먹방에서 두 사람이 대화하는 장면, 걷는 사람을 여러 컷으로 찍을 때(진행 방향이 바뀌지 않게) 적용됩니다.</p>
+<div class="box note"><p>일부러 선을 넘어야 할 때는, 카메라가 선을 넘어가는 모습을 끊지 않고 한 번에 보여 주거나(이동 촬영), 정면 샷을 중간에 한 번 넣으면 시청자가 헷갈리지 않습니다.</p></div>
+
+<article class="concept"><h3 id="vert">4. 세로 구도(9:16): 쇼츠 앱 화면이 가리는 곳을 피한다</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">세이프존(Safe zone)은 앱의 버튼, 제목, 채널 이름에 가려지지 않아 안전하게 보이는 화면 영역입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>액자의 테두리 매트와 같습니다. 그림을 액자에 넣으면 가장자리가 매트에 가려집니다. 쇼츠도 화면 위·아래·오른쪽을 앱 화면이 덮으므로, 중요한 것은 안쪽에 그려야 합니다.</p></div></div></article>
+
+<div class="side">
+<div class="sz"><svg aria-label="쇼츠 세이프존 템플릿: 위쪽 10퍼센트, 아래쪽 30퍼센트, 오른쪽 15퍼센트가 앱 화면에 가려지고, 가운데가 안전 영역이다. 얼굴은 위쪽 가운데, 자막은 안전 영역 아래쪽에 둔다" role="img" viewbox="0 0 1080 1920">
+<rect fill="#f2f0eb" height="1920" width="1080"></rect>
+<rect fill="#fff" height="1152" stroke="#1f9d55" stroke-dasharray="30 18" stroke-width="8" width="864" x="54" y="192"></rect>
+<rect fill="#e23b2e" height="192" opacity=".22" width="1080"></rect>
+<rect fill="#e23b2e" height="576" opacity=".22" width="1080" y="1344"></rect>
+<rect fill="#e23b2e" height="1152" opacity=".22" width="162" x="918" y="192"></rect>
+<g fill="#16181d"><circle cx="880" cy="96" fill="none" r="30" stroke="#16181d" stroke-width="8"></circle><path d="M902,118L930,146" stroke="#16181d" stroke-width="8"></path><circle cx="1010" cy="70" r="8"></circle><circle cx="1010" cy="96" r="8"></circle><circle cx="1010" cy="122" r="8"></circle></g>
+<g fill="#16181d"><circle cx="1000" cy="900" r="42"></circle><circle cx="1000" cy="1030" r="42"></circle><circle cx="1000" cy="1160" r="42"></circle><circle cx="1000" cy="1290" r="42"></circle><circle cx="1000" cy="1420" r="42"></circle><rect height="72" rx="14" width="72" x="964" y="1520"></rect></g>
+<g fill="#16181d"><circle cx="100" cy="1530" r="44"></circle><rect height="40" rx="10" width="240" x="164" y="1508"></rect><rect fill="#e23b2e" height="64" rx="32" width="170" x="430" y="1496"></rect><rect height="40" opacity=".75" rx="10" width="760" x="60" y="1600"></rect><rect height="40" opacity=".75" rx="10" width="560" x="60" y="1660"></rect><rect height="34" opacity=".5" rx="10" width="480" x="60" y="1740"></rect></g>
+<ellipse cx="486" cy="560" fill="#5b7083" opacity=".35" rx="190" ry="240" stroke="#5b7083" stroke-width="8"></ellipse>
+<text fill="#16181d" font-size="64" font-weight="700" text-anchor="middle" x="486" y="575">얼굴</text>
+<rect fill="#16181d" height="140" rx="20" width="752" x="110" y="1120"></rect><text fill="#fff" font-size="62" font-weight="700" text-anchor="middle" x="486" y="1210">자막 자리</text>
+<g fill="#e23b2e" font-size="52" font-weight="700" text-anchor="middle"><text x="400" y="120">위 10%</text><text x="520" y="1860">아래 30%</text></g>
+<text fill="#e23b2e" font-size="50" font-weight="700" text-anchor="middle" transform="rotate(90 999 470)" x="999" y="470">오른쪽 15%</text>
+<text fill="#1f9d55" font-size="46" font-weight="700" text-anchor="middle" x="486" y="300">안전 영역</text>
+</svg></div>
+<div>
+<p><b>쇼츠 앱이 덮는 곳</b> (1080×1920 기준, 수업용 기준값)</p>
+<ul>
+<li><b>위쪽 약 10%:</b> 검색, 메뉴 버튼</li>
+<li><b>오른쪽 약 15%:</b> 좋아요, 싫어요, 댓글, 공유, 리믹스 버튼 세로 줄</li>
+<li><b>아래쪽 약 30%:</b> 채널 이름, 구독 버튼, 영상 제목, 사운드 정보</li>
+<li><b>왼쪽 약 5%:</b> 가장자리 여유</li>
+</ul>
+<p><b>배치 규칙</b></p>
+<ul>
+<li><b>얼굴:</b> 화면 위쪽 가운데, 눈이 위에서 약 3분의 1 높이. 오른쪽 버튼 줄과 겹치지 않게 살짝 왼쪽.</li>
+<li><b>자막:</b> 안전 영역의 아래쪽, 화면 높이의 약 60~68% 지점. 맨 아래에 두면 제목과 겹칩니다.</li>
+<li><b>로고·중요 글자:</b> 초록 점선 안쪽에만.</li>
+</ul>
+</div>
+</div>
+<div class="box tip"><b>수치가 자료마다 다른 이유</b><br/>앱 화면은 기기(노치, 내비게이션 바), 제목 길이, 설명을 펼쳤는지에 따라 달라집니다. 그래서 세이프존 도구마다 수치가 조금씩 다릅니다. 예를 들어 아래쪽을 약 300px로 보는 자료도 있고, 펼친 제목까지 고려해 670px 넘게 비우라는 자료도 있습니다. 이 교안은 그 중간보다 넉넉한 값(위 10%, 아래 30%, 오른쪽 15%)을 기준으로 삼았습니다. 업로드 전에는 <b>실제 폰에서 미리보기</b>로 확인하는 것이 가장 정확합니다.</div>
+<figure data-id="L05_G_10" style="max-width:360px;margin:22px auto"><div class="ov v"><img alt="세로 9:16 인물 사진에 쇼츠 세이프존 가이드를 겹친 예시" onerror="this.closest('figure').classList.add('missing')" src="assets/L05/L05_G_10.webp"/><div class="ph"><div><b>L05_G_10</b>Gemini · 9:16 세로 인물</div></div>
+<svg aria-hidden="true" class="g" viewbox="0 0 1080 1920"><rect fill="#e23b2e" height="192" opacity=".35" width="1080"></rect><rect fill="#e23b2e" height="576" opacity=".35" width="1080" y="1344"></rect><rect fill="#e23b2e" height="1152" opacity=".35" width="162" x="918" y="192"></rect><rect fill="none" height="1152" stroke="#3ddc84" stroke-dasharray="30 18" stroke-width="8" width="864" x="54" y="192"></rect><path d="M54,640H918" stroke="#fff" stroke-dasharray="20 14" stroke-width="5"></path><text font-size="52" text-anchor="middle" x="486" y="625">눈높이 기준선</text><rect fill="none" height="140" rx="20" stroke="#fff" stroke-width="6" width="752" x="110" y="1120"></rect><text font-size="56" text-anchor="middle" x="486" y="1208">자막 자리</text><text font-size="60" text-anchor="middle" x="540" y="1660">제목·채널 영역</text></svg></div>
+<figcaption>세로 인물 사진 위에 세이프존을 겹친 모습 · AI 생성 예시 · 가이드선은 수업용 기준값</figcaption></figure>
+<p><b>세로로 찍을 때 화면 밖까지 생각하기:</b> 휴대폰을 세로로 들고 찍을 때, 지금 보이는 화면의 아래쪽 30%는 나중에 제목에 덮인다고 생각하고 찍습니다. 손으로 하는 동작(요리, 만들기)도 화면 아래쪽 끝이 아니라 가운데쯤에서 보이게 카메라 높이를 조절합니다.</p>
+</section><section class="block" id="lab"><h2><span class="no">④</span>따라 하기 실습: 격자선 켜고 구도 3장 찍기</h2>
+<div class="tools"><button id="printBtn" type="button">인쇄하기</button><button id="clearBtn" type="button">기록 비우기</button><span class="saved" id="saved"></span></div>
+<ol class="steps">
+<li><b>격자선 켜기</b>
+<b>아이폰:</b> <span class="path">설정 앱 → 카메라 → 격자</span>를 켭니다. 화면이 9칸으로 나뉩니다. 같은 화면의 「수평」을 켜 두면 수평을 맞출 때 선이 하나로 이어지며 색이 바뀝니다.<br/>
+<b>갤럭시:</b> <span class="path">카메라 앱 → 설정 → 구도 가이드</span>를 켜고 격자선을 고릅니다. One UI 7 이전 버전은 <span class="path">카메라 설정 → 수직/수평 안내선</span>입니다.</li>
+<li><b>피사체 하나 정하기</b>컵, 화분, 인형처럼 움직이지 않는 물건 하나를 고릅니다. 세 장 모두 같은 물건으로 찍어야 구도의 차이만 비교할 수 있습니다.</li>
+<li><b>① 3분할로 찍기</b>물건을 격자선이 만나는 네 점 중 하나에 둡니다. 물건이 바라보는(또는 손잡이가 향하는) 쪽을 넓게 비웁니다.</li>
+<li><b>② 대칭으로 찍기</b>물건을 정가운데 세로선에 맞추고, 배경(창틀, 책상 모서리)도 양쪽이 같아 보이게 정면에서 찍습니다. 수평을 정확히 맞춥니다.</li>
+<li><b>③ 네거티브 스페이스로 찍기</b>뒤로 물러나 물건을 작게 두고, 화면의 3분의 2 이상을 벽이나 하늘 같은 단순한 배경으로 비웁니다. 비운 공간에 자막을 넣는다고 상상해 보세요.</li>
+<li><b>보너스: 세로 세이프존 확인</b>휴대폰을 세로로 들고 친구(또는 물건)를 찍은 뒤, 사진 위에 이 교안의 세이프존 템플릿을 떠올리며 얼굴이 위쪽 가운데, 아래 30%가 비어 있는지 확인합니다.</li>
+</ol>
+<table class="form t">
+<thead><tr><th style="width:20%">사진</th><th style="width:9%">찍음</th><th>잘된 점 / 다시 찍을 점</th></tr></thead>
+<tbody>
+<tr><td data-l="사진"><b>① 3분할</b></td><td data-l="찍음"><input aria-label="3분할 찍음" data-k="s1" type="checkbox"/></td><td contenteditable="true" data-k="m1" data-l="잘된 점 / 다시 찍을 점"></td></tr>
+<tr><td data-l="사진"><b>② 대칭</b></td><td data-l="찍음"><input aria-label="대칭 찍음" data-k="s2" type="checkbox"/></td><td contenteditable="true" data-k="m2" data-l="잘된 점 / 다시 찍을 점"></td></tr>
+<tr><td data-l="사진"><b>③ 네거티브 스페이스</b></td><td data-l="찍음"><input aria-label="네거티브 스페이스 찍음" data-k="s3" type="checkbox"/></td><td contenteditable="true" data-k="m3" data-l="잘된 점 / 다시 찍을 점"></td></tr>
+<tr><td data-l="사진"><b>보너스: 세로</b></td><td data-l="찍음"><input aria-label="세로 사진 찍음" data-k="s4" type="checkbox"/></td><td contenteditable="true" data-k="m4" data-l="잘된 점 / 다시 찍을 점"></td></tr>
+</tbody></table>
+</section><section class="block" id="mist"><h2><span class="no">⑤</span>자주 하는 실수와 해결법</h2>
+<div class="mistake"><div class="x"><b>모든 것을 화면 정가운데에 둔다</b>답답하고 밋밋해 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>대칭을 의도한 장면이 아니라면 3분할 선으로 옮깁니다.</div></div><div class="mistake"><div class="x"><b>수평선이 기울어져 있다</b>의도하지 않은 기울기는 실수로 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>격자선과 수평 표시를 켜고 찍습니다. 편집에서 살짝 돌려 바로잡을 수도 있습니다.</div></div><div class="mistake"><div class="x"><b>머리 위가 휑하다</b>초보자에게 가장 흔한 실수입니다.</div><div class="o"><b>이렇게 고칩니다</b>눈을 위쪽 3분의 1 선에 맞춥니다.</div></div><div class="mistake"><div class="x"><b>인물이 보는 쪽이 막혀 있다</b>답답하고 불안해 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>보는 방향 앞을 넓게 비웁니다.</div></div><div class="mistake"><div class="x"><b>두 사람 대화를 반대편에서도 찍어 섞는다</b>두 사람이 같은 쪽을 보는 것처럼 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>이미지라인 한쪽에서만 찍습니다.</div></div><div class="mistake"><div class="x"><b>쇼츠 자막을 화면 맨 아래에 넣는다</b>제목과 채널 이름에 가려집니다.</div><div class="o"><b>이렇게 고칩니다</b>자막은 화면 높이의 약 60~68% 지점에 둡니다.</div></div><div class="mistake"><div class="x"><b>머리 뒤에서 기둥이나 나무가 솟아 있다</b>머리에서 뭔가 자라는 것처럼 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>한 걸음 옆으로 움직이거나 배경을 바꿉니다.</div></div>
+</section><section class="block" id="check"><h2><span class="no">⑥</span>체크리스트</h2>
+<ul class="checklist">
+<li><label><input data-k="c1" type="checkbox"/><span>기본 구도 5가지(3분할, 리딩 라인, 프레임 속 프레임, 대칭, 네거티브 스페이스)를 사진에서 알아볼 수 있다.</span></label></li>
+<li><label><input data-k="c2" type="checkbox"/><span>각 구도가 주는 느낌과 언제 쓰는지 말할 수 있다.</span></label></li>
+<li><label><input data-k="c3" type="checkbox"/><span>눈을 위쪽 3분의 1 선에 맞춰 헤드룸을 조절할 수 있다.</span></label></li>
+<li><label><input data-k="c4" type="checkbox"/><span>인물이 보는 방향 앞을 비워 룩룸을 만들 수 있다.</span></label></li>
+<li><label><input data-k="c5" type="checkbox"/><span>180도 법칙의 이미지라인과 넘으면 생기는 문제를 설명할 수 있다.</span></label></li>
+<li><label><input data-k="c6" type="checkbox"/><span>쇼츠 화면에서 앱이 가리는 위·아래·오른쪽 영역을 안다.</span></label></li>
+<li><label><input data-k="c7" type="checkbox"/><span>내 폰 카메라의 격자선을 켰다.</span></label></li>
+<li><label><input data-k="c8" type="checkbox"/><span>같은 피사체로 3분할, 대칭, 네거티브 스페이스 사진 3장을 찍었다.</span></label></li>
+</ul><p aria-live="polite" class="progress"></p>
+</section><section class="block" id="hw"><h2><span class="no">⑦</span>과제</h2><div class="hw">
+<ol>
+<li><b>실습 사진 제출:</b> 3분할, 대칭, 네거티브 스페이스 사진 3장과 세로 보너스 사진 1장을 제출합니다. 각 사진에 어떤 구도를 썼는지 한 줄씩 적습니다.</li>
+<li><b>구도 찾기:</b> 좋아하는 유튜브 영상에서 리딩 라인과 프레임 속 프레임이 쓰인 장면을 하나씩 캡처해 오세요.</li>
+<li><b>쇼츠 세이프존 점검:</b> 쇼츠 3편을 보며 자막과 얼굴이 어디에 있는지 관찰하고, 앱 화면에 가려진 글자가 있었는지 적어 오세요.</li>
+<li><b>다음 강 준비:</b> 6강은 카메라 무빙입니다. 짐벌이 있다면 가져오고, 없다면 휴대폰을 두 손으로 안정적으로 잡는 연습을 해 오세요.</li>
+</ol>
+</div></section><section class="block" id="gloss"><h2><span class="no">⑧</span>용어집</h2>
+<dl class="gloss"><div><dt>구도</dt><dd>화면 안에 피사체와 배경을 배치하는 방법</dd></div><div><dt>3분할</dt><dd>화면을 가로·세로 3등분한 선과 교차점에 피사체를 두는 구도</dd></div><div><dt>리딩 라인</dt><dd>화면 속의 선이 피사체를 향해 모여 시선을 이끄는 구도</dd></div><div><dt>프레임 속 프레임</dt><dd>문틀, 창문 같은 화면 안의 테두리로 피사체를 감싸는 구도</dd></div><div><dt>대칭</dt><dd>가운데 선을 기준으로 양쪽을 거울처럼 맞춘 구도</dd></div><div><dt>네거티브 스페이스</dt><dd>피사체 주변을 크게 비워 두는 구도. 빈 공간 자체가 표현이 됨</dd></div><div><dt>헤드룸</dt><dd>인물의 머리 위와 화면 위쪽 끝 사이의 여백</dd></div><div><dt>룩룸</dt><dd>인물이 바라보는 방향 앞쪽의 여백</dd></div><div><dt>격자선</dt><dd>카메라 화면을 9칸으로 나누는 안내선. 3분할과 수평 맞추기에 씀</dd></div><div><dt>180도 법칙</dt><dd>마주 보는 두 인물 사이의 선 한쪽에서만 카메라를 두는 규칙</dd></div><div><dt>이미지라인</dt><dd>180도 법칙에서 두 인물을 잇는 가상의 선. 액션 라인이라고도 함</dd></div><div><dt>세이프존</dt><dd>앱의 버튼, 제목에 가려지지 않는 안전한 화면 영역</dd></div><div><dt>9:16</dt><dd>세로 화면 비율. 쇼츠의 기본 비율(1080×1920)</dd></div></dl>
+</section><section class="block" id="src"><h2><span class="no">⑨</span>출처</h2>
+<ol class="src">
+<li>PostPlanify, 「YouTube Shorts Safe Zone Checker」 — 아래 약 300px(채널 이름, 구독, 설명, 사운드), 오른쪽 약 96px(버튼 줄), 위쪽은 노치에 따라 늘어남. <a href="https://postplanify.com/tools/youtube-shorts-safe-zone-checker">postplanify.com</a></li>
+<li>Poster.ly, 「YouTube Shorts Safe Zone Checker」 — 오른쪽 약 11%, 아래 약 20%, 왼쪽 약 5.5%. <a href="https://www.poster.ly/tools/youtube-shorts-safe-zone-checker">poster.ly</a></li>
+<li>Socialync, 「YouTube Shorts safe zone」 — 보수적 기준: 위 288px, 아래 672px, 왼쪽 48px, 오른쪽 192px, 위쪽은 검색·메뉴 버튼. <a href="https://www.socialync.io/tools/safe-zones/youtube-shorts">socialync.io</a></li>
+<li>PostEverywhere, 「YouTube Shorts aspect ratio」 — 오른쪽 약 120px, 아래 380px(20%), 위 약 180px. <a href="https://posteverywhere.ai/blog/youtube-shorts-aspect-ratio">posteverywhere.ai</a></li>
+<li>Samsung 지원, 「How do I enable the Grid lines setting on my Galaxy Device?」(2026.8) — 카메라 설정 → 구도 가이드 → 격자선. <a href="https://www.samsung.com/au/support/mobile-devices/enable-grid-on-camera">samsung.com</a></li>
+<li>Samsung 지원, 「How to use composition guide feature in Galaxy devices」(2026.9) — One UI 7 이전은 설정 → 격자선. <a href="https://www.samsung.com/in/support/mobile-devices/composition-guide-feature-in-galaxy-devices/">samsung.com</a></li>
+<li>SlashGear, 「How To Turn Your iPhone's Camera Grid On」 — 아이폰 격자는 설정 앱에서 켜고, 화면을 9칸으로 나눔. <a href="https://www.slashgear.com/1815196/how-to-turn-iphone-camera-grid-on-off">slashgear.com</a></li>
+</ol>
+<p class="src" style="color:var(--ink-2)">세이프존 수치는 여러 도구의 값을 바탕으로 정한 수업용 기준값이며, YouTube 앱 업데이트와 기기에 따라 달라질 수 있습니다. 예시 이미지 위의 가이드선은 개념을 보여 주는 표시입니다. 「AI 생성 예시」로 표시된 이미지는 수업용으로 생성한 예시입니다.</p>
+</section><nav aria-label="이전·다음 강" class="pager"><a href="L04.html"><small>← 이전 강</small>L04 샷 사이즈와 앵글</a><a class="next" href="L06.html"><small>다음 강 →</small>L06 카메라 무빙</a></nav></main>
+<footer class="foot">유튜브·쇼츠 영상제작 12강 배포용 교안 · 기준 시점 2026년 11월 · 정책과 메뉴 이름은 바뀔 수 있으니 각 강의 출처에서 최신 내용을 확인하세요.</footer>
+<script>
+{
+const gb=document.getElementById('guideBtn');
+gb.addEventListener('click',()=>{const off=document.body.classList.toggle('noguide');gb.textContent=off?'가이드선 켜기':'가이드선 끄기';gb.setAttribute('aria-pressed',String(!off))});
+const K='L05-form-v1';let store={};
+try{store=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){store={}}
+const saved=document.getElementById('saved');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store));saved.textContent='자동 저장됨'}catch(e){saved.textContent='이 브라우저에서는 저장되지 않아요. 인쇄해서 쓰세요.'}};
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{
+ if(store[el.dataset.k])el.textContent=store[el.dataset.k];
+ el.addEventListener('input',()=>{store[el.dataset.k]=el.textContent;save()});
+});
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(el=>{
+ el.checked=!!store[el.dataset.k];
+ el.addEventListener('change',()=>{store[el.dataset.k]=el.checked;save()});
+});
+document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+const clearBtn=document.getElementById('clearBtn');
+clearBtn.addEventListener('click',()=>{
+ if(clearBtn.dataset.arm!=='1'){clearBtn.dataset.arm='1';clearBtn.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기'},3000);return}
+ store={};try{localStorage.removeItem(K)}catch(e){}
+ document.querySelectorAll('[contenteditable][data-k]').forEach(el=>el.textContent='');
+ document.querySelectorAll('input[data-k]').forEach(el=>el.checked=false);
+ clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기';saved.textContent='비웠어요';
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L07 · 조명과 오디오 | 유튜브·쇼츠 영상제작 12강</title>
+<meta name="description" content="같은 스마트폰으로 찍어도 어떤 영상은 「방송 같고」 어떤 영상은 「집에서 찍은 것 같은」 이유는 대부분 빛과 소리입니다. 이번 강에서는 빛의 성질과 기본 조명 세팅 여덟 가지, 저예산으로 시작하는 방법, 그리고 영상">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 유튜브·쇼츠 영상제작 12강 · 공통 스타일 v1 ===== */
+:root{
+  --paper:#faf7f2; --card:#ffffff; --ink:#1c1b19; --ink-2:#4a4740; --ink-3:#7a766c;
+  --line:#e4ded3; --rec:#e5322d; --rec-soft:#fdeceb; --blue:#2563c9; --blue-soft:#e8f0fc;
+  --green:#1f8a5b; --green-soft:#e6f4ec; --amber:#c27a06; --amber-soft:#fdf3e1;
+  --violet:#6b46c1; --violet-soft:#efe9fb;
+  --body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --head:'Black Han Sans','Noto Sans KR',sans-serif;
+  --w:760px; --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+img,video,svg{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+p{margin:0 0 1em}
+strong{font-weight:700}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;background:#fff;border:1px solid #cfc8bb;border-bottom-width:3px;
+  border-radius:6px;padding:1px 7px;white-space:nowrap;color:var(--ink)}
+.path{font-weight:700;background:var(--blue-soft);color:#173f82;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2);font-size:1em}
+
+/* ----- 상단 바 ----- */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:var(--w);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:15px}
+.topbar .brand{font-family:var(--head);font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px var(--rec-soft);flex:none}
+.topbar .spacer{flex:1}
+.topbar a.home{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+
+/* ----- 본문 틀 ----- */
+main{max-width:var(--w);margin:0 auto;padding:28px 20px 80px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.3;letter-spacing:-.01em;margin:0}
+h1{font-size:40px;margin:.2em 0 .35em}
+h2{font-size:29px;margin:0 0 .7em;display:flex;gap:12px;align-items:flex-start}
+h2 .no{flex:none;font-size:15px;font-family:var(--body);font-weight:700;color:#fff;background:var(--ink);border-radius:999px;
+  padding:3px 12px;margin-top:6px;letter-spacing:.02em}
+h3{font-size:23px;margin:1.6em 0 .6em}
+h4{font-size:18px;margin:1.2em 0 .4em;font-weight:700}
+section.block{margin:56px 0 0;padding-top:8px}
+.lead{font-size:19px;color:var(--ink-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--rec);text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.meta li{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink-2)}
+
+/* ----- 강 안의 목차 ----- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:28px 0 0}
+.toc b{display:block;font-size:14px;color:var(--ink-3);margin-bottom:6px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 16px}
+.toc a{color:var(--ink);text-decoration:none;font-size:15.5px}
+.toc a:hover{color:var(--rec)}
+
+/* ----- 목표 ----- */
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:g}
+.goals li{counter-increment:g;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 14px 64px;position:relative}
+.goals li::before{content:counter(g);position:absolute;left:18px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--rec);color:#fff;
+  font-family:var(--head);font-size:18px;display:grid;place-items:center;line-height:1}
+
+/* ----- 개념 카드 ----- */
+.concept{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;margin:22px 0}
+.concept>h3{margin-top:0}
+.cstep{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:12px 0;border-top:1px dashed var(--line)}
+.cstep:first-of-type{border-top:0}
+.cstep>.k{font-size:14px;font-weight:700;color:var(--ink-3);padding-top:3px}
+.cstep>.v>p:last-child{margin-bottom:0}
+.cstep.def .v{font-size:18.5px;font-weight:700}
+.cstep.ana .k{color:var(--violet)}
+.cstep.ex .k{color:var(--blue)}
+.cstep.use .k{color:var(--green)}
+
+/* ----- 상자 ----- */
+.box{border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid}
+.box>b:first-child,.box>.bt{display:block;font-weight:700;margin-bottom:4px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.tip{background:var(--green-soft);border-color:#bfe3cf}
+.box.warn{background:var(--rec-soft);border-color:#f6c6c3}
+.box.note{background:var(--amber-soft);border-color:#f1d9a8}
+.box.info{background:var(--blue-soft);border-color:#c6d8f5}
+ul.tight,ol.tight{padding-left:1.3em;margin:0 0 1em}
+ul.tight li,ol.tight li{margin:.2em 0}
+
+/* ----- 그림 ----- */
+figure{margin:24px 0}
+figure.svg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+figure.svg svg{width:100%}
+figcaption{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+figure.svg figcaption{padding:0 4px}
+.svg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svg-grid>div{min-width:0}
+.svg-grid .cap{font-size:15px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+svg text{font-family:var(--body)}
+svg .h{font-family:var(--head)}
+
+/* 외부 에셋 자리 */
+figure.asset{margin:24px 0}
+figure.asset img,figure.asset video{width:100%;border-radius:var(--r);border:1px solid var(--line);background:#ece7de}
+figure.asset .ph{aspect-ratio:16/9;width:100%;border-radius:var(--r);border:2px dashed #b9b2a5;background:repeating-linear-gradient(135deg,#ebe7e0 0 14px,#e3ded5 14px 28px);
+  display:grid;place-items:center;text-align:center;padding:20px;color:#5b574f;font-size:16px;line-height:1.5}
+figure.asset .ph b{display:block;font-family:var(--head);font-weight:400;font-size:24px;color:var(--ink);margin-bottom:4px}
+figure.asset.tall .ph{aspect-ratio:9/16;max-width:360px;margin:0 auto}
+figure.asset.cover .ph{aspect-ratio:21/9}
+figure.asset.cover img{aspect-ratio:21/9;object-fit:cover}
+
+/* ----- 표(모바일에서 카드형으로 쌓임) ----- */
+table.t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px;margin:18px 0}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t th{background:#f2ede4;font-weight:700;font-size:14.5px}
+.t tr:last-child td{border-bottom:0}
+
+/* ----- 실습 단계 ----- */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 18px 56px;border-left:2px solid var(--line);margin-left:18px}
+ol.steps>li:last-child{border-left-color:transparent}
+ol.steps>li::before{content:counter(s);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:700;display:grid;place-items:center;font-size:16px}
+ol.steps>li>b:first-child{display:block;font-size:18px;margin-bottom:2px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15.5px;background:#f4f0e9;border-radius:10px;padding:8px 12px;margin:8px 0}
+.keys>span:nth-child(odd){font-weight:700;color:var(--ink-3)}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:22px 0}
+.lab>h3{margin-top:0}
+.lab .time{font-size:14px;font-weight:700;color:var(--rec);margin-left:8px;font-family:var(--body)}
+
+/* ----- 실수 ----- */
+.mistake{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0;background:var(--card)}
+.mistake .x,.mistake .o{padding:12px 18px 12px 50px;position:relative}
+.mistake .x{background:#fff6f5}
+.mistake .x::before,.mistake .o::before{position:absolute;left:16px;top:12px;font-weight:900;font-size:18px}
+.mistake .x::before{content:"✕";color:var(--rec)}
+.mistake .o::before{content:"✓";color:var(--green)}
+.mistake .x b,.mistake .o b{display:block}
+
+/* ----- 체크리스트 ----- */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.checklist input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid #b5ad9f;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.checklist input:checked{background:var(--green);border-color:var(--green)}
+.checklist input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checklist input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.checklist label:has(input:checked){background:var(--green-soft);border-color:#bfe3cf}
+.checklist label:has(input:checked) span{color:var(--ink-2)}
+.progress{font-size:14px;color:var(--ink-3);margin:10px 0 0}
+
+/* ----- 과제 ----- */
+.hw{background:var(--ink);color:#f4f1ea;border-radius:var(--r);padding:22px 24px}
+.hw h3{color:#fff;margin-top:0}
+.hw a{color:#9cc2ff}
+.hw ol{padding-left:1.3em;margin:0 0 1em}
+.hw .due{font-size:14.5px;color:#c9c3b6;margin:0}
+
+/* ----- 용어집 ----- */
+dl.gloss{margin:0;display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+dl.gloss>div{display:grid;grid-template-columns:210px 1fr;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}
+dl.gloss>div:first-child{border-top:0}
+dl.gloss dt{font-weight:700}
+dl.gloss dt small{display:block;font-weight:400;color:var(--ink-3);font-size:14px}
+dl.gloss dd{margin:0}
+
+/* ----- 출처 ----- */
+ol.src{font-size:15px;padding-left:1.4em;color:var(--ink-2)}
+ol.src li{margin:.35em 0}
+ol.src .d{color:var(--ink-3);font-size:14px}
+
+/* ----- 정답 접기 ----- */
+details.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.ans[open] summary{margin-bottom:6px}
+
+/* ----- 이전/다음 ----- */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--ink-3);font-size:13.5px}
+.pager a.next{text-align:right}
+.pager span.empty{display:block}
+footer.foot{max-width:var(--w);margin:0 auto;padding:24px 20px 48px;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+/* ===== 목차 페이지 ===== */
+.hero{padding:20px 0 8px}
+.hero h1{font-size:46px}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.parts{display:grid;gap:36px;margin-top:36px}
+.part>h2{font-size:24px;margin-bottom:14px}
+.part>h2 .no{background:var(--rec)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;text-decoration:none;color:var(--ink);
+  transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0}
+a.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,30,10,.08);border-color:#d6cdbd}
+.card .code{font-family:var(--head);font-size:15px;color:var(--rec);display:flex;justify-content:space-between;gap:8px}
+.card .code .st{font-family:var(--body);font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--green-soft);color:var(--green)}
+.card .code .st.soon{background:#efebe4;color:var(--ink-3)}
+.card h3{font-size:21px;margin:0}
+.card p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.card .tools{font-size:13px;color:var(--ink-3);margin-top:auto;padding-top:6px}
+div.card{opacity:.92}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--ink-2);margin:12px 0 0;padding:0;list-style:none}
+.legend b{display:inline-block;min-width:22px;text-align:center;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;margin-right:6px}
+
+/* ===== 반응형 ===== */
+@media (max-width:640px){
+  body{font-size:17px}
+  main{padding:20px 16px 64px}
+  h1{font-size:32px} .hero h1{font-size:34px}
+  h2{font-size:24px}
+  h3{font-size:21px}
+  .concept,.lab{padding:18px 16px}
+  .cstep{grid-template-columns:1fr;gap:2px}
+  .svg-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  dl.gloss>div{grid-template-columns:1fr;gap:2px}
+  ol.steps>li{padding-left:40px;margin-left:16px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+  table.t,table.t thead,table.t tbody,table.t tr,table.t th,table.t td{display:block;width:100%}
+  table.t thead{display:none}
+  table.t tr{border-bottom:1px solid var(--line);padding:6px 0}
+  table.t tr:last-child{border-bottom:0}
+  table.t td{border:0;padding:4px 14px}
+  table.t td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--ink-3)}
+  .topbar .in{padding:8px 16px}
+}
+
+/* ===== 인쇄(A4) ===== */
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--paper:#fff}
+  body{font-size:10.5pt;line-height:1.65;background:#fff}
+  .topbar,.toc,.pager,.progress,footer.foot{display:none!important}
+  main{max-width:none;padding:0}
+  h1{font-size:24pt} h2{font-size:17pt} h3{font-size:13.5pt}
+  section.block{margin-top:10mm}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  figure,.concept .cstep,.mistake,.lab ol.steps>li,.goals li,table.t tr,dl.gloss>div,.box,.checklist label{break-inside:avoid;page-break-inside:avoid}
+  .concept,.lab,figure.svg{border-color:#ccc}
+  .hw{background:#fff;color:#000;border:2px solid #000}
+  .hw h3{color:#000} .hw .due{color:#333}
+  a{color:#000;text-decoration:none}
+  ol.src a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+  details.ans{display:block} details.ans>*{display:block}
+  .checklist input{border-color:#555}
+  figure.asset .ph{background:#f2f2f2}
+  .cards{grid-template-columns:1fr 1fr}
+  a.card{break-inside:avoid}
+  figure.svg svg{max-width:120mm!important;margin:0 auto}
+  .svg-grid svg{max-width:none!important}
+  figure.asset.cover .ph{aspect-ratio:auto;height:45mm}
+  *{box-shadow:none!important}
+}
+.cstep>.wide{grid-column:1/-1;min-width:0}
+@media (max-width:640px){figure.svg{padding:10px}}
+@media (max-width:640px){.concept{padding:18px 14px} .concept .wide figure.svg{margin-left:-6px;margin-right:-6px;padding:8px}}
+</style>
+<style>
+.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--ink);color:#fff;margin-right:6px;vertical-align:2px}
+.tag.r{background:var(--rec)}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2)}
+.svg{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+.svg svg{display:block;width:100%;min-width:560px;height:auto}
+.svg text{font-family:"Noto Sans KR",sans-serif}
+.hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.hook{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.hook h4{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.hook h4 span{font-family:"Black Han Sans",sans-serif;font-weight:400;color:var(--rec);font-size:22px}
+.hook .say{background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:500}
+.hook .say::before{content:"예시 대본 ";font-size:13px;font-weight:700;color:var(--rec);display:block}
+.hook p{font-size:15.5px;margin:6px 0;color:var(--ink-2)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:620px}
+.form td[contenteditable],.form .fill{background:#fffdf6;min-height:44px}
+.form td[contenteditable]:focus,.fill:focus,.memo:focus{outline:3px solid var(--rec);outline-offset:-3px}
+.fill{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:52px;margin:8px 0}
+.fill:empty::before,.memo:empty::before{content:attr(data-ph);color:#a3a19b}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.choices label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15.5px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--rec);flex:none}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.cut{border:1px solid var(--line);border-radius:10px;padding:10px}
+.cut .frame{aspect-ratio:9/16;max-height:300px;margin:0 auto 8px;border:2px solid var(--ink);border-radius:8px;position:relative;background:repeating-linear-gradient(0deg,transparent 0 23px,#f1efe9 23px 24px)}
+.cut .frame span{position:absolute;top:6px;left:8px;font:700 15px/1 "Noto Sans KR";background:var(--ink);color:#fff;padding:3px 7px;border-radius:4px}
+.memo{display:block;min-height:66px;font-size:14.5px;line-height:1.6;border-top:1px dashed var(--line);padding-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px "Noto Sans KR";min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+.saved{font-size:14px;color:var(--ink-2);align-self:center}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:640px){.hooks{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+:root{--tint:#f3efe7;--slate:#5b7083}
+/* 원래 스타일 위에 얹는 보정 */
+figure.svg .svg{border:0;padding:0;background:transparent;overflow-x:auto}
+figure.svg .svg svg{min-width:560px;width:100%;height:auto}
+figure.svg svg text{font-family:'Noto Sans KR',sans-serif}
+.svg text{font-family:'Noto Sans KR',sans-serif}
+.box.note{font-size:16px}
+.concept .cstep .v p{margin:0 0 .5em}
+.mistake .o b.fix{display:block}
+.hw ol{margin:0}
+ul.checklist{list-style:none;padding:0}
+table.t.form td[contenteditable]{min-height:44px;background:#fffdf6}
+table.t.form td[contenteditable]:empty::after{content:"\00a0"}
+.lead{margin-top:0}
+dl.gloss dt small{display:block}
+@media (max-width:640px){figure.svg .svg svg{min-width:520px}}
+@media print{figure.svg .svg svg{min-width:0}}
+
+/* 이 강 전용 */
+
+
+.note{font-size:15px;color:var(--ink-2)}
+.path{font-weight:700}
+.lt{border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;margin:18px 0}
+.lt h4{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 10px;font-size:21px}
+.lt h4 .num{font-family:"Black Han Sans",sans-serif;font-weight:400;color:var(--rec);font-size:24px}
+.lt h4 small{font-size:14.5px;font-weight:400;color:var(--ink-2)}
+.ltgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.ltgrid figure{margin:0}
+.plan svg{display:block;width:100%;height:auto}
+.plan svg text,.svg svg text{font-family:"Noto Sans KR",sans-serif}
+.mvd{display:grid;grid-template-columns:6.5em minmax(0,1fr);margin:8px 0 0;font-size:15.5px;line-height:1.65}
+.mvd dt{font-weight:700;padding:7px 0;border-top:1px solid var(--line)}
+.mvd dd{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
+.chips a{display:inline-block;padding:5px 11px;border-radius:999px;background:var(--tint);font-size:14px;text-decoration:none;border:1px solid var(--line)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:18px 0}
+.side figure{margin:0}
+@media(max-width:600px){.ltgrid{grid-template-columns:1fr}.plan{max-width:300px;margin:0 auto;width:100%}.mvd{grid-template-columns:1fr}.mvd dd{border-top:0;padding-top:0}.side{grid-template-columns:1fr}}
+@media print{.lt,.side{break-inside:avoid}}
+</style>
+<script>
+/* 에셋 자리표시: 파일이 없으면 회색 상자에 ID · 담당 · 내용 표시 */
+var OWNER={G:'Gemini 이미지',V:'Gemini Veo 영상',C:'ChatGPT 이미지',S:'직접 캡처'};
+function ph(el){
+  var f=el.closest('figure');
+  if(!f||f.classList.contains('missing'))return;
+  var id=f.getAttribute('data-id')||'';
+  var who=OWNER[(id.split('_')[1]||'').charAt(0)]||'';
+  var what=el.getAttribute('alt')||el.getAttribute('aria-label')||'';
+  var box=document.createElement('div');
+  box.className='ph';
+  box.setAttribute('role','img');
+  box.setAttribute('aria-label',id+' 자리표시: '+what);
+  box.innerHTML='<div><b>'+id+'</b>'+who+' · '+what+'</div>';
+  el.replaceWith(box);
+  f.classList.add('missing');
+}
+/* 체크리스트: 클릭하면 체크, 같은 브라우저에서는 다시 열어도 유지 */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('figure.asset video').forEach(function(v){
+    if(v.error)ph(v);
+    v.addEventListener('error',function(){ph(v)});
+    var s=v.querySelector('source');
+    if(s)s.addEventListener('error',function(){ph(v)});
+  });
+  document.querySelectorAll('ul.checklist').forEach(function(list,li){
+    var boxes=list.querySelectorAll('input[type=checkbox]');
+    var out=list.parentNode.querySelector('.progress');
+    var key='yt12:'+location.pathname.split('/').pop()+':'+li;
+    var saved=[];
+    try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    function update(){
+      var n=0,st=[];
+      boxes.forEach(function(b,i){if(b.checked){n++;st.push(i)}});
+      if(out)out.textContent=boxes.length+'개 중 '+n+'개 완료';
+      try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}
+    }
+    boxes.forEach(function(b,i){
+      if(saved.indexOf(i)>-1)b.checked=true;
+      b.addEventListener('change',update);
+    });
+    update();
+  });
+});
+</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="rec-dot"></span>유튜브·쇼츠 영상제작 12강</a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">☰ 목차</a>
+</div></header>
+<main><figure class="asset cover" data-id="L07_C_00">
+<img alt="7강 표지: 소프트박스 조명, 마이크, 반쯤 빛을 받은 얼굴 일러스트" onerror="ph(this)" src="assets/L07/L07_C_00.webp"/>
+
+<figcaption>L07 표지 일러스트 · AI 생성 예시</figcaption></figure><span class="eyebrow"><span class="rec-dot"></span>L07 · 조명과 오디오</span><h1>비싼 카메라보다<br/>빛 하나, 마이크 하나</h1><p class="lead">같은 스마트폰으로 찍어도 어떤 영상은 「방송 같고」 어떤 영상은 「집에서 찍은 것 같은」 이유는 대부분 빛과 소리입니다. 이번 강에서는 빛의 성질과 기본 조명 세팅 여덟 가지, 저예산으로 시작하는 방법, 그리고 영상보다 더 중요한 소리를 깨끗하게 녹음하는 법을 배웁니다.</p><nav aria-label="이 강의 목차" class="toc"><b>이 강의 순서</b><ol><li><a href="#goal">① 이번 강에서 배울 것</a></li><li><a href="#map">② 한눈에 보기</a></li><li><a href="#light">③ 핵심 개념</a></li><li><a href="#lab">④ 따라 하기 실습</a></li><li><a href="#mist">⑤ 자주 하는 실수와 해결법</a></li><li><a href="#check">⑥ 체크리스트</a></li><li><a href="#hw">⑦ 과제</a></li><li><a href="#gloss">⑧ 용어집</a></li><li><a href="#src">⑨ 출처</a></li></ol></nav>
+<section class="block" id="goal"><h2><span class="no">①</span>이번 강에서 배울 것</h2>
+<ol class="goals">
+<li>빛의 세 가지 성질(<b>하드·소프트, 방향, 색온도</b>)을 구분하고, 장면에 맞는 빛을 고를 수 있다.</li>
+<li><b>키 라이트 하나에서 3점 조명까지</b> 단계별로 세팅하고, 창문과 반사판으로 저예산 조명을 만들 수 있다.</li>
+<li>마이크를 상황에 맞게 고르고, <b>방 울림을 줄이고 녹음 레벨을 -12dB 근처</b>로 맞춰 깨끗한 소리를 녹음할 수 있다.</li>
+</ol>
+</section><section class="block" id="map"><h2><span class="no">②</span>한눈에 보기</h2>
+<p>이 강의 순서는 촬영 준비 순서와 같습니다. 빛 세 단계, 소리 두 단계입니다.</p>
+<figure class="svg">
+<div class="svg"><svg aria-label="촬영 준비 5단계: 빛 고르기, 키 라이트 위치, 필과 백 추가, 마이크 가까이, 레벨 -12dB" role="img" viewbox="0 0 720 170">
+<defs><marker id="ar" markerheight="6" markerwidth="6" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0L10,5L0,10z" fill="#16181d"></path></marker></defs>
+<g text-anchor="middle">
+<g fill="#e23b2e" font-size="13" font-weight="700"><text x="76" y="30">빛 1</text><text x="218" y="30">빛 2</text><text x="360" y="30">빛 3</text><text x="502" y="30">소리 1</text><text x="644" y="30">소리 2</text></g>
+<rect fill="#ffd27a" height="84" rx="10" width="124" x="14" y="40"></rect>
+<rect fill="#ffd27a" height="84" rx="10" width="124" x="156" y="40"></rect>
+<rect fill="#ffd27a" height="84" rx="10" width="124" x="298" y="40"></rect>
+<rect fill="#16181d" height="84" rx="10" width="124" x="440" y="40"></rect>
+<rect fill="#16181d" height="84" rx="10" width="124" x="582" y="40"></rect>
+<g font-size="16" font-weight="700"><text x="76" y="76">빛 고르기</text><text x="218" y="76">키 라이트</text><text x="360" y="76">필·백 추가</text><text fill="#fff" x="502" y="76">마이크 가까이</text><text fill="#fff" x="644" y="76">레벨 맞추기</text></g>
+<g font-size="13"><text x="76" y="102">부드럽게, 한 색으로</text><text x="218" y="102">45도 앞, 눈보다 위</text><text x="360" y="102">그림자·윤곽 정리</text><text fill="#fff" x="502" y="102">입에서 한 뼘</text><text fill="#fff" x="644" y="102">-12dB 근처</text></g>
+</g>
+<g marker-end="url(#ar)" stroke="#16181d" stroke-width="2.5"><path d="M139,82H153"></path><path d="M281,82H295"></path><path d="M423,82H437"></path><path d="M565,82H579"></path></g>
+<text fill="#5b6068" font-size="13.5" text-anchor="middle" x="360" y="156">조명은 하나부터 시작해 필요할 때만 더하고, 소리는 「가까이」가 거의 전부입니다.</text>
+</svg></div>
+<figcaption>촬영 준비 5단계. 조명 세 단계를 거친 뒤 소리 두 단계로 넘어갑니다.</figcaption>
+</figure>
+</section><section class="block" id="light"><h2><span class="no">③</span>핵심 개념</h2>
+
+<article class="concept"><h3>1. 빛의 성질 ① 하드 라이트와 소프트 라이트</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">하드 라이트는 경계가 선명한 그림자를 만드는 딱딱한 빛이고, 소프트 라이트는 그림자 경계가 부드럽게 번지는 빛입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>손전등과 흐린 날의 하늘을 떠올려 보세요. 손전등은 작은 점에서 나오는 빛이라 벽에 비친 손 그림자가 또렷합니다(하드). 흐린 날은 하늘 전체가 커다란 조명이 되어 그림자가 거의 없습니다(소프트).</p></div></div></article>
+
+<figure class="svg">
+<div class="svg"><svg aria-label="하드 라이트는 작은 광원에서 선명한 그림자, 소프트 라이트는 큰 광원에서 부드러운 그림자를 만든다" role="img" viewbox="0 0 720 270">
+<defs>
+<radialgradient cx=".35" cy=".35" id="ball" r=".8"><stop offset="0" stop-color="#fff"></stop><stop offset=".6" stop-color="#c9c6bf"></stop><stop offset="1" stop-color="#5b6068"></stop></radialgradient>
+<radialgradient cx=".5" cy=".5" id="soft" r=".5"><stop offset="0" stop-color="#16181d" stop-opacity=".55"></stop><stop offset="1" stop-color="#16181d" stop-opacity="0"></stop></radialgradient>
+</defs>
+<rect fill="#f7f5f0" height="250" rx="12" width="340" x="10" y="10"></rect><rect fill="#f7f5f0" height="250" rx="12" width="340" x="370" y="10"></rect>
+<circle cx="70" cy="56" fill="#ffb300" r="9"></circle><g stroke="#ffb300" stroke-width="2"><path d="M70,38V30M52,56H44M88,56H96M57,43L51,37M83,43L89,37"></path></g>
+<path d="M70,56L185,160L255,190" fill="none" stroke="#ffb300" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<ellipse cx="250" cy="196" fill="#16181d" rx="58" ry="10"></ellipse>
+<circle cx="190" cy="160" fill="url(#ball)" r="30"></circle>
+<path d="M30,206H330" stroke="#c9c6bf" stroke-width="2"></path>
+<text font-size="15" font-weight="700" text-anchor="middle" x="180" y="232">하드 라이트: 작은 광원</text>
+<text fill="#5b6068" font-size="12.5" text-anchor="middle" x="180" y="250">한낮 햇빛, 맨 전구 → 그림자 경계가 선명</text>
+<rect fill="#fff" height="60" rx="6" stroke="#16181d" stroke-width="3" width="96" x="398" y="36"></rect><path d="M494,40L540,70M494,92L540,104" stroke="#ffd27a" stroke-width="3"></path>
+<ellipse cx="610" cy="198" fill="url(#soft)" rx="80" ry="16"></ellipse>
+<circle cx="560" cy="160" fill="url(#ball)" r="30"></circle>
+<path d="M390,206H690" stroke="#c9c6bf" stroke-width="2"></path>
+<text font-size="15" font-weight="700" text-anchor="middle" x="540" y="232">소프트 라이트: 큰 광원</text>
+<text fill="#5b6068" font-size="12.5" text-anchor="middle" x="540" y="250">창문, 소프트박스, 흐린 날 → 그림자가 부드럽게 번짐</text>
+</svg></div>
+<figcaption>광원이 피사체보다 크고 가까울수록 빛은 부드러워집니다.</figcaption>
+</figure>
+<p><b>언제 쓰나:</b> 얼굴이 나오는 유튜브 영상은 대부분 <b>소프트 라이트</b>가 좋습니다. 피부 결과 주름이 덜 도드라지고 편안해 보입니다. 하드 라이트는 강렬한 분위기, 여름 햇살 느낌, 그림자를 연출하고 싶을 때 씁니다. 조명 앞에 소프트박스를 씌우거나, 흰 벽이나 천장에 빛을 튕겨 보내면(바운스) 하드 라이트를 소프트 라이트로 바꿀 수 있습니다.</p>
+
+<article class="concept"><h3>2. 빛의 성질 ② 방향</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">빛이 어느 쪽에서 오느냐에 따라 얼굴의 입체감과 분위기가 달라집니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>찰흙 조각에 손전등을 비춰 보는 것과 같습니다. 정면에서 비추면 평평한 그림 같고, 옆에서 비추면 코와 광대가 도드라져 조각처럼 보입니다.</p></div></div></article>
+
+<figure class="svg">
+<div class="svg"><svg aria-label="빛의 방향: 정면광은 평평하고 밝음, 측면광은 입체적이고 극적, 역광은 윤곽만 빛나고 분위기가 있음" role="img" viewbox="0 0 720 230">
+<defs>
+<radialgradient cx=".5" cy=".45" id="front" r=".6"><stop offset="0" stop-color="#ffe6c7"></stop><stop offset="1" stop-color="#e6b98f"></stop></radialgradient>
+<lineargradient id="sidel" x1="0" x2="1"><stop offset="0" stop-color="#ffe6c7"></stop><stop offset=".55" stop-color="#d8a57a"></stop><stop offset="1" stop-color="#3a2a22"></stop></lineargradient>
+<radialgradient cx=".5" cy=".5" id="back" r=".5"><stop offset=".8" stop-color="#2a221d"></stop><stop offset=".95" stop-color="#ffe6a8"></stop><stop offset="1" stop-color="#ffe6a8"></stop></radialgradient>
+</defs>
+<rect fill="#f7f5f0" height="210" rx="12" width="220" x="10" y="10"></rect><rect fill="#f7f5f0" height="210" rx="12" width="220" x="250" y="10"></rect><rect fill="#f7f5f0" height="210" rx="12" width="220" x="490" y="10"></rect>
+<ellipse cx="120" cy="100" fill="url(#front)" rx="44" ry="54"></ellipse><path d="M120,40V20" stroke="#ffb300" stroke-width="3"></path><text font-size="0" x="120" y="34"></text>
+<ellipse cx="360" cy="100" fill="url(#sidel)" rx="44" ry="54"></ellipse><path d="M290,100H270" stroke="#ffb300" stroke-width="3"></path>
+<rect fill="#2f3238" height="210" rx="12" width="220" x="490" y="10"></rect>
+<ellipse cx="600" cy="100" fill="url(#back)" rx="46" ry="56"></ellipse>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="120" y="182">정면광</text><text x="360" y="182">측면광</text><text fill="#fff" x="600" y="182">역광</text></g>
+<g font-size="12.5" text-anchor="middle"><text fill="#5b6068" x="120" y="202">평평하고 밝음, 정보 전달</text><text fill="#5b6068" x="360" y="202">입체적이고 극적</text><text fill="#d6d3cc" x="600" y="202">윤곽만 빛남, 분위기</text></g>
+</svg></div>
+<figcaption>빛의 방향 세 가지. 실제 조명 세팅은 이 세 방향을 섞어서 만듭니다.</figcaption>
+</figure>
+<p><b>높이도 방향입니다.</b> 빛은 눈보다 약간 위에서 내려올 때 가장 자연스럽습니다. 해가 위에 있기 때문입니다. 아래에서 비추면 공포 영화의 손전등 얼굴이 되고, 천장 등처럼 바로 위에서만 비추면 눈 밑이 퀭해집니다.</p>
+
+<article class="concept"><h3>3. 빛의 성질 ③ 색온도: 한 장면에는 한 가지 색의 빛</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">색온도는 빛의 색을 켈빈(K)이라는 숫자로 나타낸 것입니다. 숫자가 낮을수록 주황빛, 높을수록 푸른빛입니다.</div></div></article>
+<p>3강에서 카메라의 화이트밸런스를 고정하는 법을 배웠습니다. 조명에서는 한 걸음 더 나아가 <b>화면 안의 빛 색을 하나로 맞추는 것</b>이 중요합니다. 주황빛 전구와 푸른 창밖 햇빛이 한 얼굴에 섞이면, 화이트밸런스를 어디에 맞춰도 한쪽은 이상한 색이 됩니다.</p>
+<figure class="svg">
+<div class="svg"><svg aria-label="색온도 눈금: 촛불 약 2000K부터 그늘 약 7500K까지. 오른쪽은 주황빛과 푸른빛이 한 얼굴에 섞인 나쁜 예" role="img" viewbox="0 0 720 230">
+<defs><lineargradient id="kk" x1="0" x2="1"><stop offset="0" stop-color="#f28a2e"></stop><stop offset=".17" stop-color="#ffc58a"></stop><stop offset=".55" stop-color="#ffffff"></stop><stop offset=".75" stop-color="#cfe0ff"></stop><stop offset="1" stop-color="#7aa7f0"></stop></lineargradient>
+<lineargradient id="mix" x1="0" x2="1"><stop offset="0" stop-color="#f6b26b"></stop><stop offset=".5" stop-color="#e9d6c8"></stop><stop offset="1" stop-color="#9ec0f5"></stop></lineargradient></defs>
+<rect fill="url(#kk)" height="34" rx="6" stroke="#16181d" stroke-width="1.5" width="460" x="20" y="80"></rect>
+<g stroke="#16181d" stroke-width="2"><path d="M20,70V80M97,70V80M288,70V80M74,114V124M173,114V124M365,114V124"></path></g>
+<g font-size="13.5" text-anchor="middle">
+<text font-weight="700" text-anchor="start" x="14" y="44">촛불</text><text fill="#5b6068" text-anchor="start" x="14" y="62">약 2000K</text>
+<text font-weight="700" x="110" y="44">전구색 LED</text><text fill="#5b6068" x="110" y="62">약 3000K</text>
+<text font-weight="700" x="288" y="44">한낮 햇빛</text><text fill="#5b6068" x="288" y="62">약 5500K</text>
+<text font-weight="700" x="74" y="142">백열등</text><text fill="#5b6068" x="74" y="160">약 2700K</text>
+<text font-weight="700" x="173" y="142">형광등</text><text fill="#5b6068" x="173" y="160">약 4000K</text>
+<text font-weight="700" x="365" y="142">흐린 날</text><text fill="#5b6068" x="365" y="160">약 6500K</text>
+</g>
+<g fill="#5b6068" font-size="12.5"><text x="20" y="190">주황빛(따뜻함)</text><text text-anchor="end" x="480" y="190">푸른빛(차가움)</text></g>
+<rect fill="#f7f5f0" height="190" rx="12" width="200" x="510" y="20"></rect>
+<ellipse cx="610" cy="100" fill="url(#mix)" rx="44" ry="54"></ellipse>
+<text fill="#e23b2e" font-size="14" font-weight="700" text-anchor="middle" x="610" y="182">✕ 색이 섞인 얼굴</text>
+<text fill="#5b6068" font-size="12" text-anchor="middle" x="610" y="200">왼쪽 전구 + 오른쪽 창밖 햇빛</text>
+</svg></div>
+<figcaption>색온도 눈금(대략값)과 색이 섞인 나쁜 예. 숫자는 조명 제품마다 조금씩 다릅니다.</figcaption>
+</figure>
+<div class="box warn"><b>한 가지 색으로 맞추는 방법</b><br/>① 낮에 창문 빛을 쓸 거라면 방의 전구는 끄거나, 조명을 주광색(약 5000~5600K)으로 맞춥니다. ② 밤에 따뜻한 분위기를 원하면 창문 커튼을 치고 전구색(약 3000K) 조명들로 통일합니다. ③ 색을 바꿀 수 있는 <b>바이컬러 LED</b>를 쓰면 주변 빛에 맞춰 조명 색을 돌려 맞출 수 있습니다.</div>
+<div class="box note"><p>같은 LED 전구라도 「전구색(약 3000K)」과 「주광색(약 5000~6500K)」 제품이 따로 있습니다. 조명을 살 때는 상자에 적힌 K 숫자를 확인하세요.</p></div>
+<h3 id="setups">4. 조명 세팅 8가지: 하나에서 시작해 필요한 만큼만 더한다</h3>
+<p>조명 세팅은 언제나 <b>가장 밝은 주 조명인 키 라이트 하나</b>에서 시작합니다. 그다음 그림자를 채우는 <span class="term">필 라이트 <small>(Fill light, 보조광)</small></span>, 인물 윤곽을 살리는 <span class="term">백 라이트 <small>(Back light, 역광·림 라이트)</small></span>를 필요할 때 더합니다. 아래 예시 사진 8장은 같은 사람, 같은 자리에서 조명만 바꾼 것입니다. 오른쪽 그림은 위에서 내려다본 조명 배치입니다.</p>
+<ul class="chips">
+<li><a href="#l01">01 키 하나</a></li><li><a href="#l02">02 키+필</a></li><li><a href="#l03">03 3점 조명</a></li><li><a href="#l04">04 렘브란트</a></li><li><a href="#l05">05 버터플라이</a></li><li><a href="#l06">06 스플릿</a></li><li><a href="#l07">07 창문 자연광</a></li><li><a href="#l08">08 실용 조명</a></li>
+</ul>
+<article class="lt" id="l01">
+<h4><span class="num">01</span>키 라이트 하나 <small>Key only</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_01"><img alt="키 라이트 하나 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_01.webp"/><figcaption>키 라이트 하나 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="키 라이트 1개, 45도 앞쪽 옆" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><g transform="translate(62,140) rotate(-44.0)"><path d="M0,0L67,-22L67,22Z" fill="#ffd27a" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="end" x="44" y="144">키</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">키 라이트 1개, 45도 앞쪽 옆</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>가장 밝은 주 조명 하나만 씁니다. 얼굴 한쪽은 밝고 반대쪽은 그림자가 짙습니다.</dd><dt>느낌·쓰임</dt><dd>극적이고 진지한 분위기. 고백, 인터뷰의 진지한 순간.</dd></dl>
+</article>
+<article class="lt" id="l02">
+<h4><span class="num">02</span>키 + 필 <small>Key + Fill</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_02"><img alt="키 + 필 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_02.webp"/><figcaption>키 + 필 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="키 + 반대쪽 약한 필" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><g transform="translate(62,140) rotate(-44.0)"><path d="M0,0L67,-22L67,22Z" fill="#ffd27a" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="end" x="44" y="144">키</text><g transform="translate(182,140) rotate(-137.9)"><path d="M0,0L70,-22L70,22Z" fill="#ffd27a" opacity=".25"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#8d929a"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="start" x="200" y="144">필</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">키 + 반대쪽 약한 필</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>키 반대쪽에 약한 조명(또는 반사판)을 더해 그림자를 부드럽게 채웁니다.</dd><dt>느낌·쓰임</dt><dd>자연스럽고 편안한 얼굴. 토킹헤드 영상의 기본.</dd></dl>
+</article>
+<article class="lt" id="l03">
+<h4><span class="num">03</span>3점 조명 <small>Three-point</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_03"><img alt="3점 조명 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_03.webp"/><figcaption>3점 조명 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="키 + 필 + 뒤에서 백 라이트" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><g transform="translate(62,140) rotate(-44.0)"><path d="M0,0L67,-22L67,22Z" fill="#ffd27a" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="end" x="44" y="144">키</text><g transform="translate(182,140) rotate(-137.9)"><path d="M0,0L70,-22L70,22Z" fill="#ffd27a" opacity=".25"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#8d929a"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="start" x="200" y="144">필</text><g transform="translate(180,36) rotate(141.3)"><path d="M0,0L63,-22L63,22Z" fill="#fff3c4" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="start" x="198" y="40">백</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">키 + 필 + 뒤에서 백 라이트</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>키와 필에 더해, 뒤쪽에서 머리와 어깨 윤곽을 밝히는 백 라이트를 씁니다.</dd><dt>느낌·쓰임</dt><dd>인물이 배경에서 또렷하게 떨어져 보이는 「방송 같은」 화면.</dd></dl>
+</article>
+<article class="lt" id="l04">
+<h4><span class="num">04</span>렘브란트 <small>Rembrandt</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_04"><img alt="렘브란트 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_04.webp"/><figcaption>렘브란트 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="키를 더 옆으로, 눈보다 높게" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><g transform="translate(52,112) rotate(-22.4)"><path d="M0,0L60,-22L60,22Z" fill="#ffd27a" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="start" x="18" y="150">키 (높게)</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text font-size="0" x="120" y="190"></text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">키를 더 옆으로, 눈보다 높게</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>키를 더 옆으로, 눈보다 높게 둡니다. 그림자 쪽 뺨에 작은 빛의 삼각형이 생깁니다.</dd><dt>느낌·쓰임</dt><dd>고전적이고 깊이 있는 분위기. 다큐 인터뷰, 감성 영상.</dd></dl>
+</article>
+<article class="lt" id="l05">
+<h4><span class="num">05</span>버터플라이 <small>Butterfly</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_05"><img alt="버터플라이 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_05.webp"/><figcaption>버터플라이 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="키를 정면 위에, 아래에서 반사판" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><g transform="translate(120,140) rotate(-90.0)"><path d="M0,0L42,-22L42,22Z" fill="#ffd27a" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="start" x="140" y="146">키 (위에서)</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><rect fill="#fff" height="5" rx="2" stroke="#5b6068" width="44" x="98" y="108"></rect><text fill="#5b6068" font-size="10.5" x="14" y="104">반사판(턱 아래)</text><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">키를 정면 위에, 아래에서 반사판</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>키를 얼굴 정면 위에 둡니다. 코 아래에 나비 모양의 작은 그림자가 생깁니다.</dd><dt>느낌·쓰임</dt><dd>밝고 화사한 얼굴. 뷰티, 패션, 제품 리뷰.</dd></dl>
+</article>
+<article class="lt" id="l06">
+<h4><span class="num">06</span>스플릿 <small>Split</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_06"><img alt="스플릿 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_06.webp"/><figcaption>스플릿 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="키를 정확히 옆(90도)에" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><g transform="translate(206,84) rotate(180)"><path d="M0,0L72,-22L72,22Z" fill="#ffd27a" opacity=".55"></path><path d="M-10,-14H6L12,-20V20L6,14H-10Z" fill="#16181d"></path></g><text fill="#16181d" font-size="12" font-weight="700" text-anchor="middle" x="206" y="64">키</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">키를 정확히 옆(90도)에</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>키를 얼굴의 정확히 옆(90도)에 둡니다. 얼굴이 절반씩 밝고 어둡게 나뉩니다.</dd><dt>느낌·쓰임</dt><dd>강렬함, 갈등, 미스터리. 짧게 쓰는 연출용.</dd></dl>
+</article>
+<article class="lt" id="l07">
+<h4><span class="num">07</span>창문 자연광 <small>Window light</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_07"><img alt="창문 자연광 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_07.webp"/><figcaption>창문 자연광 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="창문을 키 라이트로, 반대쪽 반사판" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><rect fill="#cfe0ff" height="110" stroke="#16181d" width="12" x="14" y="34"></rect><text font-size="12" font-weight="700" x="30" y="30">창문</text><path d="M26,50L106,74L106,94L26,128Z" fill="#cfe0ff" opacity=".6"></path><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><rect fill="#fff" height="56" stroke="#16181d" width="6" x="178" y="58"></rect><text fill="#5b6068" font-size="11" x="190" y="90">반사판</text><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">창문을 키 라이트로, 반대쪽 반사판</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>창문을 커다란 키 라이트로 씁니다. 창을 옆이나 비스듬히 앞에 두고 앉습니다.</dd><dt>느낌·쓰임</dt><dd>부드럽고 자연스러운 빛. 돈이 들지 않는 최고의 조명.</dd></dl>
+</article>
+<article class="lt" id="l08">
+<h4><span class="num">08</span>실용 조명 무드 <small>Practical</small></h4>
+<div class="ltgrid">
+<figure class="asset" data-id="L07_C_08"><img alt="실용 조명 무드 조명으로 찍은 인물 사진" onerror="ph(this)" src="assets/L07/L07_C_08.webp"/><figcaption>실용 조명 무드 · AI 생성 예시</figcaption></figure>
+<figure class="plan"><svg aria-label="화면 안의 조명으로 분위기" role="img" viewbox="0 0 240 210"><rect fill="#f7f5f0" height="208" rx="10" width="238" x="1" y="1"></rect><text fill="#5b6068" font-size="11.5" font-weight="700" x="12" y="20">위에서 본 조명 배치</text><path d="M30,26H210" stroke="#4f8fe0" stroke-width="6"></path><text fill="#4f8fe0" font-size="11" font-weight="700" text-anchor="middle" x="120" y="44">벽의 LED 줄조명</text><ellipse cx="120" cy="84" fill="#5b7083" rx="22" ry="12"></ellipse><circle cx="120" cy="84" fill="#16181d" r="10"></circle><path d="M116,93L120,99L124,93" fill="#16181d"></path><circle cx="176" cy="96" fill="#f2a541" r="11"></circle><path d="M176,96L134,84" opacity=".35" stroke="#f2a541" stroke-width="10"></path><text font-size="11" font-weight="700" x="192" y="100">스탠드</text><g transform="translate(120,180) rotate(-90)"><rect fill="#16181d" height="18" rx="3" width="20" x="-12" y="-9"></rect><path d="M8,-5L17,-9V9L8,5Z" fill="#16181d"></path></g><text fill="#5b6068" font-size="11" x="136" y="186">카메라</text><text fill="#5b6068" font-size="11.5" text-anchor="middle" x="120" y="204">화면 안의 조명으로 분위기</text></svg></figure>
+</div>
+<dl class="mvd"><dt>배치</dt><dd>화면 안에 보이는 스탠드, 줄조명 같은 조명으로 분위기를 만듭니다.</dd><dt>느낌·쓰임</dt><dd>따뜻하고 아늑한 밤 분위기. 공부·게임 방송, 감성 브이로그.</dd></dl>
+</article>
+<div class="box tip"><b>키와 필의 밝기 비율</b><br/>필 라이트는 키보다 확실히 어두워야 합니다. 둘이 같은 밝기면 얼굴이 평평해져 정면광과 다를 게 없습니다. 처음에는 필을 키의 절반 정도로 시작해, 그림자가 「있지만 무섭지 않은」 정도로 맞추세요. 필 라이트 대신 흰 폼보드 반사판을 써도 됩니다.</div>
+<h3 id="budget">5. 저예산 세팅 두 가지</h3>
+<h4>① 창문 + 흰 폼보드 반사판 (거의 0원)</h4>
+<ol class="steps">
+<li><b>창문을 옆에 두고 앉기</b>창문이 얼굴의 옆이나 비스듬히 앞(약 45도)에 오게 앉습니다. 창을 등지면 역광이 되어 얼굴이 어두워집니다. 창을 정면으로 보고 앉으면 빛은 좋지만 평평해 보입니다.</li>
+<li><b>직사광선 피하기</b>햇빛이 직접 들어오면 하드 라이트가 됩니다. 얇은 흰 커튼을 치면 창 전체가 커다란 소프트박스가 됩니다.</li>
+<li><b>반대쪽에 반사판</b>창 반대쪽, 얼굴에서 50cm~1m 거리에 흰 폼보드(문구점 우드락도 됩니다)를 세워 그림자 쪽을 밝힙니다. 가까이 댈수록 밝아집니다.</li>
+<li><b>방 전구 끄기</b>천장 전구의 주황빛이 창문 빛과 섞이지 않게 끕니다.</li>
+</ol>
+<h4>② 10만 원대 LED 조명 1개 세팅</h4>
+<ul>
+<li><b>고를 때 볼 것:</b> 색온도를 바꿀 수 있는 <b>바이컬러</b>(약 2700~6500K), 색을 정확하게 비추는 정도인 <span class="term">CRI <small>(연색성, 95 이상 권장)</small></span>, 빛을 부드럽게 만드는 <b>소프트박스나 라이트 돔</b>을 끼울 수 있는지, 그리고 스탠드가 포함되는지.</li>
+<li><b>놓는 법:</b> 얼굴 기준 45도 옆, 눈보다 약간 위에서 아래로 비추게 합니다. 거리는 1m 안팎에서 시작합니다. 가까울수록 빛이 부드럽고 밝아집니다.</li>
+<li><b>필은 반사판으로:</b> 조명 반대쪽에 흰 폼보드를 두면 조명 하나로 「키 + 필」이 됩니다.</li>
+<li><b>배경 분리:</b> 여유가 생기면 뒤쪽에 작은 LED나 스탠드를 하나 더 켜서 배경을 살짝 밝히면 3점 조명에 가까워집니다.</li>
+</ul>
+<div class="box note"><p>링라이트는 정면에서 비추는 버터플라이 조명과 비슷해서 얼굴이 밝고 화사하지만 평평해 보이고, 안경에 동그란 반사가 생깁니다. 토킹헤드 영상이라면 소프트박스를 옆에 두는 편이 입체감이 좋습니다.</p></div>
+
+<article class="concept"><h3 id="audio">6. 오디오: 영상보다 소리가 더 중요한 이유</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">시청자는 흐릿한 화면은 참고 보지만, 알아듣기 힘든 소리는 참지 못합니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>라디오를 떠올려 보세요. 화면이 없어도 우리는 라디오를 듣습니다. 그런데 잡음이 심한 라디오는 바로 채널을 돌립니다. 영상도 마찬가지입니다. 화질이 조금 떨어져도 이야기는 전달되지만, 소리가 나쁘면 이야기가 전달되지 않습니다.</p></div></div></article>
+
+<ul>
+<li><b>연구 결과:</b> 영상 기술 교과서 『How Video Works』는 사람들이 화질이 나쁜 영상은 소리가 좋으면 끝까지 보지만, 소리가 나쁜 영상은 화질이 좋아도 견디지 못한다고 설명합니다. 알아듣기 위해 애써야 하기 때문입니다.</li>
+<li><b>신뢰에도 영향:</b> 미국 USC 연구팀의 실험에서는 같은 강연이라도 소리가 듣기 힘들면 시청자가 강연 내용을 더 나쁘게, 말하는 사람을 덜 똑똑하고 덜 호감 가게 평가했습니다.</li>
+<li><b>그래서 순서는:</b> 장비에 돈을 쓴다면 카메라보다 <b>마이크가 먼저</b>입니다. 스마트폰 카메라는 이미 충분히 좋지만, 스마트폰 내장 마이크는 거리가 멀어지면 방 소리를 함께 담습니다.</li>
+</ul>
+
+<article class="concept"><h3 id="mic">7. 마이크 세 가지 비교</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">마이크 선택의 핵심은 하나입니다. <b>입과 마이크 사이의 거리</b>가 가까울수록 목소리는 크고 또렷해지고, 방 울림과 잡음은 작아집니다.</div></div></article>
+<div class="side">
+<figure class="asset" data-id="L07_C_09"><img alt="마이크 3종 위치 일러스트: 가슴의 핀마이크, 머리 위 붐의 샷건 마이크, 입 가까이 든 스마트폰" onerror="ph(this)" src="assets/L07/L07_C_09.webp"/><figcaption>마이크 3종의 위치 · AI 생성 예시</figcaption></figure>
+<figure class="svg"><div class="svg" style="padding:4px"><svg aria-label="마이크 거리 그림: 핀마이크는 입에서 15~20cm, 샷건은 화면 밖 위에서 30~60cm, 멀리 둔 스마트폰은 1~2m" role="img" style="min-width:0" viewbox="0 0 360 300">
+<path d="M20,280H340" stroke="#c9c6bf" stroke-width="2"></path>
+<circle cx="120" cy="96" fill="#16181d" r="24"></circle><path d="M142,104L150,110L142,114" fill="#16181d"></path>
+<path d="M96,130Q120,120 144,130L150,276H90Z" fill="#5b7083"></path>
+<circle cx="140" cy="150" fill="#e23b2e" r="5"></circle>
+<path d="M150,112C162,124 160,140 146,148" fill="none" stroke="#e23b2e" stroke-dasharray="4 3" stroke-width="2"></path>
+<text fill="#e23b2e" font-size="12.5" font-weight="700" x="166" y="140">핀마이크 15~20cm</text>
+<path d="M60,20L210,20" stroke="#16181d" stroke-width="3"></path><rect fill="#16181d" height="10" rx="4" transform="rotate(35 196 26)" width="46" x="196" y="26"></rect>
+<path d="M196,40L152,98" stroke="#16181d" stroke-dasharray="4 3" stroke-width="1.5"></path>
+<path d="M20,56H340" stroke="#e23b2e" stroke-dasharray="6 4" stroke-width="1"></path><text fill="#e23b2e" font-size="10.5" text-anchor="end" x="336" y="52">화면 위쪽 끝</text>
+<text font-size="12.5" font-weight="700" x="218" y="88">샷건 30~60cm</text><text fill="#5b6068" font-size="11" x="218" y="104">화면 밖 위에서 입을 향해</text>
+<rect fill="#16181d" height="32" rx="3" width="18" x="298" y="190"></rect><path d="M307,222L294,280M307,222L320,280" stroke="#16181d" stroke-width="2"></path>
+<path d="M296,200L156,112" stroke="#5b6068" stroke-dasharray="4 3" stroke-width="1.5"></path>
+<text font-size="12.5" font-weight="700" text-anchor="middle" x="300" y="176">폰 내장 1~2m</text><text font-size="0" x="300" y="242"></text>
+<text fill="#5b6068" font-size="11" text-anchor="middle" x="180" y="296">거리가 두 배가 되면 목소리는 훨씬 작아지고 방 소리 비중이 커집니다</text>
+</svg></div><figcaption>입과 마이크 사이의 거리 비교</figcaption></figure>
+</div>
+<table class="t">
+<thead><tr><th style="width:16%"></th><th>핀마이크 (라발리에)</th><th>샷건 마이크</th><th>스마트폰 내장 마이크</th></tr></thead>
+<tbody>
+<tr><td data-l=""><b>생김새</b></td><td data-l="핀마이크 (라발리에)">옷깃에 집는 작은 마이크. 유선과 무선이 있음</td><td data-l="샷건 마이크">길쭉한 막대 모양. 앞쪽 소리를 주로 받음</td><td data-l="스마트폰 내장 마이크">폰 아래·위의 작은 구멍</td></tr>
+<tr><td data-l=""><b>거리</b></td><td data-l="핀마이크 (라발리에)">입에서 약 15~20cm (한 뼘)</td><td data-l="샷건 마이크">화면 밖 위에서 30~60cm, 또는 카메라 위</td><td data-l="스마트폰 내장 마이크">폰이 있는 곳 그대로 (보통 1m 이상)</td></tr>
+<tr><td data-l=""><b>장점</b></td><td data-l="핀마이크 (라발리에)">거리가 항상 일정, 걸어 다녀도 또렷함. 무선은 폰에 바로 연결</td><td data-l="샷건 마이크">몸에 아무것도 달지 않음. 자연스러운 소리</td><td data-l="스마트폰 내장 마이크">추가 장비 없음. 폰을 입 가까이 들면 생각보다 괜찮음</td></tr>
+<tr><td data-l=""><b>단점</b></td><td data-l="핀마이크 (라발리에)">옷이 스치는 소리, 화면에 보일 수 있음</td><td data-l="샷건 마이크">카메라 위에 달면 거리가 멀어짐. 붐을 들 사람이 필요</td><td data-l="스마트폰 내장 마이크">멀어지면 방 울림과 잡음이 크게 들어감</td></tr>
+<tr><td data-l=""><b>추천</b></td><td data-l="핀마이크 (라발리에)"><b>토킹헤드, 브이로그, 인터뷰. 입문자 1순위</b></td><td data-l="샷건 마이크">여러 사람, 단편 영화, 옷에 마이크를 달 수 없을 때</td><td data-l="스마트폰 내장 마이크">급할 때, 폰을 손에 들고 말하는 셀카 영상</td></tr>
+</tbody></table>
+<p><b>무선 핀마이크</b>는 송신기(옷에 다는 부분)와 수신기(폰에 꽂는 부분)로 되어 있고, 수신기를 스마트폰 USB-C 단자에 꽂으면 바로 쓸 수 있는 제품이 많습니다. 최근 제품은 블루투스로 수신기 없이 폰에 바로 연결되거나, 송신기 자체에 녹음이 되는 기능도 있습니다. 송신기 녹음은 무선이 끊겨도 소리를 지켜 주는 보험이 됩니다.</p>
+<div class="box tip"><b>핀마이크 다는 법</b><br/>① 입에서 한 뼘 아래, 가슴 한가운데. ② 고개를 돌리는 쪽에 달기(대화 상대 쪽). ③ 목걸이·단추·외투가 스치지 않는 곳. ④ 야외에서는 털 바람막이(데드캣)를 씌웁니다.</div>
+
+<article class="concept"><h3 id="room">8. 방 울림 줄이기</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">방 울림(리버브)은 목소리가 벽과 바닥에 부딪혀 되돌아오는 소리입니다. 울림이 많으면 목소리가 「목욕탕」처럼 멀고 웅웅거립니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>빈 방에서 박수를 쳐 보세요. 「짝!」 뒤에 「잉~」 하는 울림이 남습니다. 이삿짐을 다 들인 방에서는 같은 박수가 짧게 끝납니다. 물건, 특히 <b>부드러운 물건</b>이 소리를 먹어 줍니다.</p></div></div></article>
+
+<ul>
+<li><b>부드러운 곳에서 찍기:</b> 침대, 소파, 커튼, 옷이 가득 찬 옷장 앞이 좋습니다. 빈 벽, 타일, 큰 유리창 앞은 피합니다.</li>
+<li><b>바닥과 벽에 천 더하기:</b> 러그를 깔고, 카메라 뒤쪽 벽에 이불이나 담요를 걸면 효과가 큽니다. 내 목소리가 정면으로 부딪히는 벽이 가장 중요합니다.</li>
+<li><b>마이크를 가까이:</b> 결국 가장 확실한 방법입니다. 마이크가 입에 가까울수록 방 울림의 비중이 줄어듭니다.</li>
+<li><b>잡음 끄기:</b> 에어컨, 선풍기, 냉장고 소리, 창밖 소음을 확인하고 녹음하는 동안만 끕니다. 촬영이 끝나면 냉장고 전원을 다시 켜는 것을 잊지 마세요.</li>
+<li><b>룸톤 녹음:</b> 촬영 시작이나 끝에 아무 말도 하지 않고 10초 동안 방 소리만 녹음합니다. 편집할 때 말 사이의 빈 곳을 자연스럽게 채우는 데 씁니다.</li>
+</ul>
+
+<article class="concept"><h3 id="level">9. 녹음 레벨: 평소 말소리는 -12dB 근처</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">녹음 레벨은 마이크로 들어오는 소리의 크기입니다. 디지털 녹음에서는 0dB가 넘을 수 없는 천장이고, 넘는 순간 소리가 「찌직」 깨집니다(클리핑).</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>컵에 물을 따르는 것과 같습니다. 너무 조금 따르면(레벨이 낮으면) 나중에 키울 때 잡음까지 같이 커지고, 넘치게 따르면(클리핑) 쏟아진 물은 다시 담을 수 없습니다. 컵의 3분의 2쯤 채우고 여유를 남기는 것이 정답입니다.</p></div></div></article>
+
+<figure class="svg">
+<div class="svg"><svg aria-label="녹음 레벨 미터: -60dB부터 -20dB는 너무 작음, -20에서 -12는 조금 작음, -12에서 -6은 목표 구간, -6에서 0은 위험, 0dB은 깨짐" role="img" viewbox="0 0 720 170">
+<rect fill="#d6d3cc" height="40" width="427" x="40" y="50"></rect>
+<rect fill="#b7dcc2" height="40" width="85" x="467" y="50"></rect>
+<rect fill="#1f9d55" height="40" width="64" x="552" y="50"></rect>
+<rect fill="#f2c94c" height="40" width="62" x="616" y="50"></rect>
+<rect fill="#e23b2e" height="52" width="8" x="678" y="44"></rect>
+<rect fill="none" height="40" stroke="#16181d" stroke-width="2" width="646" x="40" y="50"></rect>
+<g fill="#5b6068" font-size="12.5" text-anchor="middle"><text x="40" y="112">-60</text><text x="467" y="112">-20</text><text x="552" y="112">-12</text><text x="616" y="112">-6</text><text x="682" y="112">0 dB</text></g>
+<g font-size="13.5" font-weight="700" text-anchor="middle"><text x="250" y="76">너무 작음 (키우면 잡음도 커짐)</text><text x="509" y="76">조금 작음</text><text fill="#fff" x="584" y="76">목표</text><text x="647" y="76">위험</text></g>
+<text fill="#e23b2e" font-size="12.5" font-weight="700" text-anchor="middle" x="682" y="36">깨짐</text>
+<text font-size="13.5" text-anchor="middle" x="360" y="148">평소 말소리는 -12dB 근처에서 움직이고, 가장 크게 웃거나 외쳐도 -6dB를 넘지 않게</text>
+</svg></div>
+<figcaption>녹음 레벨 미터. 초록색 구간(-12 ~ -6dB)이 목소리의 목표입니다.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>미터가 보이는 앱 쓰기</b>기본 카메라 앱은 대부분 레벨 미터를 보여 주지 않고 자동으로 조절합니다. 무선 마이크 앱이나 3강의 Blackmagic Camera처럼 오디오 미터가 보이는 앱을 씁니다.</li>
+<li><b>가장 큰 소리로 테스트</b>영상에서 가장 크게 말할 부분(웃음, 감탄)을 미리 해 보고, 그때도 -6dB를 넘지 않는지 봅니다.</li>
+<li><b>게인 조절</b>마이크의 입력 크기(게인)를 조절해 평소 말소리가 -12dB 근처에 오게 합니다. 너무 작으면 게인을 올리기보다 마이크를 가까이 가져갑니다.</li>
+<li><b>이어폰으로 확인</b>10초 녹음해서 이어폰으로 들어 봅니다. 깨지는 소리, 옷 스치는 소리, 웅웅거림이 없는지 확인합니다.</li>
+</ol>
+<div class="box note"><p>레벨은 「녹음할 때」와 「완성 영상」이 다릅니다. 녹음은 여유를 두고 -12dB 근처로 하고, 최종 크기는 편집 단계(11강)에서 맞춥니다.</p></div>
+</section><section class="block" id="lab"><h2><span class="no">④</span>따라 하기 실습</h2>
+<div class="tools"><button id="printBtn" type="button">인쇄하기</button><button id="clearBtn" type="button">기록 비우기</button><span class="saved" id="saved"></span></div>
+<h3>실습 1. 창가에서 반사판 있음 / 없음 비교</h3>
+<ol class="steps">
+<li><b>자리 잡기</b>창문이 얼굴 옆(45~90도)에 오게 앉고, 방 전구는 끕니다. 3강 설정대로 노출과 화이트밸런스를 고정합니다.</li>
+<li><b>반사판 없이 10초</b>MCU로 「안녕하세요, 오늘은 조명 실습입니다」를 말하며 찍습니다.</li>
+<li><b>반사판 넣고 10초</b>창 반대쪽, 얼굴에서 50cm~1m에 흰 폼보드를 세우고 같은 대사로 다시 찍습니다. 설정은 바꾸지 않습니다.</li>
+<li><b>반사판 거리 바꿔 보기</b>반사판을 30cm, 1m, 2m로 옮겨 가며 그림자 쪽 밝기가 어떻게 바뀌는지 봅니다.</li>
+</ol>
+<h3>실습 2. 핀마이크와 내장 마이크로 같은 대사 녹음</h3>
+<ol class="steps">
+<li><b>같은 문장 정하기</b>15초 분량의 짧은 대사를 정합니다. 예: 「오늘 만들 요리는 10분 김치찌개입니다. 재료는 다섯 가지면 충분합니다.」</li>
+<li><b>내장 마이크, 1.5m</b>폰을 삼각대에 놓고 1.5m 떨어진 곳에서 말합니다.</li>
+<li><b>내장 마이크, 30cm</b>폰을 손에 들고 30cm 거리에서 같은 대사를 말합니다.</li>
+<li><b>핀마이크</b>가슴에 핀마이크를 달고(유선 또는 무선) 1.5m 거리에서 같은 대사를 말합니다.</li>
+<li><b>이어폰으로 비교</b>세 개를 번갈아 들으며 목소리의 또렷함, 방 울림, 잡음을 아래 표에 적습니다.</li>
+</ol>
+<table class="form t">
+<thead><tr><th style="width:26%">녹음·촬영</th><th style="width:9%">완료</th><th>들어 보니 / 보니 어땠나</th></tr></thead>
+<tbody>
+<tr><td data-l="녹음·촬영"><b>창가, 반사판 없음</b></td><td data-l="완료"><input aria-label="반사판 없음 완료" data-k="a1" type="checkbox"/></td><td contenteditable="true" data-k="b1" data-l="들어 보니 / 보니 어땠나"></td></tr>
+<tr><td data-l="녹음·촬영"><b>창가, 반사판 있음</b></td><td data-l="완료"><input aria-label="반사판 있음 완료" data-k="a2" type="checkbox"/></td><td contenteditable="true" data-k="b2" data-l="들어 보니 / 보니 어땠나"></td></tr>
+<tr><td data-l="녹음·촬영"><b>내장 마이크 1.5m</b></td><td data-l="완료"><input aria-label="내장 마이크 1.5m 완료" data-k="a3" type="checkbox"/></td><td contenteditable="true" data-k="b3" data-l="들어 보니 / 보니 어땠나"></td></tr>
+<tr><td data-l="녹음·촬영"><b>내장 마이크 30cm</b></td><td data-l="완료"><input aria-label="내장 마이크 30cm 완료" data-k="a4" type="checkbox"/></td><td contenteditable="true" data-k="b4" data-l="들어 보니 / 보니 어땠나"></td></tr>
+<tr><td data-l="녹음·촬영"><b>핀마이크 1.5m</b></td><td data-l="완료"><input aria-label="핀마이크 완료" data-k="a5" type="checkbox"/></td><td contenteditable="true" data-k="b5" data-l="들어 보니 / 보니 어땠나"></td></tr>
+</tbody></table>
+</section><section class="block" id="mist"><h2><span class="no">⑤</span>자주 하는 실수와 해결법</h2>
+<div class="mistake"><div class="x"><b>창문을 등지고 앉는다</b>배경만 밝고 얼굴이 시커멓게 나옵니다.</div><div class="o"><b>이렇게 고칩니다</b>창을 옆이나 비스듬히 앞에 둡니다.</div></div><div class="mistake"><div class="x"><b>천장 등 하나로 찍는다</b>눈 밑과 코 밑에 그림자가 생겨 피곤해 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>얼굴 높이에서 옆으로 오는 빛(창문, 스탠드)을 키 라이트로 씁니다.</div></div><div class="mistake"><div class="x"><b>전구색과 햇빛을 섞는다</b>얼굴 한쪽은 주황, 한쪽은 파랑이 됩니다.</div><div class="o"><b>이렇게 고칩니다</b>한 장면은 한 가지 색의 빛으로 통일합니다.</div></div><div class="mistake"><div class="x"><b>필 라이트를 키만큼 밝게 한다</b>얼굴이 평평해집니다.</div><div class="o"><b>이렇게 고칩니다</b>필은 키의 절반 정도로 약하게.</div></div><div class="mistake"><div class="x"><b>화면만 보고 소리는 확인하지 않는다</b>집에 와서야 잡음과 울림을 발견합니다.</div><div class="o"><b>이렇게 고칩니다</b>촬영 전 10초 테스트 녹음을 이어폰으로 들어 봅니다.</div></div><div class="mistake"><div class="x"><b>폰을 멀리 두고 내장 마이크로 녹음한다</b>목욕탕 소리가 납니다.</div><div class="o"><b>이렇게 고칩니다</b>마이크를 입 가까이. 핀마이크가 가장 쉬운 해결책입니다.</div></div><div class="mistake"><div class="x"><b>레벨을 최대로 올린다</b>웃음소리에서 소리가 깨집니다. 깨진 소리는 편집으로 되살릴 수 없습니다.</div><div class="o"><b>이렇게 고칩니다</b>평소 말소리 -12dB 근처, 최대 -6dB.</div></div>
+</section><section class="block" id="check"><h2><span class="no">⑥</span>체크리스트</h2>
+<ul class="checklist">
+<li><label><input data-k="c1" type="checkbox"/><span>하드 라이트와 소프트 라이트의 차이와 소프트 라이트를 만드는 방법을 안다.</span></label></li>
+<li><label><input data-k="c2" type="checkbox"/><span>정면광, 측면광, 역광의 느낌을 말할 수 있다.</span></label></li>
+<li><label><input data-k="c3" type="checkbox"/><span>한 장면을 한 가지 색온도의 빛으로 맞춰야 하는 이유를 안다.</span></label></li>
+<li><label><input data-k="c4" type="checkbox"/><span>키, 필, 백 라이트의 역할과 위치를 그림으로 그릴 수 있다.</span></label></li>
+<li><label><input data-k="c5" type="checkbox"/><span>렘브란트, 버터플라이, 스플릿 조명의 차이를 안다.</span></label></li>
+<li><label><input data-k="c6" type="checkbox"/><span>창문과 반사판만으로 키+필 조명을 만들 수 있다.</span></label></li>
+<li><label><input data-k="c7" type="checkbox"/><span>상황에 맞게 핀마이크, 샷건, 내장 마이크를 고를 수 있다.</span></label></li>
+<li><label><input data-k="c8" type="checkbox"/><span>방 울림을 줄이는 방법 세 가지를 말할 수 있다.</span></label></li>
+<li><label><input data-k="c9" type="checkbox"/><span>녹음 레벨을 -12dB 근처로 맞추고 이어폰으로 확인했다.</span></label></li>
+</ul><p aria-live="polite" class="progress"></p>
+</section><section class="block" id="hw"><h2><span class="no">⑦</span>과제</h2><div class="hw">
+<ol>
+<li><b>실습 제출:</b> 반사판 비교 영상 2개, 마이크 비교 녹음 3개와 위 기록표를 제출합니다.</li>
+<li><b>내 방 조명 지도:</b> 내가 주로 촬영할 방을 위에서 본 그림으로 그리고, 창문, 전등, 앉을 자리, 반사판 위치를 표시해 오세요. 시간대(낮/밤)별로 어떤 빛을 쓸지도 적습니다.</li>
+<li><b>소리 찾기:</b> 좋아하는 유튜버의 영상을 이어폰으로 들으며 어떤 마이크를 쓰는지(화면에 보이는 핀마이크, 화면 밖 마이크 등) 추측해 보세요.</li>
+<li><b>다음 강 준비:</b> 8강부터 프리미어 프로를 씁니다. 프리미어 프로를 설치하고, 지금까지 찍은 실습 영상을 한 폴더에 모아 오세요.</li>
+</ol>
+</div></section><section class="block" id="gloss"><h2><span class="no">⑧</span>용어집</h2>
+<dl class="gloss"><div><dt>하드 라이트</dt><dd>작은 광원에서 나와 그림자 경계가 선명한 빛</dd></div><div><dt>소프트 라이트</dt><dd>큰 광원에서 나와 그림자가 부드럽게 번지는 빛</dd></div><div><dt>바운스</dt><dd>빛을 벽이나 천장에 튕겨 부드럽게 만드는 방법</dd></div><div><dt>색온도 (K)</dt><dd>빛의 색을 나타내는 숫자. 낮으면 주황빛, 높으면 푸른빛</dd></div><div><dt>바이컬러 LED</dt><dd>색온도를 바꿀 수 있는 LED 조명</dd></div><div><dt>CRI (연색성)</dt><dd>조명이 색을 얼마나 실제와 가깝게 보여 주는지 나타내는 값. 높을수록 좋음</dd></div><div><dt>키 라이트</dt><dd>장면에서 가장 밝은 주 조명</dd></div><div><dt>필 라이트</dt><dd>키 라이트의 그림자를 부드럽게 채우는 보조 조명</dd></div><div><dt>백 라이트</dt><dd>인물 뒤에서 머리와 어깨 윤곽을 밝히는 조명. 림 라이트</dd></div><div><dt>3점 조명</dt><dd>키, 필, 백 라이트 세 개로 구성한 기본 조명 세팅</dd></div><div><dt>렘브란트 조명</dt><dd>그림자 쪽 뺨에 빛의 삼각형이 생기는 조명 패턴</dd></div><div><dt>버터플라이 조명</dt><dd>정면 위에서 비춰 코 밑에 나비 모양 그림자가 생기는 조명 패턴</dd></div><div><dt>스플릿 조명</dt><dd>얼굴을 정확히 옆에서 비춰 반은 밝고 반은 어두운 조명 패턴</dd></div><div><dt>실용 조명</dt><dd>스탠드, 줄조명처럼 화면 안에 보이면서 빛도 내는 조명</dd></div><div><dt>반사판</dt><dd>빛을 반사해 그림자를 밝히는 판. 흰 폼보드로 대신할 수 있음</dd></div><div><dt>핀마이크 (라발리에)</dt><dd>옷깃에 다는 작은 마이크</dd></div><div><dt>샷건 마이크</dt><dd>앞쪽 소리를 주로 받는 길쭉한 마이크</dd></div><div><dt>리버브 (울림)</dt><dd>소리가 벽과 바닥에 부딪혀 되돌아오는 울림</dd></div><div><dt>룸톤</dt><dd>아무 말도 하지 않을 때의 방 소리. 편집에서 빈 곳을 채우는 데 씀</dd></div><div><dt>dB / 클리핑</dt><dd>소리 크기의 단위 / 0dB를 넘어 소리가 깨지는 현상</dd></div><div><dt>게인</dt><dd>마이크로 들어오는 소리를 키우는 입력 크기 조절</dd></div></dl>
+</section><section class="block" id="src"><h2><span class="no">⑨</span>출처</h2>
+<ol class="src">
+<li>Adorama, 「Mastering Audio Levels: A Filmmaker's Guide to Decibels and Metering」(2026.8) — 0dB은 넘을 수 없는 천장, -12~-6dB은 대사의 적정 구간, 핀마이크 근접 대사 -12~-6dB. <a href="https://www.adorama.com/alc/mastering-audio-levels/">adorama.com</a></li>
+<li>Descript, 「How to set the perfect audio levels for video」 — 유튜브 크리에이터는 대사를 보통 -6~-12dB로 유지. <a href="https://descript.com/blog/article/how-to-set-the-perfect-audio-levels-for-video">descript.com</a></li>
+<li>WeVideo, 「How to set audio levels」 — 녹음 시 -12~-6dB 근처, 오디오의 헤드룸 개념. <a href="https://www.wevideo.com/blog/how-to-set-audio-levels">wevideo.com</a></li>
+<li>Marcus Weise·Diana Weynand, 『How Video Works』 「Audio for Video」 — 소리가 좋으면 화질이 나빠도 보지만, 소리가 나쁘면 견디지 못함. <a href="https://www.oreilly.com/library/view/how-video-works/9781317661801/xhtml/Ch016.xhtml">oreilly.com</a></li>
+<li>USC Dornsife, 「Audio quality influences whether you believe what you hear」 — 듣기 힘든 소리는 강연과 강연자에 대한 평가를 낮춤. <a href="https://dornsife.usc.edu/news/?p=4359">dornsife.usc.edu</a></li>
+<li>PetaPixel, 「DJI Mic 3 Is Smaller, Lighter, and So Much More Powerful」(2025.8) — 무선 핀마이크의 송신기 녹음, 수신기 없이 블루투스로 스마트폰 연결 등 최신 무선 마이크 기능의 예. <a href="https://petapixel.com/2025/08/28/dji-mic-3-is-smaller-lighter-and-so-much-more-powerful/">petapixel.com</a></li>
+</ol>
+<p class="src" style="color:var(--ink-2)">조명 배치도와 그림은 이해를 돕기 위한 개념도입니다. 색온도와 거리 수치는 대략값입니다. 「AI 생성 예시」로 표시된 이미지는 수업용으로 생성한 예시입니다.</p>
+</section><nav aria-label="이전·다음 강" class="pager"><a href="L06.html"><small>← 이전 강</small>L06 카메라 무빙</a><a class="next" href="L08.html"><small>다음 강 →</small>L08 프리미어 프로 기초와 편집 문법</a></nav></main>
+<footer class="foot">유튜브·쇼츠 영상제작 12강 배포용 교안 · 기준 시점 2026년 11월 · 정책과 메뉴 이름은 바뀔 수 있으니 각 강의 출처에서 최신 내용을 확인하세요.</footer>
+<script>
+{
+const K='L07-form-v1';let store={};
+try{store=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){store={}}
+const saved=document.getElementById('saved');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store));saved.textContent='자동 저장됨'}catch(e){saved.textContent='이 브라우저에서는 저장되지 않아요. 인쇄해서 쓰세요.'}};
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{
+ if(store[el.dataset.k])el.textContent=store[el.dataset.k];
+ el.addEventListener('input',()=>{store[el.dataset.k]=el.textContent;save()});
+});
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(el=>{
+ el.checked=!!store[el.dataset.k];
+ el.addEventListener('change',()=>{store[el.dataset.k]=el.checked;save()});
+});
+document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+const clearBtn=document.getElementById('clearBtn');
+clearBtn.addEventListener('click',()=>{
+ if(clearBtn.dataset.arm!=='1'){clearBtn.dataset.arm='1';clearBtn.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기'},3000);return}
+ store={};try{localStorage.removeItem(K)}catch(e){}
+ document.querySelectorAll('[contenteditable][data-k]').forEach(el=>el.textContent='');
+ document.querySelectorAll('input[data-k]').forEach(el=>el.checked=false);
+ clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기';saved.textContent='비웠어요';
+});
+}
+</script>
+</body>
+</html>

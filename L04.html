@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L04 · 샷 사이즈와 앵글 | 유튜브·쇼츠 영상제작 12강</title>
+<meta name="description" content="같은 사람을 찍어도 가까이 찍으면 감정이, 멀리 찍으면 상황이 보입니다. 위에서 찍으면 작아 보이고, 아래에서 찍으면 커 보입니다. 이번 강에서는 샷 사이즈 8단계 와 앵글 8종 을 배우고, 샷을 이어 붙여 장면을 ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 유튜브·쇼츠 영상제작 12강 · 공통 스타일 v1 ===== */
+:root{
+  --paper:#faf7f2; --card:#ffffff; --ink:#1c1b19; --ink-2:#4a4740; --ink-3:#7a766c;
+  --line:#e4ded3; --rec:#e5322d; --rec-soft:#fdeceb; --blue:#2563c9; --blue-soft:#e8f0fc;
+  --green:#1f8a5b; --green-soft:#e6f4ec; --amber:#c27a06; --amber-soft:#fdf3e1;
+  --violet:#6b46c1; --violet-soft:#efe9fb;
+  --body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --head:'Black Han Sans','Noto Sans KR',sans-serif;
+  --w:760px; --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+img,video,svg{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+p{margin:0 0 1em}
+strong{font-weight:700}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;background:#fff;border:1px solid #cfc8bb;border-bottom-width:3px;
+  border-radius:6px;padding:1px 7px;white-space:nowrap;color:var(--ink)}
+.path{font-weight:700;background:var(--blue-soft);color:#173f82;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2);font-size:1em}
+
+/* ----- 상단 바 ----- */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:var(--w);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:15px}
+.topbar .brand{font-family:var(--head);font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px var(--rec-soft);flex:none}
+.topbar .spacer{flex:1}
+.topbar a.home{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+
+/* ----- 본문 틀 ----- */
+main{max-width:var(--w);margin:0 auto;padding:28px 20px 80px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.3;letter-spacing:-.01em;margin:0}
+h1{font-size:40px;margin:.2em 0 .35em}
+h2{font-size:29px;margin:0 0 .7em;display:flex;gap:12px;align-items:flex-start}
+h2 .no{flex:none;font-size:15px;font-family:var(--body);font-weight:700;color:#fff;background:var(--ink);border-radius:999px;
+  padding:3px 12px;margin-top:6px;letter-spacing:.02em}
+h3{font-size:23px;margin:1.6em 0 .6em}
+h4{font-size:18px;margin:1.2em 0 .4em;font-weight:700}
+section.block{margin:56px 0 0;padding-top:8px}
+.lead{font-size:19px;color:var(--ink-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--rec);text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.meta li{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink-2)}
+
+/* ----- 강 안의 목차 ----- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:28px 0 0}
+.toc b{display:block;font-size:14px;color:var(--ink-3);margin-bottom:6px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 16px}
+.toc a{color:var(--ink);text-decoration:none;font-size:15.5px}
+.toc a:hover{color:var(--rec)}
+
+/* ----- 목표 ----- */
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:g}
+.goals li{counter-increment:g;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 14px 64px;position:relative}
+.goals li::before{content:counter(g);position:absolute;left:18px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--rec);color:#fff;
+  font-family:var(--head);font-size:18px;display:grid;place-items:center;line-height:1}
+
+/* ----- 개념 카드 ----- */
+.concept{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;margin:22px 0}
+.concept>h3{margin-top:0}
+.cstep{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:12px 0;border-top:1px dashed var(--line)}
+.cstep:first-of-type{border-top:0}
+.cstep>.k{font-size:14px;font-weight:700;color:var(--ink-3);padding-top:3px}
+.cstep>.v>p:last-child{margin-bottom:0}
+.cstep.def .v{font-size:18.5px;font-weight:700}
+.cstep.ana .k{color:var(--violet)}
+.cstep.ex .k{color:var(--blue)}
+.cstep.use .k{color:var(--green)}
+
+/* ----- 상자 ----- */
+.box{border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid}
+.box>b:first-child,.box>.bt{display:block;font-weight:700;margin-bottom:4px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.tip{background:var(--green-soft);border-color:#bfe3cf}
+.box.warn{background:var(--rec-soft);border-color:#f6c6c3}
+.box.note{background:var(--amber-soft);border-color:#f1d9a8}
+.box.info{background:var(--blue-soft);border-color:#c6d8f5}
+ul.tight,ol.tight{padding-left:1.3em;margin:0 0 1em}
+ul.tight li,ol.tight li{margin:.2em 0}
+
+/* ----- 그림 ----- */
+figure{margin:24px 0}
+figure.svg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+figure.svg svg{width:100%}
+figcaption{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+figure.svg figcaption{padding:0 4px}
+.svg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svg-grid>div{min-width:0}
+.svg-grid .cap{font-size:15px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+svg text{font-family:var(--body)}
+svg .h{font-family:var(--head)}
+
+/* 외부 에셋 자리 */
+figure.asset{margin:24px 0}
+figure.asset img,figure.asset video{width:100%;border-radius:var(--r);border:1px solid var(--line);background:#ece7de}
+figure.asset .ph{aspect-ratio:16/9;width:100%;border-radius:var(--r);border:2px dashed #b9b2a5;background:repeating-linear-gradient(135deg,#ebe7e0 0 14px,#e3ded5 14px 28px);
+  display:grid;place-items:center;text-align:center;padding:20px;color:#5b574f;font-size:16px;line-height:1.5}
+figure.asset .ph b{display:block;font-family:var(--head);font-weight:400;font-size:24px;color:var(--ink);margin-bottom:4px}
+figure.asset.tall .ph{aspect-ratio:9/16;max-width:360px;margin:0 auto}
+figure.asset.cover .ph{aspect-ratio:21/9}
+figure.asset.cover img{aspect-ratio:21/9;object-fit:cover}
+
+/* ----- 표(모바일에서 카드형으로 쌓임) ----- */
+table.t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px;margin:18px 0}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t th{background:#f2ede4;font-weight:700;font-size:14.5px}
+.t tr:last-child td{border-bottom:0}
+
+/* ----- 실습 단계 ----- */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 18px 56px;border-left:2px solid var(--line);margin-left:18px}
+ol.steps>li:last-child{border-left-color:transparent}
+ol.steps>li::before{content:counter(s);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:700;display:grid;place-items:center;font-size:16px}
+ol.steps>li>b:first-child{display:block;font-size:18px;margin-bottom:2px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15.5px;background:#f4f0e9;border-radius:10px;padding:8px 12px;margin:8px 0}
+.keys>span:nth-child(odd){font-weight:700;color:var(--ink-3)}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:22px 0}
+.lab>h3{margin-top:0}
+.lab .time{font-size:14px;font-weight:700;color:var(--rec);margin-left:8px;font-family:var(--body)}
+
+/* ----- 실수 ----- */
+.mistake{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0;background:var(--card)}
+.mistake .x,.mistake .o{padding:12px 18px 12px 50px;position:relative}
+.mistake .x{background:#fff6f5}
+.mistake .x::before,.mistake .o::before{position:absolute;left:16px;top:12px;font-weight:900;font-size:18px}
+.mistake .x::before{content:"✕";color:var(--rec)}
+.mistake .o::before{content:"✓";color:var(--green)}
+.mistake .x b,.mistake .o b{display:block}
+
+/* ----- 체크리스트 ----- */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.checklist input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid #b5ad9f;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.checklist input:checked{background:var(--green);border-color:var(--green)}
+.checklist input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checklist input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.checklist label:has(input:checked){background:var(--green-soft);border-color:#bfe3cf}
+.checklist label:has(input:checked) span{color:var(--ink-2)}
+.progress{font-size:14px;color:var(--ink-3);margin:10px 0 0}
+
+/* ----- 과제 ----- */
+.hw{background:var(--ink);color:#f4f1ea;border-radius:var(--r);padding:22px 24px}
+.hw h3{color:#fff;margin-top:0}
+.hw a{color:#9cc2ff}
+.hw ol{padding-left:1.3em;margin:0 0 1em}
+.hw .due{font-size:14.5px;color:#c9c3b6;margin:0}
+
+/* ----- 용어집 ----- */
+dl.gloss{margin:0;display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+dl.gloss>div{display:grid;grid-template-columns:210px 1fr;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}
+dl.gloss>div:first-child{border-top:0}
+dl.gloss dt{font-weight:700}
+dl.gloss dt small{display:block;font-weight:400;color:var(--ink-3);font-size:14px}
+dl.gloss dd{margin:0}
+
+/* ----- 출처 ----- */
+ol.src{font-size:15px;padding-left:1.4em;color:var(--ink-2)}
+ol.src li{margin:.35em 0}
+ol.src .d{color:var(--ink-3);font-size:14px}
+
+/* ----- 정답 접기 ----- */
+details.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.ans[open] summary{margin-bottom:6px}
+
+/* ----- 이전/다음 ----- */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--ink-3);font-size:13.5px}
+.pager a.next{text-align:right}
+.pager span.empty{display:block}
+footer.foot{max-width:var(--w);margin:0 auto;padding:24px 20px 48px;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+/* ===== 목차 페이지 ===== */
+.hero{padding:20px 0 8px}
+.hero h1{font-size:46px}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.parts{display:grid;gap:36px;margin-top:36px}
+.part>h2{font-size:24px;margin-bottom:14px}
+.part>h2 .no{background:var(--rec)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;text-decoration:none;color:var(--ink);
+  transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0}
+a.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,30,10,.08);border-color:#d6cdbd}
+.card .code{font-family:var(--head);font-size:15px;color:var(--rec);display:flex;justify-content:space-between;gap:8px}
+.card .code .st{font-family:var(--body);font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--green-soft);color:var(--green)}
+.card .code .st.soon{background:#efebe4;color:var(--ink-3)}
+.card h3{font-size:21px;margin:0}
+.card p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.card .tools{font-size:13px;color:var(--ink-3);margin-top:auto;padding-top:6px}
+div.card{opacity:.92}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--ink-2);margin:12px 0 0;padding:0;list-style:none}
+.legend b{display:inline-block;min-width:22px;text-align:center;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;margin-right:6px}
+
+/* ===== 반응형 ===== */
+@media (max-width:640px){
+  body{font-size:17px}
+  main{padding:20px 16px 64px}
+  h1{font-size:32px} .hero h1{font-size:34px}
+  h2{font-size:24px}
+  h3{font-size:21px}
+  .concept,.lab{padding:18px 16px}
+  .cstep{grid-template-columns:1fr;gap:2px}
+  .svg-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  dl.gloss>div{grid-template-columns:1fr;gap:2px}
+  ol.steps>li{padding-left:40px;margin-left:16px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+  table.t,table.t thead,table.t tbody,table.t tr,table.t th,table.t td{display:block;width:100%}
+  table.t thead{display:none}
+  table.t tr{border-bottom:1px solid var(--line);padding:6px 0}
+  table.t tr:last-child{border-bottom:0}
+  table.t td{border:0;padding:4px 14px}
+  table.t td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--ink-3)}
+  .topbar .in{padding:8px 16px}
+}
+
+/* ===== 인쇄(A4) ===== */
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--paper:#fff}
+  body{font-size:10.5pt;line-height:1.65;background:#fff}
+  .topbar,.toc,.pager,.progress,footer.foot{display:none!important}
+  main{max-width:none;padding:0}
+  h1{font-size:24pt} h2{font-size:17pt} h3{font-size:13.5pt}
+  section.block{margin-top:10mm}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  figure,.concept .cstep,.mistake,.lab ol.steps>li,.goals li,table.t tr,dl.gloss>div,.box,.checklist label{break-inside:avoid;page-break-inside:avoid}
+  .concept,.lab,figure.svg{border-color:#ccc}
+  .hw{background:#fff;color:#000;border:2px solid #000}
+  .hw h3{color:#000} .hw .due{color:#333}
+  a{color:#000;text-decoration:none}
+  ol.src a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+  details.ans{display:block} details.ans>*{display:block}
+  .checklist input{border-color:#555}
+  figure.asset .ph{background:#f2f2f2}
+  .cards{grid-template-columns:1fr 1fr}
+  a.card{break-inside:avoid}
+  figure.svg svg{max-width:120mm!important;margin:0 auto}
+  .svg-grid svg{max-width:none!important}
+  figure.asset.cover .ph{aspect-ratio:auto;height:45mm}
+  *{box-shadow:none!important}
+}
+.cstep>.wide{grid-column:1/-1;min-width:0}
+@media (max-width:640px){figure.svg{padding:10px}}
+@media (max-width:640px){.concept{padding:18px 14px} .concept .wide figure.svg{margin-left:-6px;margin-right:-6px;padding:8px}}
+</style>
+<style>
+.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--ink);color:#fff;margin-right:6px;vertical-align:2px}
+.tag.r{background:var(--rec)}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2)}
+.svg{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+.svg svg{display:block;width:100%;min-width:560px;height:auto}
+.svg text{font-family:"Noto Sans KR",sans-serif}
+.hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.hook{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.hook h4{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.hook h4 span{font-family:"Black Han Sans",sans-serif;font-weight:400;color:var(--rec);font-size:22px}
+.hook .say{background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:500}
+.hook .say::before{content:"예시 대본 ";font-size:13px;font-weight:700;color:var(--rec);display:block}
+.hook p{font-size:15.5px;margin:6px 0;color:var(--ink-2)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:620px}
+.form td[contenteditable],.form .fill{background:#fffdf6;min-height:44px}
+.form td[contenteditable]:focus,.fill:focus,.memo:focus{outline:3px solid var(--rec);outline-offset:-3px}
+.fill{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:52px;margin:8px 0}
+.fill:empty::before,.memo:empty::before{content:attr(data-ph);color:#a3a19b}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.choices label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15.5px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--rec);flex:none}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.cut{border:1px solid var(--line);border-radius:10px;padding:10px}
+.cut .frame{aspect-ratio:9/16;max-height:300px;margin:0 auto 8px;border:2px solid var(--ink);border-radius:8px;position:relative;background:repeating-linear-gradient(0deg,transparent 0 23px,#f1efe9 23px 24px)}
+.cut .frame span{position:absolute;top:6px;left:8px;font:700 15px/1 "Noto Sans KR";background:var(--ink);color:#fff;padding:3px 7px;border-radius:4px}
+.memo{display:block;min-height:66px;font-size:14.5px;line-height:1.6;border-top:1px dashed var(--line);padding-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px "Noto Sans KR";min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+.saved{font-size:14px;color:var(--ink-2);align-self:center}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:640px){.hooks{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+:root{--tint:#f3efe7;--slate:#5b7083}
+/* 원래 스타일 위에 얹는 보정 */
+figure.svg .svg{border:0;padding:0;background:transparent;overflow-x:auto}
+figure.svg .svg svg{min-width:560px;width:100%;height:auto}
+figure.svg svg text{font-family:'Noto Sans KR',sans-serif}
+.svg text{font-family:'Noto Sans KR',sans-serif}
+.box.note{font-size:16px}
+.concept .cstep .v p{margin:0 0 .5em}
+.mistake .o b.fix{display:block}
+.hw ol{margin:0}
+ul.checklist{list-style:none;padding:0}
+table.t.form td[contenteditable]{min-height:44px;background:#fffdf6}
+table.t.form td[contenteditable]:empty::after{content:"\00a0"}
+.lead{margin-top:0}
+dl.gloss dt small{display:block}
+@media (max-width:640px){figure.svg .svg svg{min-width:520px}}
+@media print{figure.svg .svg svg{min-width:0}}
+
+/* 이 강 전용 */
+
+
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.quad figure,.trio figure{margin:0}
+.quad .asset .ph,.trio .asset .ph{font-size:12.5px;padding:8px;line-height:1.45}
+.quad .asset .ph b,.trio .asset .ph b{font-size:13.5px}
+.quad figcaption{font-size:13.5px;margin-top:6px}
+.quad figcaption b,.trio figcaption b{color:var(--ink)}
+.seq figcaption{font-size:14.5px}
+.seq .n{display:inline-block;background:var(--rec);color:#fff;font-weight:700;border-radius:4px;padding:0 7px;margin-right:4px}
+.note{font-size:15px;color:var(--ink-2)}
+.side{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0}
+.side figure{margin:0}
+@media(max-width:600px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}.trio{grid-template-columns:1fr}.side{grid-template-columns:1fr}}
+@media print{.quad,.trio,.side{break-inside:avoid}}
+</style>
+<script>
+/* 에셋 자리표시: 파일이 없으면 회색 상자에 ID · 담당 · 내용 표시 */
+var OWNER={G:'Gemini 이미지',V:'Gemini Veo 영상',C:'ChatGPT 이미지',S:'직접 캡처'};
+function ph(el){
+  var f=el.closest('figure');
+  if(!f||f.classList.contains('missing'))return;
+  var id=f.getAttribute('data-id')||'';
+  var who=OWNER[(id.split('_')[1]||'').charAt(0)]||'';
+  var what=el.getAttribute('alt')||el.getAttribute('aria-label')||'';
+  var box=document.createElement('div');
+  box.className='ph';
+  box.setAttribute('role','img');
+  box.setAttribute('aria-label',id+' 자리표시: '+what);
+  box.innerHTML='<div><b>'+id+'</b>'+who+' · '+what+'</div>';
+  el.replaceWith(box);
+  f.classList.add('missing');
+}
+/* 체크리스트: 클릭하면 체크, 같은 브라우저에서는 다시 열어도 유지 */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('figure.asset video').forEach(function(v){
+    if(v.error)ph(v);
+    v.addEventListener('error',function(){ph(v)});
+    var s=v.querySelector('source');
+    if(s)s.addEventListener('error',function(){ph(v)});
+  });
+  document.querySelectorAll('ul.checklist').forEach(function(list,li){
+    var boxes=list.querySelectorAll('input[type=checkbox]');
+    var out=list.parentNode.querySelector('.progress');
+    var key='yt12:'+location.pathname.split('/').pop()+':'+li;
+    var saved=[];
+    try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    function update(){
+      var n=0,st=[];
+      boxes.forEach(function(b,i){if(b.checked){n++;st.push(i)}});
+      if(out)out.textContent=boxes.length+'개 중 '+n+'개 완료';
+      try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}
+    }
+    boxes.forEach(function(b,i){
+      if(saved.indexOf(i)>-1)b.checked=true;
+      b.addEventListener('change',update);
+    });
+    update();
+  });
+});
+</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="rec-dot"></span>유튜브·쇼츠 영상제작 12강</a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">☰ 목차</a>
+</div></header>
+<main><figure class="asset cover" data-id="L04_C_00">
+<img alt="4강 표지: 같은 사람 실루엣이 클로즈업부터 와이드까지 필름 칸처럼 이어진 일러스트" onerror="ph(this)" src="assets/L04/L04_C_00.webp"/>
+
+<figcaption>L04 표지 일러스트 · AI 생성 예시</figcaption></figure><span class="eyebrow"><span class="rec-dot"></span>L04 · 샷 사이즈와 앵글</span><h1>얼마나 가까이, 어디에서:<br/>화면의 말투를 정하는 두 가지</h1><p class="lead">같은 사람을 찍어도 가까이 찍으면 감정이, 멀리 찍으면 상황이 보입니다. 위에서 찍으면 작아 보이고, 아래에서 찍으면 커 보입니다. 이번 강에서는 <b>샷 사이즈 8단계</b>와 <b>앵글 8종</b>을 배우고, 샷을 이어 붙여 장면을 만드는 기본 리듬을 익힙니다.</p><nav aria-label="이 강의 목차" class="toc"><b>이 강의 순서</b><ol><li><a href="#goal">① 이번 강에서 배울 것</a></li><li><a href="#map">② 한눈에 보기</a></li><li><a href="#size">③ 핵심 개념</a></li><li><a href="#lab">④ 따라 하기 실습</a></li><li><a href="#mist">⑤ 자주 하는 실수와 해결법</a></li><li><a href="#check">⑥ 체크리스트</a></li><li><a href="#hw">⑦ 과제</a></li><li><a href="#gloss">⑧ 용어집</a></li><li><a href="#src">⑨ 출처</a></li></ol></nav>
+<section class="block" id="goal"><h2><span class="no">①</span>이번 강에서 배울 것</h2>
+<ol class="goals">
+<li><b>샷 사이즈 8단계</b>(ECU~EWS)를 구분하고, 각 샷이 주는 느낌과 유튜브에서 쓰는 순간을 말할 수 있다.</li>
+<li><b>앵글 8종</b>의 카메라 위치와 심리 효과를 알고, 의도에 맞는 앵글을 고를 수 있다.</li>
+<li>같은 장면을 <b>WS → MS → CU</b>로 나눠 찍고 이어 붙여 하나의 장면을 만들 수 있다.</li>
+</ol>
+</section><section class="block" id="map"><h2><span class="no">②</span>한눈에 보기</h2>
+<p>샷 사이즈는 <b>화면 아래쪽이 몸의 어디에서 잘리는가</b>로 구분합니다. 아래 그림의 빨간 선이 각 샷에서 화면 아래쪽 끝이 오는 위치입니다.</p>
+<figure class="svg">
+<div class="svg"><svg aria-label="샷 사이즈 차트: 사람 실루엣 위에 ECU, CU, MCU, MS, MLS, FS의 자르는 선이 그어져 있고, 오른쪽에 WS와 EWS 예시 화면이 있다" role="img" viewbox="0 0 720 610">
+<g fill="#16181d">
+<circle cx="190" cy="86" r="32"></circle>
+<rect height="20" width="16" x="182" y="114"></rect>
+<path d="M140,142Q190,128 240,142L232,302H148Z"></path>
+<rect height="186" rx="10" width="20" x="120" y="144"></rect><rect height="186" rx="10" width="20" x="240" y="144"></rect>
+<rect height="262" rx="6" width="34" x="152" y="296"></rect><rect height="262" rx="6" width="34" x="194" y="296"></rect>
+<ellipse cx="166" cy="562" rx="22" ry="8"></ellipse><ellipse cx="214" cy="562" rx="22" ry="8"></ellipse>
+</g>
+<g fill="#fff"><circle cx="178" cy="82" r="4"></circle><circle cx="202" cy="82" r="4"></circle></g>
+<g stroke="#e23b2e" stroke-dasharray="7 5" stroke-width="2.5"><path d="M90,100H300M90,136H300M90,206H300M90,300H300M90,410H300M90,574H300"></path></g>
+<g font-size="15.5"><text x="312" y="105"><tspan font-weight="700">ECU</tspan> 익스트림 클로즈업 · 눈만</text>
+<text x="312" y="141"><tspan font-weight="700">CU</tspan> 클로즈업 · 얼굴 전체</text>
+<text x="312" y="211"><tspan font-weight="700">MCU</tspan> 미디엄 클로즈업 · 가슴 위</text>
+<text x="312" y="305"><tspan font-weight="700">MS</tspan> 미디엄 숏 · 허리 위</text>
+<text x="312" y="415"><tspan font-weight="700">MLS</tspan> 카우보이 숏 · 허벅지 위</text>
+<text x="312" y="579"><tspan font-weight="700">FS</tspan> 풀 숏 · 머리부터 발끝</text></g>
+<rect fill="#f7f5f0" height="150" rx="6" stroke="#16181d" stroke-width="2" width="160" x="540" y="60"></rect>
+<rect fill="#cfe0ff" height="52" stroke="#16181d" width="40" x="556" y="78"></rect><path d="M540,180H700" stroke="#c9c6bf" stroke-width="2"></path>
+<rect fill="#c9a77a" height="30" width="44" x="640" y="150"></rect>
+<g fill="#16181d"><circle cx="618" cy="126" r="8"></circle><rect height="34" rx="5" width="14" x="611" y="134"></rect><rect height="14" width="5" x="612" y="166"></rect><rect height="14" width="5" x="619" y="166"></rect></g>
+<text font-size="15" text-anchor="middle" x="620" y="232"><tspan font-weight="700">WS</tspan> 와이드 숏</text><text fill="#5b6068" font-size="13" text-anchor="middle" x="620" y="252">사람 + 주변 공간</text>
+<rect fill="#dfeaf7" height="150" rx="6" stroke="#16181d" stroke-width="2" width="160" x="540" y="300"></rect>
+<path d="M540,410L590,350L630,390L665,340L700,380V450H540Z" fill="#8fa98f"></path><path d="M540,430H700V450H540Z" fill="#c9b48a"></path>
+<g fill="#16181d"><circle cx="604" cy="420" r="2.5"></circle><rect height="7" width="3" x="602.5" y="422"></rect></g>
+<text font-size="15" text-anchor="middle" x="620" y="472"><tspan font-weight="700">EWS</tspan> 익스트림 와이드</text><text fill="#5b6068" font-size="13" text-anchor="middle" x="620" y="492">장소 전체, 사람은 점처럼</text>
+<text fill="#5b6068" font-size="13" text-anchor="middle" x="360" y="604">빨간 선 = 화면 아래쪽 끝이 오는 위치 · 위로 갈수록 가깝고, 아래로 갈수록 멀다</text>
+</svg></div>
+<figcaption>샷 사이즈 차트. 화면이 사람을 어디서 자르는지만 기억하면 이름이 저절로 외워집니다.</figcaption>
+</figure>
+</section><section class="block" id="size"><h2><span class="no">③</span>핵심 개념</h2>
+
+<article class="concept"><h3>1. 샷 사이즈: 피사체가 화면에서 얼마나 크게 보이나</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">샷 사이즈(Shot size)는 화면 안에서 피사체가 차지하는 크기, 즉 카메라가 얼마나 가까이 혹은 멀리 보여 주는지를 정한 단계입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>대화할 때의 거리와 같습니다. 낯선 사람과는 멀리 떨어져 서고, 친한 친구와는 가까이 앉고, 비밀 이야기는 귓속말로 합니다. 샷이 가까울수록 시청자는 인물과 <b>가까운 사이</b>처럼 느낍니다.</p></div></div></article>
+
+<div class="side">
+<figure class="asset" data-id="L04_G_00"><img alt="이 강의 예시 인물 기준 시트: 정면, 3/4 측면, 측면 전신" onerror="ph(this)" src="assets/L04/L04_G_00.webp"/><figcaption>이 강의 예시 인물 · AI 생성 예시</figcaption></figure>
+<p>이 강의 예시 이미지는 모두 <b>같은 인물, 같은 장소</b>로 만들었습니다. 사람과 장소는 그대로이고 샷 크기와 앵글만 바뀌므로, 무엇이 달라졌는지에만 집중해서 비교해 보세요.</p>
+</div>
+<div class="quad">
+<figure class="asset" data-id="L04_G_01"><img alt="ECU: 눈과 눈썹만 화면을 채운 익스트림 클로즈업" onerror="ph(this)" src="assets/L04/L04_G_01.webp"/><figcaption><b>ECU</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_02"><img alt="CU: 얼굴 전체가 화면을 채운 클로즈업" onerror="ph(this)" src="assets/L04/L04_G_02.webp"/><figcaption><b>CU</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_03"><img alt="MCU: 가슴 위로 컵을 든 미디엄 클로즈업" onerror="ph(this)" src="assets/L04/L04_G_03.webp"/><figcaption><b>MCU</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_04"><img alt="MS: 허리 위로 테이블에 앉아 말하는 미디엄 숏" onerror="ph(this)" src="assets/L04/L04_G_04.webp"/><figcaption><b>MS</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_05"><img alt="MLS: 허벅지 중간 위로 서 있는 카우보이 숏" onerror="ph(this)" src="assets/L04/L04_G_05.webp"/><figcaption><b>MLS</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_06"><img alt="FS: 창가에 선 전신 풀 숏" onerror="ph(this)" src="assets/L04/L04_G_06.webp"/><figcaption><b>FS</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_07"><img alt="WS: 카페 안 전체가 보이고 인물이 작게 앉아 있는 와이드 숏" onerror="ph(this)" src="assets/L04/L04_G_07.webp"/><figcaption><b>WS</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_08"><img alt="EWS: 길 건너편에서 본 카페 건물, 창 안의 인물이 아주 작게 보이는 익스트림 와이드" onerror="ph(this)" src="assets/L04/L04_G_08.webp"/><figcaption><b>EWS</b> · AI 생성 예시</figcaption></figure>
+</div>
+<table class="t">
+<thead><tr><th style="width:17%">샷</th><th style="width:22%">어디까지 보이나</th><th style="width:24%">주는 느낌</th><th>유튜브에서 쓰는 순간</th></tr></thead>
+<tbody>
+<tr><td data-l="샷"><b>ECU</b><br/><small>익스트림 클로즈업</small></td><td data-l="어디까지 보이나">눈, 입, 손끝처럼 한 부분만</td><td data-l="주는 느낌">강렬함, 긴장, 디테일에 집중</td><td data-l="유튜브에서 쓰는 순간">제품의 질감, 지글지글 끓는 냄비, 눈을 번쩍 뜨는 리액션, 쇼츠 첫 장면 훅</td></tr>
+<tr><td data-l="샷"><b>CU</b><br/><small>클로즈업</small></td><td data-l="어디까지 보이나">얼굴 전체 (턱~정수리)</td><td data-l="주는 느낌">감정이 그대로 전달됨</td><td data-l="유튜브에서 쓰는 순간">리액션, 결정적인 한마디, 시식 후 표정</td></tr>
+<tr><td data-l="샷"><b>MCU</b><br/><small>미디엄 클로즈업</small></td><td data-l="어디까지 보이나">가슴 위</td><td data-l="주는 느낌">마주 앉아 대화하는 친밀감</td><td data-l="유튜브에서 쓰는 순간">카메라 보고 말하는 영상(토킹헤드)의 기본, 쇼츠 세로 화면의 기본</td></tr>
+<tr><td data-l="샷"><b>MS</b><br/><small>미디엄 숏</small></td><td data-l="어디까지 보이나">허리 위</td><td data-l="주는 느낌">표정과 손짓이 함께 보임, 자연스러움</td><td data-l="유튜브에서 쓰는 순간">제품 들고 설명하기, 요리 진행, 인터뷰</td></tr>
+<tr><td data-l="샷"><b>MLS</b><br/><small>카우보이 숏</small></td><td data-l="어디까지 보이나">허벅지 중간 위</td><td data-l="주는 느낌">몸짓과 약간의 배경, 서 있는 사람의 존재감</td><td data-l="유튜브에서 쓰는 순간">서서 하는 소개, 옷 착용 샷, 두 사람이 나란히 선 장면</td></tr>
+<tr><td data-l="샷"><b>FS</b><br/><small>풀 숏</small></td><td data-l="어디까지 보이나">머리부터 발끝까지</td><td data-l="주는 느낌">전신의 동작과 자세</td><td data-l="유튜브에서 쓰는 순간">패션 룩북, 댄스, 운동 자세 설명</td></tr>
+<tr><td data-l="샷"><b>WS</b><br/><small>와이드 숏</small></td><td data-l="어디까지 보이나">사람과 주변 공간</td><td data-l="주는 느낌">상황과 관계, "어디에 있는지"</td><td data-l="유튜브에서 쓰는 순간">장소 소개, 브이로그 도착 장면, 작업 공간 전체 보여 주기</td></tr>
+<tr><td data-l="샷"><b>EWS</b><br/><small>익스트림 와이드</small></td><td data-l="어디까지 보이나">장소 전체, 사람은 아주 작게</td><td data-l="주는 느낌">규모, 웅장함, 때로는 외로움</td><td data-l="유튜브에서 쓰는 순간">여행 영상의 오프닝, 드론 샷, 계절·날씨를 보여 주는 장면</td></tr>
+</tbody></table>
+<p><b>카우보이 숏이라는 이름</b>은 서부 영화에서 허리에 찬 권총까지 보이도록 허벅지 중간에서 자른 데서 왔습니다. WS나 EWS처럼 이야기의 장소를 처음 알려 주는 샷을 <span class="term">설정 샷 <small>(Establishing shot)</small></span>이라고 부릅니다.</p>
+<div class="box warn"><b>자르는 위치의 기본 규칙: 관절에서 자르지 않는다</b><br/>목, 팔꿈치, 손목, 무릎, 발목처럼 관절이 꺾이는 곳에서 화면이 끝나면 몸이 잘린 것처럼 어색해 보입니다. 위 차트의 빨간 선이 모두 관절 사이(가슴, 허리, 허벅지 중간)에 있는 이유입니다. 발끝을 살짝 자른 풀 숏보다 발끝까지 여유 있게 담는 편이 안정적입니다.</div>
+<h3 id="vert">2. 세로 화면(쇼츠)에서는 샷이 한 단계 가까워진다</h3>
+<p>쇼츠는 세로로 길고 휴대폰 화면도 작습니다. 그래서 가로 영상과 같은 샷이라도 사람이 작게 느껴집니다.</p>
+<ul>
+<li><b>MCU와 MS가 쇼츠의 기본입니다.</b> 얼굴 표정이 잘 보이면서 손짓도 들어갑니다.</li>
+<li><b>WS와 EWS는 짧게만 씁니다.</b> 작은 화면에서는 사람이 점처럼 보여 정보가 잘 전달되지 않습니다. 장소를 알려 주는 1~2초의 설정 샷으로만 씁니다.</li>
+<li><b>CU와 ECU는 쇼츠의 훅에 강합니다.</b> 화면을 꽉 채운 장면은 넘기던 손가락을 멈추게 합니다.</li>
+</ul>
+<div class="box note"><p>세로 화면에서 얼굴을 어디에 둬야 하는지, 쇼츠의 제목과 버튼이 가리는 영역은 5강 「구도」에서 다룹니다.</p></div>
+
+<article class="concept"><h3 id="angle">3. 앵글: 카메라를 어디에 두고 어느 쪽을 보나</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">앵글(Angle)은 카메라가 피사체를 바라보는 높이와 방향입니다. 같은 샷 사이즈라도 앵글에 따라 인물이 강해 보이기도, 약해 보이기도 합니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>어린아이와 이야기할 때 무릎을 굽혀 눈높이를 맞추는 것과 같습니다. 위에서 내려다보면 상대가 작아 보이고, 눈높이를 맞추면 동등하게 느껴집니다. 카메라의 높이가 곧 시청자가 그 인물을 대하는 <b>마음의 높이</b>입니다.</p></div></div></article>
+
+<figure class="svg">
+<div class="svg"><svg aria-label="카메라 높이와 각도 측면도: 버즈아이, 하이, 아이 레벨, 로우, 웜즈아이 카메라 위치와 시선. 아래에 더치, OTS, POV 그림" role="img" viewbox="0 0 720 560">
+<defs><g id="cam"><rect fill="#16181d" height="24" rx="4" width="28" x="-18" y="-12"></rect><path d="M10,-6L24,-12V12L10,6Z" fill="#16181d"></path></g></defs>
+<path d="M40,360H700" stroke="#c9c6bf" stroke-width="3"></path>
+<g fill="none" stroke="#16181d" stroke-linecap="round" stroke-width="7"><path d="M600,192V280M600,280L586,356M600,280L614,356M584,214L600,206L616,214"></path></g>
+<circle cx="600" cy="170" fill="#16181d" r="20"></circle><circle cx="609" cy="167" fill="#fff" r="3"></circle>
+<g fill="none" stroke-dasharray="6 5" stroke-width="2">
+<path d="M600,62V146" stroke="#5b7083"></path>
+<path d="M404,88L582,166" stroke="#16181d"></path>
+<path d="M404,170H578" stroke="#e23b2e"></path>
+<path d="M404,286L582,178" stroke="#16181d"></path>
+<path d="M450,346L586,186" stroke="#5b7083"></path>
+</g>
+<use href="#cam" transform="translate(600,40) rotate(90)"></use>
+<use href="#cam" transform="translate(384,80) rotate(24)"></use>
+<use href="#cam" transform="translate(384,170)"></use>
+<use href="#cam" transform="translate(384,292) rotate(-31)"></use>
+<use href="#cam" transform="translate(436,350) rotate(-50)"></use>
+<g font-size="15" text-anchor="end">
+<text x="572" y="38"><tspan font-weight="700">버즈아이</tspan> · 바로 위에서 수직으로</text>
+<text x="352" y="80"><tspan font-weight="700">하이</tspan> · 내려다봄 → 작아 보임</text>
+<text x="352" y="175"><tspan fill="#e23b2e" font-weight="700">아이 레벨</tspan> · 눈높이 → 중립</text>
+<text x="352" y="296"><tspan font-weight="700">로우</tspan> · 올려다봄 → 커 보임</text>
+<text x="404" y="352"><tspan font-weight="700">웜즈아이</tspan> · 바닥에서</text>
+</g>
+<g transform="translate(0,400)">
+<rect fill="#f7f5f0" height="110" rx="8" width="200" x="40" y="10"></rect>
+<g transform="rotate(-14 140 62)"><rect fill="#fff" height="72" stroke="#16181d" stroke-width="2.5" width="120" x="80" y="26"></rect><path d="M80,74H200" stroke="#5b7083" stroke-width="2"></path><circle cx="140" cy="54" fill="#16181d" r="9"></circle></g>
+<rect fill="#f7f5f0" height="110" rx="8" width="200" x="260" y="10"></rect>
+<ellipse cx="345" cy="64" fill="#16181d" rx="12" ry="32"></ellipse><circle cx="345" cy="64" fill="#16181d" r="15" stroke="#f7f5f0" stroke-width="2"></circle><circle cx="418" cy="64" fill="#5b7083" r="16"></circle>
+<use href="#cam" transform="translate(296,46) rotate(12)"></use><path d="M320,52L400,62" stroke="#e23b2e" stroke-dasharray="5 4" stroke-width="2"></path><text fill="#5b6068" font-size="11" text-anchor="middle" x="345" y="104">앞사람 어깨</text>
+<rect fill="#f7f5f0" height="110" rx="8" width="200" x="480" y="10"></rect>
+<circle cx="540" cy="64" fill="#16181d" r="22"></circle><circle cx="552" cy="58" fill="#fff" r="4"></circle>
+<path d="M558,58L650,30V98Z" fill="#e23b2e" opacity=".18"></path><rect fill="#16181d" height="30" rx="3" width="14" x="618" y="48"></rect>
+<g font-size="15" text-anchor="middle"><text x="140" y="144"><tspan font-weight="700">더치</tspan> · 화면을 기울임</text><text x="360" y="144"><tspan font-weight="700">OTS</tspan> · 어깨 너머로</text><text x="580" y="144"><tspan font-weight="700">POV</tspan> · 인물의 눈으로</text></g>
+</g>
+</svg></div>
+<figcaption>위: 옆에서 본 카메라 높이와 각도. 아래: 높이가 아니라 기울기(더치)와 위치(OTS, POV)로 정하는 앵글.</figcaption>
+</figure>
+<div class="quad">
+<figure class="asset" data-id="L04_G_09"><img alt="아이 레벨 앵글" onerror="ph(this)" src="assets/L04/L04_G_09.webp"/><figcaption><b>아이 레벨</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_10"><img alt="하이 앵글: 위에서 내려다본 인물" onerror="ph(this)" src="assets/L04/L04_G_10.webp"/><figcaption><b>하이</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_11"><img alt="로우 앵글: 아래에서 올려다본 인물" onerror="ph(this)" src="assets/L04/L04_G_11.webp"/><figcaption><b>로우</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_12"><img alt="버즈아이: 테이블 위를 수직으로 내려다본 장면" onerror="ph(this)" src="assets/L04/L04_G_12.webp"/><figcaption><b>버즈아이</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_13"><img alt="웜즈아이: 바닥에서 올려다본 인물" onerror="ph(this)" src="assets/L04/L04_G_13.webp"/><figcaption><b>웜즈아이</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_14"><img alt="더치 앵글: 화면이 기울어진 장면" onerror="ph(this)" src="assets/L04/L04_G_14.webp"/><figcaption><b>더치</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_15"><img alt="OTS: 친구의 어깨 너머로 본 인물" onerror="ph(this)" src="assets/L04/L04_G_15.webp"/><figcaption><b>OTS</b> · AI 생성 예시</figcaption></figure>
+<figure class="asset" data-id="L04_G_16"><img alt="POV: 인물의 눈으로 본 손과 스마트폰" onerror="ph(this)" src="assets/L04/L04_G_16.webp"/><figcaption><b>POV</b> · AI 생성 예시</figcaption></figure>
+</div>
+<table class="t">
+<thead><tr><th style="width:15%">앵글</th><th style="width:24%">카메라 위치</th><th style="width:26%">심리 효과</th><th>유튜브에서 쓰는 순간</th></tr></thead>
+<tbody>
+<tr><td data-l="앵글"><b>아이 레벨</b></td><td data-l="카메라 위치">인물의 눈높이에서 수평으로</td><td data-l="심리 효과">중립, 동등함, 편안한 대화</td><td data-l="유튜브에서 쓰는 순간">토킹헤드, 인터뷰, 브이로그 대부분. <b>기본값</b></td></tr>
+<tr><td data-l="앵글"><b>하이</b></td><td data-l="카메라 위치">눈높이보다 위에서 내려다봄</td><td data-l="심리 효과">작고 약해 보임, 지켜보는 느낌</td><td data-l="유튜브에서 쓰는 순간">지친 모습, 실패 장면, 아이·반려동물을 귀엽게</td></tr>
+<tr><td data-l="앵글"><b>로우</b></td><td data-l="카메라 위치">눈높이보다 아래에서 올려다봄</td><td data-l="심리 효과">크고 강해 보임, 자신감, 위압감</td><td data-l="유튜브에서 쓰는 순간">성공·자신감 장면, 운동하는 모습, 높은 건물</td></tr>
+<tr><td data-l="앵글"><b>버즈아이</b></td><td data-l="카메라 위치">바로 위에서 수직으로 (탑뷰)</td><td data-l="심리 효과">전체를 정리해서 보여 줌, 객관적</td><td data-l="유튜브에서 쓰는 순간">요리·공예 손 작업, 책상 위 물건 정리, 언박싱</td></tr>
+<tr><td data-l="앵글"><b>웜즈아이</b></td><td data-l="카메라 위치">바닥 가까이에서 위로</td><td data-l="심리 효과">압도적으로 크고 웅장함, 독특함</td><td data-l="유튜브에서 쓰는 순간">걸어오는 발걸음, 높은 나무·건물, 쇼츠의 시각 충격 훅</td></tr>
+<tr><td data-l="앵글"><b>더치</b></td><td data-l="카메라 위치">카메라를 옆으로 기울임</td><td data-l="심리 효과">불안, 혼란, 긴장, 재미있는 엉뚱함</td><td data-l="유튜브에서 쓰는 순간">당황한 순간, 반전, 코믹한 장면. <b>아주 가끔만</b></td></tr>
+<tr><td data-l="앵글"><b>OTS</b></td><td data-l="카메라 위치">한 사람의 어깨 너머로 다른 사람을</td><td data-l="심리 효과">대화의 관계, 듣는 사람 입장</td><td data-l="유튜브에서 쓰는 순간">인터뷰, 두 사람의 대화, 상담·리뷰 콘텐츠</td></tr>
+<tr><td data-l="앵글"><b>POV</b></td><td data-l="카메라 위치">인물의 눈 위치에서 그가 보는 것을</td><td data-l="심리 효과">몰입, "내가 직접 하는 느낌"</td><td data-l="유튜브에서 쓰는 순간">요리·운전·게임·여행 체험, 「내 하루」 브이로그</td></tr>
+</tbody></table>
+<div class="box tip"><b>스마트폰으로 앵글 만들기</b><br/>하이 앵글은 팔을 들어 위에서, 로우 앵글은 폰을 거꾸로 뒤집어 렌즈를 바닥 가까이 두면 쉽게 찍을 수 있습니다. 버즈아이는 책상 위에 서서 내려다보거나 스탠드를 씁니다. 더치는 촬영할 때 폰을 살짝 기울이면 되지만, 편집에서 화면을 돌려 만들 수도 있습니다.</div>
+<div class="box note"><p>「셀카 각도」로 알려진 살짝 위에서 찍는 각도는 하이 앵글입니다. 얼굴이 작고 갸름해 보이는 효과가 있지만, 토킹헤드 영상 전체를 이 각도로 찍으면 시청자가 내려다보는 느낌이 들어 거리감이 생깁니다. 말하는 영상은 렌즈를 눈높이에 맞추세요.</p></div>
+
+<article class="concept"><h3 id="seq">4. 샷을 이어 붙이는 기본 리듬: WS → MS → CU</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">한 장면을 여러 샷 사이즈로 나눠 찍고 이어 붙이면, 시청자는 자연스럽게 「어디서 → 무엇을 → 어떤 기분으로」 순서로 이해합니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>처음 가는 식당에 들어가는 것과 같습니다. 문을 열면 먼저 가게 전체가 보이고(WS), 자리에 앉으면 앞 사람과 테이블이 보이고(MS), 음식이 나오면 접시만 보입니다(CU). 영상도 이 순서를 따라가면 편안합니다.</p></div></div></article>
+
+<div class="trio seq">
+<figure class="asset" data-id="L04_G_07"><img alt="1번 컷 와이드 숏: 카페 전체" onerror="ph(this)" src="assets/L04/L04_G_07.webp"/><figcaption><span class="n">1</span><b>WS · 2~3초</b><br/>어디인지: 조용한 오후의 카페</figcaption></figure>
+<figure class="asset" data-id="L04_G_04"><img alt="2번 컷 미디엄 숏: 테이블에서 말하는 인물" onerror="ph(this)" src="assets/L04/L04_G_04.webp"/><figcaption><span class="n">2</span><b>MS · 3~4초</b><br/>무엇을 하는지: 커피를 마시며 이야기</figcaption></figure>
+<figure class="asset" data-id="L04_G_02"><img alt="3번 컷 클로즈업: 인물의 얼굴" onerror="ph(this)" src="assets/L04/L04_G_02.webp"/><figcaption><span class="n">3</span><b>CU · 2초</b><br/>어떤 기분인지: 미소 짓는 표정</figcaption></figure>
+</div>
+<h4>이어 붙일 때 지킬 세 가지</h4>
+<ul>
+<li><b>크기를 확실하게 바꾸기:</b> MS 다음에 거의 같은 크기의 MS를 붙이면 화면이 튀는 것처럼 보입니다(점프컷). 샷을 바꿀 때는 <b>두 단계 이상</b> 크기를 바꾸거나 앵글을 함께 바꿉니다.</li>
+<li><b>같은 동작을 여러 크기로 찍어 두기:</b> 커피를 마시는 동작을 WS, MS, CU로 한 번씩 반복해서 찍어 두면, 편집할 때 동작이 이어지는 지점에서 샷을 바꿀 수 있습니다. 이렇게 한 장면을 여러 샷으로 찍어 두는 것을 <span class="term">커버리지 <small>(Coverage)</small></span>라고 합니다.</li>
+<li><b>순서는 바꿔도 됩니다:</b> 쇼츠에서는 CU로 먼저 궁금증을 만들고 WS로 상황을 보여 주는 거꾸로 순서(CU → MS → WS)도 자주 씁니다. 2강에서 배운 「결과 먼저」 훅과 같은 원리입니다.</li>
+</ul>
+<p><b>디테일을 보여 주는 짧은 샷:</b> 장면 중간에 손, 물건, 화면 같은 디테일만 짧게 끼워 넣는 샷을 <span class="term">인서트 샷 <small>(Insert shot)</small></span>이라고 합니다. 요리 영상에서 소금을 뿌리는 손 클로즈업이 대표적입니다. 인서트 샷은 말이 길어질 때 화면을 바꿔 주는 역할도 합니다.</p>
+</section><section class="block" id="lab"><h2><span class="no">④</span>따라 하기 실습: 같은 자리에서 8가지 샷 찍기</h2>
+<p>친구(또는 가족) 한 명에게 같은 자리에 앉거나 서 있어 달라고 부탁하고, <b>카메라만 움직여서</b> 샷 크기를 바꿔 찍습니다. 3강에서 정한 설정(4K 또는 FHD 30fps, 노출·초점 잠금)을 그대로 씁니다.</p>
+<div class="tools"><button id="printBtn" type="button">인쇄하기</button><button id="clearBtn" type="button">기록 비우기</button><span class="saved" id="saved"></span></div>
+<ol class="steps">
+<li><b>장소 정하기</b>창가처럼 빛이 고르고, 뒤로 물러설 공간(WS용)이 있는 곳을 고릅니다. 실외라면 EWS도 찍을 수 있습니다.</li>
+<li><b>줌 대신 걸어서 거리 바꾸기</b>손가락 확대(디지털 줌)를 쓰지 말고 직접 다가가거나 물러섭니다. 너무 가까운 ECU는 1× 렌즈로 가까이 다가가거나 망원 렌즈 버튼(2×·3× 등)을 씁니다.</li>
+<li><b>ECU부터 EWS까지 각 5초씩 찍기</b>찍기 전에 화면 아래쪽이 몸의 어디에 오는지 확인합니다. 관절에서 자르지 않습니다.</li>
+<li><b>MS 한 컷을 앵글만 바꿔 세 번 찍기</b>같은 MS 크기로 <b>하이, 아이 레벨, 로우</b>를 한 번씩 찍어 느낌을 비교합니다.</li>
+<li><b>10초 시퀀스 만들기</b>친구가 컵을 들고 마시는 동작을 WS, MS, CU로 한 번씩 찍고, 휴대폰 갤러리의 편집 기능이나 편집 앱으로 순서대로 이어 붙여 봅니다.</li>
+<li><b>기록하고 점검하기</b>아래 표에 찍은 결과를 체크하고, 어색한 컷이 있으면 이유를 적습니다.</li>
+</ol>
+<table class="form t">
+<thead><tr><th style="width:14%">샷</th><th style="width:28%">화면 아래쪽이 오는 곳</th><th style="width:9%">찍음</th><th>메모 (어색했던 점, 다시 찍을 점)</th></tr></thead>
+<tbody>
+<tr><td data-l="샷"><b>ECU</b></td><td data-l="화면 아래쪽이 오는 곳">눈 바로 아래</td><td data-l="찍음"><input aria-label="ECU 찍음" data-k="s1" type="checkbox"/></td><td contenteditable="true" data-k="m1" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>CU</b></td><td data-l="화면 아래쪽이 오는 곳">턱 아래 (목)</td><td data-l="찍음"><input aria-label="CU 찍음" data-k="s2" type="checkbox"/></td><td contenteditable="true" data-k="m2" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>MCU</b></td><td data-l="화면 아래쪽이 오는 곳">가슴 중간</td><td data-l="찍음"><input aria-label="MCU 찍음" data-k="s3" type="checkbox"/></td><td contenteditable="true" data-k="m3" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>MS</b></td><td data-l="화면 아래쪽이 오는 곳">허리</td><td data-l="찍음"><input aria-label="MS 찍음" data-k="s4" type="checkbox"/></td><td contenteditable="true" data-k="m4" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>MLS</b></td><td data-l="화면 아래쪽이 오는 곳">허벅지 중간</td><td data-l="찍음"><input aria-label="MLS 찍음" data-k="s5" type="checkbox"/></td><td contenteditable="true" data-k="m5" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>FS</b></td><td data-l="화면 아래쪽이 오는 곳">발끝 아래 여유</td><td data-l="찍음"><input aria-label="FS 찍음" data-k="s6" type="checkbox"/></td><td contenteditable="true" data-k="m6" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>WS</b></td><td data-l="화면 아래쪽이 오는 곳">사람 + 주변 공간</td><td data-l="찍음"><input aria-label="WS 찍음" data-k="s7" type="checkbox"/></td><td contenteditable="true" data-k="m7" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>EWS</b></td><td data-l="화면 아래쪽이 오는 곳">장소 전체, 사람은 작게</td><td data-l="찍음"><input aria-label="EWS 찍음" data-k="s8" type="checkbox"/></td><td contenteditable="true" data-k="m8" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>앵글 3종</b></td><td data-l="화면 아래쪽이 오는 곳">MS · 하이 / 아이 레벨 / 로우</td><td data-l="찍음"><input aria-label="앵글 3종 찍음" data-k="s9" type="checkbox"/></td><td contenteditable="true" data-k="m9" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+<tr><td data-l="샷"><b>시퀀스</b></td><td data-l="화면 아래쪽이 오는 곳">WS → MS → CU, 10초</td><td data-l="찍음"><input aria-label="시퀀스 완성" data-k="s10" type="checkbox"/></td><td contenteditable="true" data-k="m10" data-l="메모 (어색했던 점, 다시 찍을 점)"></td></tr>
+</tbody></table>
+</section><section class="block" id="mist"><h2><span class="no">⑤</span>자주 하는 실수와 해결법</h2>
+<div class="mistake"><div class="x"><b>모든 장면을 같은 크기로 찍는다</b>처음부터 끝까지 MS만 이어지면 지루합니다.</div><div class="o"><b>이렇게 고칩니다</b>장면마다 WS, MS, CU를 섞고, 말이 길어지는 곳에는 인서트 샷을 끼웁니다.</div></div><div class="mistake"><div class="x"><b>무릎이나 발목에서 화면이 잘린다</b>몸이 잘린 것처럼 어색합니다.</div><div class="o"><b>이렇게 고칩니다</b>허벅지 중간(MLS)이나 발끝 아래 여유(FS)로 옮깁니다.</div></div><div class="mistake"><div class="x"><b>비슷한 크기의 샷을 이어 붙인다</b>화면이 툭 튀는 점프컷이 됩니다.</div><div class="o"><b>이렇게 고칩니다</b>두 단계 이상 크기를 바꾸거나 앵글을 바꿔서 붙입니다.</div></div><div class="mistake"><div class="x"><b>디지털 줌으로 당겨 찍는다</b>화질이 뭉개집니다.</div><div class="o"><b>이렇게 고칩니다</b>걸어서 다가가거나 렌즈 배율 버튼을 씁니다.</div></div><div class="mistake"><div class="x"><b>더치 앵글을 멋있다고 자주 쓴다</b>시청자가 이유 없이 불안해집니다.</div><div class="o"><b>이렇게 고칩니다</b>반전이나 당황한 순간에 한두 번만 씁니다.</div></div><div class="mistake"><div class="x"><b>로우 앵글로 얼굴을 찍었더니 콧구멍과 턱이 강조된다</b>너무 아래에서 가까이 찍으면 얼굴이 왜곡됩니다.</div><div class="o"><b>이렇게 고칩니다</b>로우 앵글은 조금 떨어져서, 전신이나 MS로 씁니다.</div></div>
+</section><section class="block" id="check"><h2><span class="no">⑥</span>체크리스트</h2>
+<ul class="checklist">
+<li><label><input data-k="c1" type="checkbox"/><span>샷 사이즈 8단계의 이름과 화면 아래쪽이 오는 위치를 말할 수 있다.</span></label></li>
+<li><label><input data-k="c2" type="checkbox"/><span>각 샷이 주는 느낌과 유튜브에서 쓰는 순간을 하나씩 예로 들 수 있다.</span></label></li>
+<li><label><input data-k="c3" type="checkbox"/><span>관절에서 자르지 않는 이유를 안다.</span></label></li>
+<li><label><input data-k="c4" type="checkbox"/><span>쇼츠 세로 화면에서는 MCU와 MS가 기본이라는 것을 안다.</span></label></li>
+<li><label><input data-k="c5" type="checkbox"/><span>앵글 8종의 카메라 위치와 심리 효과를 말할 수 있다.</span></label></li>
+<li><label><input data-k="c6" type="checkbox"/><span>WS → MS → CU 순서가 시청자에게 무엇을 차례로 알려 주는지 안다.</span></label></li>
+<li><label><input data-k="c7" type="checkbox"/><span>샷을 바꿀 때 두 단계 이상 크기를 바꿔야 하는 이유(점프컷)를 안다.</span></label></li>
+<li><label><input data-k="c8" type="checkbox"/><span>친구를 8가지 샷 사이즈와 3가지 앵글로 찍고, 10초 시퀀스를 만들었다.</span></label></li>
+</ul><p aria-live="polite" class="progress"></p>
+</section><section class="block" id="hw"><h2><span class="no">⑦</span>과제</h2><div class="hw">
+<ol>
+<li><b>실습 영상 제출:</b> 8가지 샷 사이즈, MS 앵글 3종, WS → MS → CU 10초 시퀀스를 제출합니다.</li>
+<li><b>샷 받아 적기:</b> 좋아하는 유튜브 영상 하나를 골라 처음 30초 동안 나오는 컷을 순서대로 적어 보세요. 예: 「WS 2초 → CU 1초 → MS 4초 → 인서트(손) 1초」. 어떤 리듬으로 샷을 바꾸는지 보입니다.</li>
+<li><b>2강 샷리스트 다듬기:</b> 2강에서 만든 김치찌개 샷리스트의 「샷 사이즈」와 「앵글」 칸을 오늘 배운 이름(CU, MS, 버즈아이 등)으로 다시 채워 오세요.</li>
+</ol>
+</div></section><section class="block" id="gloss"><h2><span class="no">⑧</span>용어집</h2>
+<dl class="gloss"><div><dt>샷 사이즈</dt><dd>화면 안에서 피사체가 차지하는 크기의 단계</dd></div><div><dt>ECU</dt><dd>Extreme Close-Up. 눈, 입처럼 한 부분만 보이는 샷</dd></div><div><dt>CU</dt><dd>Close-Up. 얼굴 전체가 화면을 채우는 샷</dd></div><div><dt>MCU</dt><dd>Medium Close-Up. 가슴 위가 보이는 샷</dd></div><div><dt>MS</dt><dd>Medium Shot. 허리 위가 보이는 샷</dd></div><div><dt>MLS (카우보이 숏)</dt><dd>Medium Long Shot. 허벅지 중간 위가 보이는 샷</dd></div><div><dt>FS</dt><dd>Full Shot. 머리부터 발끝까지 전신이 보이는 샷</dd></div><div><dt>WS</dt><dd>Wide Shot. 사람과 주변 공간이 함께 보이는 샷</dd></div><div><dt>EWS</dt><dd>Extreme Wide Shot. 장소 전체가 보이고 사람은 아주 작게 보이는 샷</dd></div><div><dt>설정 샷</dt><dd>Establishing shot. 장면이 일어나는 장소를 처음 알려 주는 넓은 샷</dd></div><div><dt>앵글</dt><dd>카메라가 피사체를 바라보는 높이와 방향</dd></div><div><dt>아이 레벨 / 하이 / 로우</dt><dd>눈높이에서 / 위에서 내려다보며 / 아래에서 올려다보며 찍는 앵글</dd></div><div><dt>버즈아이 / 웜즈아이</dt><dd>바로 위에서 수직으로 / 바닥 가까이에서 위로 찍는 앵글</dd></div><div><dt>더치 앵글</dt><dd>카메라를 옆으로 기울여 화면이 비스듬한 앵글</dd></div><div><dt>OTS</dt><dd>Over The Shoulder. 한 사람의 어깨 너머로 다른 사람을 찍는 샷</dd></div><div><dt>POV</dt><dd>Point Of View. 인물의 눈으로 보는 장면을 찍는 샷</dd></div><div><dt>커버리지</dt><dd>한 장면을 여러 샷 사이즈와 앵글로 나눠 찍어 두는 것</dd></div><div><dt>인서트 샷</dt><dd>손, 물건 같은 디테일을 짧게 끼워 넣는 샷</dd></div><div><dt>점프컷</dt><dd>비슷한 크기의 샷을 이어 붙여 화면이 툭 튀어 보이는 컷</dd></div></dl>
+</section><section class="block" id="src"><h2><span class="no">⑨</span>출처</h2>
+<ol class="src">
+<li>StudioBinder, 「Guide to Camera Shots: Every Shot Size Explained」 — 샷 사이즈 분류와 약어(EWS 등), 각 샷의 쓰임. <a href="https://www.studiobinder.com/blog/types-of-camera-shots-sizes-in-film/">studiobinder.com</a></li>
+<li>StudioBinder, 「Camera Angles Explained: The Different Types of Camera Shot Angles in Film」 — 아이 레벨, 로우, 하이 등 앵글의 정의와 효과. <a href="https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/">studiobinder.com</a></li>
+<li>Videomaker, 「Camera angles: A complete guide」 — 앵글의 높이 구분(버즈아이~웜즈아이)과 더치(기울임). <a href="https://www.videomaker.com/how-to/shooting/composition/your-complete-guide-to-camera-angles/">videomaker.com</a></li>
+<li>Celtx Blog, 「Types of camera angles guide」 — 하이·로우 앵글과 힘의 관계, 앵글과 샷 사이즈의 조합. <a href="https://blog.celtx.com/types-of-camera-angles-guide/">blog.celtx.com</a></li>
+</ol>
+<p class="src" style="color:var(--ink-2)">「AI 생성 예시」로 표시된 이미지는 수업용으로 생성한 예시이며, 같은 가상 인물과 장소로 만들었습니다.</p>
+</section><nav aria-label="이전·다음 강" class="pager"><a href="L03.html"><small>← 이전 강</small>L03 카메라 기초</a><a class="next" href="L05.html"><small>다음 강 →</small>L05 구도와 세로 화면</a></nav></main>
+<footer class="foot">유튜브·쇼츠 영상제작 12강 배포용 교안 · 기준 시점 2026년 11월 · 정책과 메뉴 이름은 바뀔 수 있으니 각 강의 출처에서 최신 내용을 확인하세요.</footer>
+<script>
+{
+const K='L04-form-v1';let store={};
+try{store=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){store={}}
+const saved=document.getElementById('saved');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store));saved.textContent='자동 저장됨'}catch(e){saved.textContent='이 브라우저에서는 저장되지 않아요. 인쇄해서 쓰세요.'}};
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{
+ if(store[el.dataset.k])el.textContent=store[el.dataset.k];
+ el.addEventListener('input',()=>{store[el.dataset.k]=el.textContent;save()});
+});
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(el=>{
+ el.checked=!!store[el.dataset.k];
+ el.addEventListener('change',()=>{store[el.dataset.k]=el.checked;save()});
+});
+document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+const clearBtn=document.getElementById('clearBtn');
+clearBtn.addEventListener('click',()=>{
+ if(clearBtn.dataset.arm!=='1'){clearBtn.dataset.arm='1';clearBtn.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기'},3000);return}
+ store={};try{localStorage.removeItem(K)}catch(e){}
+ document.querySelectorAll('[contenteditable][data-k]').forEach(el=>el.textContent='');
+ document.querySelectorAll('input[data-k]').forEach(el=>el.checked=false);
+ clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기';saved.textContent='비웠어요';
+});
+}
+</script>
+</body>
+</html>

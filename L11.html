@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L11 · 컬러·사운드와 AI 트렌드 | 유튜브·쇼츠 영상제작 12강</title>
+<meta name="description" content="영상의 「느낌」은 마지막 단계에서 결정됩니다. 같은 장면도 색을 어떻게 만지느냐에 따라 따뜻한 추억이 되기도, 차가운 긴장이 되기도 합니다. 소리도 마찬가지입니다. 이번 강에서는 Premiere의 루메트리 컬러로 색">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== 유튜브·쇼츠 영상제작 12강 · 공통 스타일 v1 ===== */
+:root{
+  --paper:#faf7f2; --card:#ffffff; --ink:#1c1b19; --ink-2:#4a4740; --ink-3:#7a766c;
+  --line:#e4ded3; --rec:#e5322d; --rec-soft:#fdeceb; --blue:#2563c9; --blue-soft:#e8f0fc;
+  --green:#1f8a5b; --green-soft:#e6f4ec; --amber:#c27a06; --amber-soft:#fdf3e1;
+  --violet:#6b46c1; --violet-soft:#efe9fb;
+  --body:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --head:'Black Han Sans','Noto Sans KR',sans-serif;
+  --w:760px; --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;
+  word-break:keep-all;overflow-wrap:anywhere;overflow-x:hidden}
+img,video,svg{max-width:100%;height:auto;display:block}
+a{color:var(--blue);text-underline-offset:3px}
+p{margin:0 0 1em}
+strong{font-weight:700}
+kbd{font-family:var(--body);font-size:.82em;font-weight:700;background:#fff;border:1px solid #cfc8bb;border-bottom-width:3px;
+  border-radius:6px;padding:1px 7px;white-space:nowrap;color:var(--ink)}
+.path{font-weight:700;background:var(--blue-soft);color:#173f82;border-radius:6px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2);font-size:1em}
+
+/* ----- 상단 바 ----- */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:var(--w);margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:15px}
+.topbar .brand{font-family:var(--head);font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 4px var(--rec-soft);flex:none}
+.topbar .spacer{flex:1}
+.topbar a.home{color:var(--ink-2);text-decoration:none;white-space:nowrap}
+
+/* ----- 본문 틀 ----- */
+main{max-width:var(--w);margin:0 auto;padding:28px 20px 80px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.3;letter-spacing:-.01em;margin:0}
+h1{font-size:40px;margin:.2em 0 .35em}
+h2{font-size:29px;margin:0 0 .7em;display:flex;gap:12px;align-items:flex-start}
+h2 .no{flex:none;font-size:15px;font-family:var(--body);font-weight:700;color:#fff;background:var(--ink);border-radius:999px;
+  padding:3px 12px;margin-top:6px;letter-spacing:.02em}
+h3{font-size:23px;margin:1.6em 0 .6em}
+h4{font-size:18px;margin:1.2em 0 .4em;font-weight:700}
+section.block{margin:56px 0 0;padding-top:8px}
+.lead{font-size:19px;color:var(--ink-2)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--rec);text-transform:uppercase}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.meta li{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink-2)}
+
+/* ----- 강 안의 목차 ----- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:28px 0 0}
+.toc b{display:block;font-size:14px;color:var(--ink-3);margin-bottom:6px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 16px}
+.toc a{color:var(--ink);text-decoration:none;font-size:15.5px}
+.toc a:hover{color:var(--rec)}
+
+/* ----- 목표 ----- */
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:g}
+.goals li{counter-increment:g;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 14px 64px;position:relative}
+.goals li::before{content:counter(g);position:absolute;left:18px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--rec);color:#fff;
+  font-family:var(--head);font-size:18px;display:grid;place-items:center;line-height:1}
+
+/* ----- 개념 카드 ----- */
+.concept{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;margin:22px 0}
+.concept>h3{margin-top:0}
+.cstep{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:12px 0;border-top:1px dashed var(--line)}
+.cstep:first-of-type{border-top:0}
+.cstep>.k{font-size:14px;font-weight:700;color:var(--ink-3);padding-top:3px}
+.cstep>.v>p:last-child{margin-bottom:0}
+.cstep.def .v{font-size:18.5px;font-weight:700}
+.cstep.ana .k{color:var(--violet)}
+.cstep.ex .k{color:var(--blue)}
+.cstep.use .k{color:var(--green)}
+
+/* ----- 상자 ----- */
+.box{border-radius:var(--r);padding:16px 20px;margin:20px 0;border:1px solid}
+.box>b:first-child,.box>.bt{display:block;font-weight:700;margin-bottom:4px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.tip{background:var(--green-soft);border-color:#bfe3cf}
+.box.warn{background:var(--rec-soft);border-color:#f6c6c3}
+.box.note{background:var(--amber-soft);border-color:#f1d9a8}
+.box.info{background:var(--blue-soft);border-color:#c6d8f5}
+ul.tight,ol.tight{padding-left:1.3em;margin:0 0 1em}
+ul.tight li,ol.tight li{margin:.2em 0}
+
+/* ----- 그림 ----- */
+figure{margin:24px 0}
+figure.svg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+figure.svg svg{width:100%}
+figcaption{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+figure.svg figcaption{padding:0 4px}
+.svg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.svg-grid>div{min-width:0}
+.svg-grid .cap{font-size:15px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+svg text{font-family:var(--body)}
+svg .h{font-family:var(--head)}
+
+/* 외부 에셋 자리 */
+figure.asset{margin:24px 0}
+figure.asset img,figure.asset video{width:100%;border-radius:var(--r);border:1px solid var(--line);background:#ece7de}
+figure.asset .ph{aspect-ratio:16/9;width:100%;border-radius:var(--r);border:2px dashed #b9b2a5;background:repeating-linear-gradient(135deg,#ebe7e0 0 14px,#e3ded5 14px 28px);
+  display:grid;place-items:center;text-align:center;padding:20px;color:#5b574f;font-size:16px;line-height:1.5}
+figure.asset .ph b{display:block;font-family:var(--head);font-weight:400;font-size:24px;color:var(--ink);margin-bottom:4px}
+figure.asset.tall .ph{aspect-ratio:9/16;max-width:360px;margin:0 auto}
+figure.asset.cover .ph{aspect-ratio:21/9}
+figure.asset.cover img{aspect-ratio:21/9;object-fit:cover}
+
+/* ----- 표(모바일에서 카드형으로 쌓임) ----- */
+table.t{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:15.5px;margin:18px 0}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.t th{background:#f2ede4;font-weight:700;font-size:14.5px}
+.t tr:last-child td{border-bottom:0}
+
+/* ----- 실습 단계 ----- */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 18px 56px;border-left:2px solid var(--line);margin-left:18px}
+ol.steps>li:last-child{border-left-color:transparent}
+ol.steps>li::before{content:counter(s);position:absolute;left:-19px;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:700;display:grid;place-items:center;font-size:16px}
+ol.steps>li>b:first-child{display:block;font-size:18px;margin-bottom:2px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15.5px;background:#f4f0e9;border-radius:10px;padding:8px 12px;margin:8px 0}
+.keys>span:nth-child(odd){font-weight:700;color:var(--ink-3)}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:22px 0}
+.lab>h3{margin-top:0}
+.lab .time{font-size:14px;font-weight:700;color:var(--rec);margin-left:8px;font-family:var(--body)}
+
+/* ----- 실수 ----- */
+.mistake{display:grid;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:14px 0;background:var(--card)}
+.mistake .x,.mistake .o{padding:12px 18px 12px 50px;position:relative}
+.mistake .x{background:#fff6f5}
+.mistake .x::before,.mistake .o::before{position:absolute;left:16px;top:12px;font-weight:900;font-size:18px}
+.mistake .x::before{content:"✕";color:var(--rec)}
+.mistake .o::before{content:"✓";color:var(--green)}
+.mistake .x b,.mistake .o b{display:block}
+
+/* ----- 체크리스트 ----- */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;transition:background .15s}
+.checklist input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:2px 0 0;border:2px solid #b5ad9f;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.checklist input:checked{background:var(--green);border-color:var(--green)}
+.checklist input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.checklist input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.checklist label:has(input:checked){background:var(--green-soft);border-color:#bfe3cf}
+.checklist label:has(input:checked) span{color:var(--ink-2)}
+.progress{font-size:14px;color:var(--ink-3);margin:10px 0 0}
+
+/* ----- 과제 ----- */
+.hw{background:var(--ink);color:#f4f1ea;border-radius:var(--r);padding:22px 24px}
+.hw h3{color:#fff;margin-top:0}
+.hw a{color:#9cc2ff}
+.hw ol{padding-left:1.3em;margin:0 0 1em}
+.hw .due{font-size:14.5px;color:#c9c3b6;margin:0}
+
+/* ----- 용어집 ----- */
+dl.gloss{margin:0;display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+dl.gloss>div{display:grid;grid-template-columns:210px 1fr;gap:14px;padding:12px 18px;border-top:1px solid var(--line)}
+dl.gloss>div:first-child{border-top:0}
+dl.gloss dt{font-weight:700}
+dl.gloss dt small{display:block;font-weight:400;color:var(--ink-3);font-size:14px}
+dl.gloss dd{margin:0}
+
+/* ----- 출처 ----- */
+ol.src{font-size:15px;padding-left:1.4em;color:var(--ink-2)}
+ol.src li{margin:.35em 0}
+ol.src .d{color:var(--ink-3);font-size:14px}
+
+/* ----- 정답 접기 ----- */
+details.ans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--blue)}
+details.ans[open] summary{margin-bottom:6px}
+
+/* ----- 이전/다음 ----- */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:64px 0 0}
+.pager a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--ink-3);font-size:13.5px}
+.pager a.next{text-align:right}
+.pager span.empty{display:block}
+footer.foot{max-width:var(--w);margin:0 auto;padding:24px 20px 48px;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+/* ===== 목차 페이지 ===== */
+.hero{padding:20px 0 8px}
+.hero h1{font-size:46px}
+.hero h1 em{font-style:normal;color:var(--rec)}
+.parts{display:grid;gap:36px;margin-top:36px}
+.part>h2{font-size:24px;margin-bottom:14px}
+.part>h2 .no{background:var(--rec)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 16px;text-decoration:none;color:var(--ink);
+  transition:transform .15s,box-shadow .15s,border-color .15s;min-width:0}
+a.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,30,10,.08);border-color:#d6cdbd}
+.card .code{font-family:var(--head);font-size:15px;color:var(--rec);display:flex;justify-content:space-between;gap:8px}
+.card .code .st{font-family:var(--body);font-size:12.5px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--green-soft);color:var(--green)}
+.card .code .st.soon{background:#efebe4;color:var(--ink-3)}
+.card h3{font-size:21px;margin:0}
+.card p{margin:0;font-size:15.5px;color:var(--ink-2);line-height:1.6}
+.card .tools{font-size:13px;color:var(--ink-3);margin-top:auto;padding-top:6px}
+div.card{opacity:.92}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14.5px;color:var(--ink-2);margin:12px 0 0;padding:0;list-style:none}
+.legend b{display:inline-block;min-width:22px;text-align:center;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;margin-right:6px}
+
+/* ===== 반응형 ===== */
+@media (max-width:640px){
+  body{font-size:17px}
+  main{padding:20px 16px 64px}
+  h1{font-size:32px} .hero h1{font-size:34px}
+  h2{font-size:24px}
+  h3{font-size:21px}
+  .concept,.lab{padding:18px 16px}
+  .cstep{grid-template-columns:1fr;gap:2px}
+  .svg-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  dl.gloss>div{grid-template-columns:1fr;gap:2px}
+  ol.steps>li{padding-left:40px;margin-left:16px}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{text-align:left}
+  table.t,table.t thead,table.t tbody,table.t tr,table.t th,table.t td{display:block;width:100%}
+  table.t thead{display:none}
+  table.t tr{border-bottom:1px solid var(--line);padding:6px 0}
+  table.t tr:last-child{border-bottom:0}
+  table.t td{border:0;padding:4px 14px}
+  table.t td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--ink-3)}
+  .topbar .in{padding:8px 16px}
+}
+
+/* ===== 인쇄(A4) ===== */
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+  :root{--paper:#fff}
+  body{font-size:10.5pt;line-height:1.65;background:#fff}
+  .topbar,.toc,.pager,.progress,footer.foot{display:none!important}
+  main{max-width:none;padding:0}
+  h1{font-size:24pt} h2{font-size:17pt} h3{font-size:13.5pt}
+  section.block{margin-top:10mm}
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  figure,.concept .cstep,.mistake,.lab ol.steps>li,.goals li,table.t tr,dl.gloss>div,.box,.checklist label{break-inside:avoid;page-break-inside:avoid}
+  .concept,.lab,figure.svg{border-color:#ccc}
+  .hw{background:#fff;color:#000;border:2px solid #000}
+  .hw h3{color:#000} .hw .due{color:#333}
+  a{color:#000;text-decoration:none}
+  ol.src a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+  details.ans{display:block} details.ans>*{display:block}
+  .checklist input{border-color:#555}
+  figure.asset .ph{background:#f2f2f2}
+  .cards{grid-template-columns:1fr 1fr}
+  a.card{break-inside:avoid}
+  figure.svg svg{max-width:120mm!important;margin:0 auto}
+  .svg-grid svg{max-width:none!important}
+  figure.asset.cover .ph{aspect-ratio:auto;height:45mm}
+  *{box-shadow:none!important}
+}
+.cstep>.wide{grid-column:1/-1;min-width:0}
+@media (max-width:640px){figure.svg{padding:10px}}
+@media (max-width:640px){.concept{padding:18px 14px} .concept .wide figure.svg{margin-left:-6px;margin-right:-6px;padding:8px}}
+</style>
+<style>
+.tag{display:inline-block;font-size:13.5px;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--ink);color:#fff;margin-right:6px;vertical-align:2px}
+.tag.r{background:var(--rec)}
+.term{font-weight:700}
+.term small{font-weight:400;color:var(--ink-2)}
+.svg{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px}
+.svg svg{display:block;width:100%;min-width:560px;height:auto}
+.svg text{font-family:"Noto Sans KR",sans-serif}
+.hooks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.hook{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.hook h4{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.hook h4 span{font-family:"Black Han Sans",sans-serif;font-weight:400;color:var(--rec);font-size:22px}
+.hook .say{background:var(--tint);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:500}
+.hook .say::before{content:"예시 대본 ";font-size:13px;font-weight:700;color:var(--rec);display:block}
+.hook p{font-size:15.5px;margin:6px 0;color:var(--ink-2)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:620px}
+.form td[contenteditable],.form .fill{background:#fffdf6;min-height:44px}
+.form td[contenteditable]:focus,.fill:focus,.memo:focus{outline:3px solid var(--rec);outline-offset:-3px}
+.fill{display:block;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:52px;margin:8px 0}
+.fill:empty::before,.memo:empty::before{content:attr(data-ph);color:#a3a19b}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.choices label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15.5px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--rec);flex:none}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.cut{border:1px solid var(--line);border-radius:10px;padding:10px}
+.cut .frame{aspect-ratio:9/16;max-height:300px;margin:0 auto 8px;border:2px solid var(--ink);border-radius:8px;position:relative;background:repeating-linear-gradient(0deg,transparent 0 23px,#f1efe9 23px 24px)}
+.cut .frame span{position:absolute;top:6px;left:8px;font:700 15px/1 "Noto Sans KR";background:var(--ink);color:#fff;padding:3px 7px;border-radius:4px}
+.memo{display:block;min-height:66px;font-size:14.5px;line-height:1.6;border-top:1px dashed var(--line);padding-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:700 15px "Noto Sans KR";min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+.saved{font-size:14px;color:var(--ink-2);align-self:center}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:16px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+@media(max-width:640px){.hooks{grid-template-columns:1fr}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+:root{--tint:#f3efe7;--slate:#5b7083}
+/* 원래 스타일 위에 얹는 보정 */
+figure.svg .svg{border:0;padding:0;background:transparent;overflow-x:auto}
+figure.svg .svg svg{min-width:560px;width:100%;height:auto}
+figure.svg svg text{font-family:'Noto Sans KR',sans-serif}
+.svg text{font-family:'Noto Sans KR',sans-serif}
+.box.note{font-size:16px}
+.concept .cstep .v p{margin:0 0 .5em}
+.mistake .o b.fix{display:block}
+.hw ol{margin:0}
+ul.checklist{list-style:none;padding:0}
+table.t.form td[contenteditable]{min-height:44px;background:#fffdf6}
+table.t.form td[contenteditable]:empty::after{content:"\00a0"}
+.lead{margin-top:0}
+dl.gloss dt small{display:block}
+@media (max-width:640px){figure.svg .svg svg{min-width:520px}}
+@media print{figure.svg .svg svg{min-width:0}}
+
+/* 이 강 전용 */
+
+
+.note{font-size:15px;color:var(--ink-2)}
+.path{font-weight:700}
+kbd{display:inline-block;font:700 14px/1.2 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid #c9c6bf;border-bottom-width:3px;border-radius:5px;padding:2px 7px;margin:1px;white-space:nowrap}
+.svg svg text{font-family:"Noto Sans KR",sans-serif}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:18px;justify-content:center;margin:18px 0}
+.vids figure{margin:0}
+.vid{position:relative;aspect-ratio:9/16;background:#111;border-radius:12px;overflow:hidden}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.vid .ph{display:none;position:absolute;inset:0;place-items:center;text-align:center;background:var(--tint);border:2px dashed #b9b6ae;border-radius:12px;color:var(--ink-2);font-size:14px;line-height:1.5;padding:10px}
+.vid .ph b:first-child{display:block;font:700 16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.vid.missing video{display:none}.vid.missing .ph{display:grid}
+.shot{margin:16px 0}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.shot .ph2{display:none;aspect-ratio:16/9;place-items:center;text-align:center;border:2px dashed #b9b6ae;border-radius:10px;background:var(--tint);color:var(--ink-2);font-size:14.5px;padding:12px}
+.shot .ph2 b:first-child{display:block;font:700 16px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
+.shot.missing img{display:none}.shot.missing .ph2{display:grid}
+.side{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0}
+.side figure{margin:0}
+.side svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.resets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.resets div{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px}
+.resets b:first-child{display:block;font-size:16.5px;margin-bottom:2px}
+@media(max-width:600px){.side{grid-template-columns:1fr}.side .phone{max-width:260px;margin:0 auto}.resets{grid-template-columns:1fr 1fr}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media print{.vid video{display:none}.vid .ph{display:grid}.side,.vids,.shot{break-inside:avoid}}
+.vids.three{grid-template-columns:repeat(3,minmax(0,220px))}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mini div{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px}
+.mini b:first-child{display:block;font-size:16.5px;margin-bottom:2px}
+@media(max-width:600px){.vids.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vids.three figcaption{font-size:12.5px}.mini{grid-template-columns:1fr}}
+.ba{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222;margin:14px 0 8px;user-select:none;touch-action:pan-y}
+.ba .layer{position:absolute;inset:0}
+.ba .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .layer.missing img{display:none}
+.ba .fake{position:absolute;inset:0;display:none}
+.ba .layer.missing .fake{display:block}
+.ba .fake svg{width:100%;height:100%;display:block}
+.ba .fake::after{content:"";position:absolute;inset:0;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .lab{position:absolute;top:10px;background:rgba(0,0,0,.62);color:#fff;font-size:13.5px;font-weight:700;padding:4px 9px;border-radius:6px;line-height:1.35}
+.ba .before .lab{left:10px}.ba .after .lab{right:10px;text-align:right}
+.ba .lab small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.ba .handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#16181d;font-size:12px;font-weight:700;padding:8px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba input[type=range]:focus-visible + .handle{outline:3px solid var(--blue)}
+.looktabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.looktabs button{font:700 15px/1.2 "Noto Sans KR",sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.looktabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lookdesc{font-size:15px;color:var(--ink-2);margin:4px 0 0}
+.f-log svg{filter:saturate(.3) contrast(.62) brightness(1.08)}
+.f-nat svg{filter:none}
+.f-to svg{filter:hue-rotate(38deg) contrast(1.12) saturate(1.1)}
+.f-to::after{background:linear-gradient(rgba(0,128,140,.35),rgba(0,100,110,.45));mix-blend-mode:overlay}
+.f-to svg .skin{filter:hue-rotate(-46deg) saturate(1.35)}
+.f-warm svg{filter:sepia(.35) saturate(1.1) contrast(.92) brightness(1.03)}
+.f-warm::after{background:rgba(255,170,80,.45);mix-blend-mode:overlay}
+.f-cool svg{filter:saturate(.55) brightness(.93) contrast(1.05)}
+.f-cool::after{background:rgba(40,90,170,.55);mix-blend-mode:overlay}
+.ba .ph3{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);color:#16181d;font-size:12.5px;padding:3px 10px;border-radius:6px;white-space:nowrap;display:none}
+.ba .after.missing ~ .ph3{display:block}
+.sfx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.sfx div{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px}
+.sfx b:first-child{display:block;font-size:16.5px;margin-bottom:2px}
+@media(max-width:600px){.ba .ph3{white-space:normal;width:88%;text-align:center;font-size:11.5px;line-height:1.4}.sfx{grid-template-columns:1fr}.ba .lab{font-size:12px}.ba .lab small{display:none}}
+@media print{.ba input,.ba .handle,.looktabs{display:none}.ba .before{clip-path:inset(0 50% 0 0)}}
+</style>
+<script>
+/* 에셋 자리표시: 파일이 없으면 회색 상자에 ID · 담당 · 내용 표시 */
+var OWNER={G:'Gemini 이미지',V:'Gemini Veo 영상',C:'ChatGPT 이미지',S:'직접 캡처'};
+function ph(el){
+  var f=el.closest('figure');
+  if(!f||f.classList.contains('missing'))return;
+  var id=f.getAttribute('data-id')||'';
+  var who=OWNER[(id.split('_')[1]||'').charAt(0)]||'';
+  var what=el.getAttribute('alt')||el.getAttribute('aria-label')||'';
+  var box=document.createElement('div');
+  box.className='ph';
+  box.setAttribute('role','img');
+  box.setAttribute('aria-label',id+' 자리표시: '+what);
+  box.innerHTML='<div><b>'+id+'</b>'+who+' · '+what+'</div>';
+  el.replaceWith(box);
+  f.classList.add('missing');
+}
+/* 체크리스트: 클릭하면 체크, 같은 브라우저에서는 다시 열어도 유지 */
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('figure.asset video').forEach(function(v){
+    if(v.error)ph(v);
+    v.addEventListener('error',function(){ph(v)});
+    var s=v.querySelector('source');
+    if(s)s.addEventListener('error',function(){ph(v)});
+  });
+  document.querySelectorAll('ul.checklist').forEach(function(list,li){
+    var boxes=list.querySelectorAll('input[type=checkbox]');
+    var out=list.parentNode.querySelector('.progress');
+    var key='yt12:'+location.pathname.split('/').pop()+':'+li;
+    var saved=[];
+    try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+    function update(){
+      var n=0,st=[];
+      boxes.forEach(function(b,i){if(b.checked){n++;st.push(i)}});
+      if(out)out.textContent=boxes.length+'개 중 '+n+'개 완료';
+      try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}
+    }
+    boxes.forEach(function(b,i){
+      if(saved.indexOf(i)>-1)b.checked=true;
+      b.addEventListener('change',update);
+    });
+    update();
+  });
+});
+</script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html"><span class="rec-dot"></span>유튜브·쇼츠 영상제작 12강</a>
+  <span class="spacer"></span>
+  <a class="home" href="index.html">☰ 목차</a>
+</div></header>
+<main><figure class="asset cover" data-id="L11_C_00">
+<img alt="11강 표지: 색상환과 음파, 작은 AI 반짝임 아이콘이 영상 프레임 주위를 감싸는 일러스트" onerror="ph(this)" src="assets/L11/L11_C_00.webp"/>
+
+<figcaption>L11 표지 일러스트 · AI 생성 예시</figcaption></figure><span class="eyebrow"><span class="rec-dot"></span>L11 · 컬러·사운드와 2026 AI 트렌드</span><h1>색으로 분위기를, 소리로 리듬을,<br/>AI로 시간을 번다</h1><p class="lead">영상의 「느낌」은 마지막 단계에서 결정됩니다. 같은 장면도 색을 어떻게 만지느냐에 따라 따뜻한 추억이 되기도, 차가운 긴장이 되기도 합니다. 소리도 마찬가지입니다. 이번 강에서는 Premiere의 루메트리 컬러로 색을 바로잡고 룩을 입히는 법, 효과음과 음악으로 리듬을 만드는 법, 그리고 2026년에 AI를 편집에 어떻게, 어디까지 쓰는지를 다룹니다.</p><nav aria-label="이 강의 목차" class="toc"><b>이 강의 순서</b><ol><li><a href="#goal">① 이번 강에서 배울 것</a></li><li><a href="#map">② 한눈에 보기</a></li><li><a href="#color">③ 핵심 개념</a></li><li><a href="#lab">④ 따라 하기 실습</a></li><li><a href="#mist">⑤ 자주 하는 실수와 해결법</a></li><li><a href="#check">⑥ 체크리스트</a></li><li><a href="#hw">⑦ 과제</a></li><li><a href="#gloss">⑧ 용어집</a></li><li><a href="#src">⑨ 출처</a></li></ol></nav>
+<section class="block" id="goal"><h2><span class="no">①</span>이번 강에서 배울 것</h2>
+<ol class="goals">
+<li><b>색보정(교정)과 컬러 그레이딩(분위기)</b>을 구분하고, 루메트리 컬러로 <b>화이트밸런스 → 노출 → 대비 → 채도 → 룩</b> 순서대로 작업할 수 있다.</li>
+<li><b>효과음(우쉬·팝·라이저)과 음악 덕킹</b>으로 소리를 정리하고, 쇼츠의 <b>음악 저작권 규칙</b>을 지킬 수 있다.</li>
+<li>2026년의 <b>AI 편집 도구와 YouTube AI 표기 정책</b>을 알고, 「AI가 돕고 사람이 결정하는」 워크플로를 세울 수 있다.</li>
+</ol>
+</section><section class="block" id="map"><h2><span class="no">②</span>한눈에 보기: 교정 다음에 그레이딩</h2>
+<p>색 작업의 순서는 하나입니다. 먼저 <b>정확하게</b> 만들고(교정), 그다음에 <b>분위기</b>를 입힙니다(그레이딩). 순서를 바꾸면 룩이 영상마다 다르게 먹어서 결과가 들쭉날쭉해집니다.</p>
+<figure class="svg">
+<div class="svg"><svg aria-label="교정과 그레이딩 순서도: 로그 원본에서 시작해 교정 단계로 화이트밸런스, 노출, 대비, 채도를 차례로 맞춰 자연스러운 기준 화면을 만들고, 그다음 그레이딩 단계에서 틸앤오렌지, 따뜻한 필름, 차가운 무드 같은 룩으로 갈라진다" role="img" viewbox="0 0 720 400"><defs><marker id="a1" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="5" viewbox="0 0 10 10"><path d="M0,0L10,5L0,10z" fill="#5b6068"></path></marker></defs><rect fill="#f7f5f0" height="150" rx="12" width="700" x="10" y="10"></rect><text fill="#16181d" font-size="15" font-weight="700" text-anchor="start" x="28.0" y="36.0">1단계 · 색보정 (교정) = 정확하게</text><text fill="#5b6068" font-size="12.5" font-weight="400" text-anchor="start" x="28.0" y="56.0">모든 영상에 같은 기준. 「눈으로 본 그대로」 만들기</text><rect fill="#8f8d88" height="62" rx="8" width="92" x="28" y="76"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="74.0" y="103.0">로그 원본</text><text fill="#fff" font-size="11.5" font-weight="400" text-anchor="middle" x="74.0" y="121.0">회색·흐림</text><path d="M126,107H144" marker-end="url(#a1)" stroke="#5b6068" stroke-width="2"></path><rect fill="#16181d" height="62" rx="8" width="104" x="148" y="76"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="200.0" y="101.0">① 화이트밸런스</text><text fill="#cfd3d8" font-size="11.5" font-weight="400" text-anchor="middle" x="200.0" y="121.0">흰색을 흰색으로</text><path d="M252,107H270" marker-end="url(#a1)" stroke="#5b6068" stroke-width="2"></path><rect fill="#16181d" height="62" rx="8" width="104" x="274" y="76"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="326.0" y="101.0">② 노출</text><text fill="#cfd3d8" font-size="11.5" font-weight="400" text-anchor="middle" x="326.0" y="121.0">밝기 맞추기</text><path d="M378,107H396" marker-end="url(#a1)" stroke="#5b6068" stroke-width="2"></path><rect fill="#16181d" height="62" rx="8" width="104" x="400" y="76"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="452.0" y="101.0">③ 대비</text><text fill="#cfd3d8" font-size="11.5" font-weight="400" text-anchor="middle" x="452.0" y="121.0">진하게·옅게</text><path d="M504,107H522" marker-end="url(#a1)" stroke="#5b6068" stroke-width="2"></path><rect fill="#16181d" height="62" rx="8" width="104" x="526" y="76"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="middle" x="578.0" y="101.0">④ 채도</text><text fill="#cfd3d8" font-size="11.5" font-weight="400" text-anchor="middle" x="578.0" y="121.0">색의 양</text><path d="M630,107H648" marker-end="url(#a1)" stroke="#5b6068" stroke-width="2"></path><text fill="#16181d" font-size="13" font-weight="700" text-anchor="start" x="658.0" y="100.0">기준</text><text fill="#16181d" font-size="13" font-weight="700" text-anchor="start" x="658.0" y="118.0">화면</text><path d="M660,140V196" marker-end="url(#a1)" stroke="#5b6068" stroke-width="2.5"></path><rect fill="#fff" height="190" rx="12" stroke="#e3e1dc" width="700" x="10" y="200"></rect><text fill="#e23b2e" font-size="15" font-weight="700" text-anchor="start" x="28.0" y="226.0">2단계 · 컬러 그레이딩 = 분위기</text><text fill="#5b6068" font-size="12.5" font-weight="400" text-anchor="start" x="28.0" y="246.0">이야기에 맞게 색을 「연출」하기. 기준 화면 위에 룩을 얹는다</text><rect fill="#c9c3b8" height="104" rx="8" width="130" x="560" y="266"></rect><text fill="#16181d" font-size="13" font-weight="700" text-anchor="middle" x="625.0" y="314.0">자연스러운</text><text fill="#16181d" font-size="13" font-weight="700" text-anchor="middle" x="625.0" y="332.0">교정 (기준)</text><path d="M556,318L300,281" marker-end="url(#a1)" stroke="#5b6068" stroke-width="1.5"></path><rect fill="#1f6f78" height="30" rx="6" width="250" x="40" y="266"></rect><rect fill="#e08a3c" height="30" rx="6" width="30" x="40" y="266"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="start" x="82.0" y="286.0">틸앤오렌지</text><text fill="#fff" font-size="11.5" font-weight="400" text-anchor="end" x="282.0" y="286.0">청록 배경 + 주황 피부</text><path d="M556,318L300,317" marker-end="url(#a1)" stroke="#5b6068" stroke-width="1.5"></path><rect fill="#8a5a2b" height="30" rx="6" width="250" x="40" y="302"></rect><rect fill="#e7c07a" height="30" rx="6" width="30" x="40" y="302"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="start" x="82.0" y="322.0">따뜻한 필름</text><text fill="#fff" font-size="11.5" font-weight="400" text-anchor="end" x="282.0" y="322.0">노랑·갈색, 부드러운 검정</text><path d="M556,318L300,353" marker-end="url(#a1)" stroke="#5b6068" stroke-width="1.5"></path><rect fill="#2e4a6b" height="30" rx="6" width="250" x="40" y="338"></rect><rect fill="#9fb6cc" height="30" rx="6" width="30" x="40" y="338"></rect><text fill="#fff" font-size="13" font-weight="700" text-anchor="start" x="82.0" y="358.0">차가운 무드</text><text fill="#fff" font-size="11.5" font-weight="400" text-anchor="end" x="282.0" y="358.0">파랑, 낮은 채도</text></svg></div>
+<figcaption>교정 vs 그레이딩 순서도. 위 줄은 모든 영상에 똑같이, 아래 줄은 이야기에 맞게 고릅니다.</figcaption>
+</figure>
+</section><section class="block" id="color"><h2><span class="no">③</span>핵심 개념</h2>
+
+<article class="concept"><h3>1. 색보정(교정)과 컬러 그레이딩(분위기)</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v"><b>색보정(Color Correction)</b>은 화면을 <b>눈으로 본 그대로</b> 바로잡는 일입니다. 흰색은 흰색으로, 피부는 피부색으로, 너무 어둡거나 밝은 곳은 알맞게. <b>컬러 그레이딩(Color Grading)</b>은 그렇게 바로잡은 화면에 <b>이야기에 맞는 분위기</b>를 입히는 일입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>교정은 세수하고 피부 정리하기, 그레이딩은 그날의 콘셉트에 맞춰 메이크업하기입니다. 세수를 안 하고 메이크업부터 하면 잘 먹지 않습니다.</p></div></div></article>
+
+<table class="t">
+<thead><tr><th style="width:18%">구분</th><th style="width:41%">색보정 (교정)</th><th>컬러 그레이딩 (분위기)</th></tr></thead>
+<tbody>
+<tr><td data-l="구분"><b>목표</b></td><td data-l="색보정 (교정)">정확하게, 자연스럽게</td><td data-l="컬러 그레이딩 (분위기)">느낌 있게, 일관되게</td></tr>
+<tr><td data-l="구분"><b>질문</b></td><td data-l="색보정 (교정)">「흰 벽이 흰색인가?」</td><td data-l="컬러 그레이딩 (분위기)">「이 장면은 따뜻해야 할까, 차가워야 할까?」</td></tr>
+<tr><td data-l="구분"><b>범위</b></td><td data-l="색보정 (교정)">클립마다 따로 (카메라·조명이 다르니까)</td><td data-l="컬러 그레이딩 (분위기)">영상 전체에 하나의 룩 (조정 레이어 한 장)</td></tr>
+<tr><td data-l="구분"><b>정답</b></td><td data-l="색보정 (교정)">거의 정해져 있음</td><td data-l="컬러 그레이딩 (분위기)">정답 없음. 의도가 있으면 됨</td></tr>
+</tbody></table>
+
+<article class="concept"><h3 id="log">2. 로그 촬영 원본은 왜 회색일까</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">로그(Log)는 카메라가 밝은 곳과 어두운 곳의 정보를 <b>최대한 많이 담기 위해</b> 일부러 대비와 채도를 눌러서 저장하는 촬영 방식입니다. 그래서 찍은 그대로 보면 회색빛에 흐릿합니다. iPhone의 Apple Log, Galaxy의 Log 같은 스마트폰 로그도 같은 원리입니다.</div></div><div class="cstep ana"><span class="k">쉬운 비유</span><div class="v"><p>여행 가방에 옷을 진공 압축해서 넣는 것과 같습니다. 가방(파일)에는 많이 들어가지만, 꺼냈을 때는 쭈글쭈글해서 그대로 입을 수 없습니다. 펴 주는 과정(변환)이 꼭 필요합니다.</p></div></div></article>
+
+<ul>
+<li><b>좋은 점:</b> 하늘이 하얗게 날아가거나 그림자가 새까맣게 뭉개지지 않습니다. 나중에 색을 크게 바꿔도 화면이 덜 깨집니다.</li>
+<li><b>대가:</b> 반드시 색 작업을 해야 합니다. 그대로 올리면 「색 빠진 영상」이 됩니다.</li>
+<li><b>입문자는:</b> 조명이 고르고 시간이 없다면 일반(표준) 모드로 찍는 편이 낫습니다. 해 질 녘 역광처럼 밝기 차이가 큰 장면에서 로그를 써 보세요(3강 노출 참고).</li>
+</ul>
+<h4>LUT: 압축을 펴 주는 「변환표」</h4>
+<article class="concept"><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">LUT(Look-Up Table, 룩업 테이블)는 「이 색이 들어오면 저 색으로 바꿔라」라는 <b>색 변환표</b>입니다. 쓰임이 두 가지입니다.</div></div></article>
+<table class="t">
+<thead><tr><th style="width:22%">종류</th><th style="width:40%">하는 일</th><th>어디에 넣나</th></tr></thead>
+<tbody>
+<tr><td data-l="종류"><b>변환 LUT</b><br/><small>(기술용)</small></td><td data-l="하는 일">로그의 회색 화면을 표준 색(Rec.709)으로 펴 줌. 카메라 회사가 무료로 배포</td><td data-l="어디에 넣나">루메트리 <span class="path">기본 교정 → 입력 LUT</span>. <b>교정보다 먼저</b></td></tr>
+<tr><td data-l="종류"><b>크리에이티브 LUT</b><br/><small>(분위기용)</small></td><td data-l="하는 일">필름 느낌, 시네마틱 느낌 같은 룩을 한 번에 입힘</td><td data-l="어디에 넣나">루메트리 <span class="path">크리에이티브 → 룩</span>. <b>교정 다음에</b></td></tr>
+</tbody></table>
+<div class="box warn"><b>LUT의 함정</b><br/>크리에이티브 LUT는 「교정이 끝난 화면」을 기준으로 만들어집니다. 교정 안 된 로그 원본에 바로 씌우면 엉뚱한 색이 나옵니다. 그리고 LUT는 마지막에 <b>강도(농도)를 50~70%로 낮춰</b> 쓰는 경우가 많습니다. 100%는 대개 과합니다. 최신 Premiere는 로그 영상을 자동으로 알아보고 표준 색으로 보여 주기도 하니, 클립이 이미 정상 색으로 보이면 변환 LUT를 겹쳐 넣지 마세요.</div>
+
+<article class="concept"><h3 id="lumetri">3. 루메트리 컬러 패널: 다섯 단계 순서</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">루메트리 컬러(Lumetri Color)는 Premiere의 색 작업 패널입니다. <span class="path">창 → Lumetri 색상</span>으로 엽니다. 위에서 아래로 순서대로 내려가면 됩니다.</div></div></article>
+<ol class="steps">
+<li><b>화이트밸런스</b><span class="path">기본 교정 → 화이트 밸런스</span>. 스포이트(WB 선택기)로 화면 속 <b>흰색이나 회색</b>(흰 종이, 회색 벽)을 클릭합니다. 그래도 어색하면 <b>온도</b>(파랑↔노랑), <b>색조</b>(초록↔자주)로 다듬습니다.</li>
+<li><b>노출</b><span class="path">톤 → 노출</span>로 전체 밝기를 맞춥니다. 사람 얼굴이 기준입니다. 너무 밝은 하늘은 <b>밝은 영역</b>을 내리고, 너무 어두운 그림자는 <b>어두운 영역</b>을 올립니다.</li>
+<li><b>대비</b><span class="path">톤 → 대비</span>와 <b>흰색·검정</b>으로 화면을 단단하게 만듭니다. 가장 밝은 곳은 거의 흰색, 가장 어두운 곳은 거의 검정에 닿게 하면 흐릿함이 사라집니다.</li>
+<li><b>채도</b><span class="path">기본 교정 → 채도</span>로 색의 양을 정합니다. 100이 원래 값입니다. 피부가 주황 인형처럼 보이기 직전에서 멈춥니다. <span class="path">크리에이티브 → 생동감</span>은 이미 진한 색은 덜 올리고 옅은 색만 올려서 피부를 지키기 좋습니다.</li>
+<li><b>룩</b>교정이 끝난 뒤 <b>조정 레이어</b>(<span class="path">파일 → 새로 만들기 → 조정 레이어</span>)를 영상 위 트랙에 깔고, 그 조정 레이어에 루메트리를 따로 넣어 <span class="path">크리에이티브 → 룩</span>, <span class="path">색상 휠 및 일치</span>로 분위기를 만듭니다. 룩을 조정 레이어에 두면 켜고 끄며 비교하기 쉽고, 영상 전체에 한 번에 적용됩니다.</li>
+</ol>
+<figure class="shot" data-id="L11_S_01"><img alt="Premiere 루메트리 색상 패널 캡처" onerror="this.closest('figure').classList.add('missing')" src="assets/L11/L11_S_01.webp"/><div class="ph2"><div><b>L11_S_01</b>직접 캡처 · 루메트리 색상 패널 (기본 교정 펼친 상태)</div></div><figcaption>루메트리 색상 패널. 기본 교정 안에 화이트 밸런스, 톤, 채도가 위에서 아래로 있습니다.</figcaption></figure>
+<div class="box note"><p>Premiere 2026년 버전에는 별도의 「색상 모드」(Color Mode, 베타)와 클립·그룹·시퀀스의 색온도와 노출을 한 번에 맞춰 주는 <b>자동 색상(Auto Color)</b>도 생겼습니다. 자동 기능으로 시작하더라도, 위 다섯 단계의 눈으로 결과를 확인하고 다듬는 습관을 들이세요. 메뉴 이름은 버전과 언어 설정에 따라 다를 수 있습니다.</p></div>
+<h3 id="compare">4. 같은 장면, 다섯 가지 색: 전후 비교</h3>
+<p>아래 화면의 흰 선을 <b>좌우로 끌어</b> 보세요. 왼쪽은 언제나 로그 원본(L11_C_01), 오른쪽은 버튼으로 고른 결과입니다.</p>
+<div aria-label="비교할 결과 고르기" class="looktabs" role="group">
+<button aria-pressed="true" data-look="02" type="button">자연스러운 교정</button>
+<button aria-pressed="false" data-look="03" type="button">틸앤오렌지</button>
+<button aria-pressed="false" data-look="04" type="button">따뜻한 필름</button>
+<button aria-pressed="false" data-look="05" type="button">차가운 무드</button>
+</div>
+<div class="ba" id="ba" style="--p:50%">
+<div class="layer after" id="baAfter"><img alt="같은 장면의 보정 결과" id="baAfterImg" onerror="this.parentNode.classList.add('missing')" src="assets/L11/L11_C_02.webp"/><div class="fake f-nat" id="baFake"><svg aria-hidden="true" preserveaspectratio="xMidYMid slice" viewbox="0 0 1600 900"><defs><lineargradient id="SKY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fb2e0"></stop><stop offset=".75" stop-color="#f3c79a"></stop></lineargradient></defs><rect fill="url(#SKY)" height="900" width="1600"></rect><circle cx="1250" cy="260" fill="#fff3c4" r="90"></circle><path d="M0,560C300,470 600,520 900,500C1200,480 1400,540 1600,520V900H0z" fill="#6f9a5a"></path><path d="M0,680C400,620 900,700 1600,650V900H0z" fill="#4f7a43"></path><rect fill="#5a3b2a" height="200" width="70" x="200" y="540"></rect><circle cx="235" cy="500" fill="#3f6b38" r="110"></circle><path d="M640,900C640,720 960,720 960,900z" fill="#2f4a7a"></path><circle class="skin" cx="800" cy="560" fill="#e9a77a" r="105"></circle><path d="M700,545C705,430 895,430 900,545C860,500 740,500 700,545z" fill="#2a1f1a"></path><rect fill="#e23b2e" height="130" rx="14" width="110" x="1040" y="720"></rect><rect fill="#efe9df" height="40" width="1600" x="0" y="860"></rect></svg></div><span class="lab" id="baLab">L11_C_02<small>자연스러운 교정</small></span></div>
+<div class="layer before"><img alt="로그 원본: 회색빛으로 흐린 화면" onerror="this.parentNode.classList.add('missing')" src="assets/L11/L11_C_01.webp"/><div class="fake f-log"><svg aria-hidden="true" preserveaspectratio="xMidYMid slice" viewbox="0 0 1600 900"><defs><lineargradient id="SKY" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fb2e0"></stop><stop offset=".75" stop-color="#f3c79a"></stop></lineargradient></defs><rect fill="url(#SKY)" height="900" width="1600"></rect><circle cx="1250" cy="260" fill="#fff3c4" r="90"></circle><path d="M0,560C300,470 600,520 900,500C1200,480 1400,540 1600,520V900H0z" fill="#6f9a5a"></path><path d="M0,680C400,620 900,700 1600,650V900H0z" fill="#4f7a43"></path><rect fill="#5a3b2a" height="200" width="70" x="200" y="540"></rect><circle cx="235" cy="500" fill="#3f6b38" r="110"></circle><path d="M640,900C640,720 960,720 960,900z" fill="#2f4a7a"></path><circle class="skin" cx="800" cy="560" fill="#e9a77a" r="105"></circle><path d="M700,545C705,430 895,430 900,545C860,500 740,500 700,545z" fill="#2a1f1a"></path><rect fill="#e23b2e" height="130" rx="14" width="110" x="1040" y="720"></rect><rect fill="#efe9df" height="40" width="1600" x="0" y="860"></rect></svg></div><span class="lab">L11_C_01<small>로그 원본</small></span></div>
+<input aria-label="전후 비교 위치. 왼쪽은 로그 원본, 오른쪽은 고른 결과" id="baRange" max="100" min="0" type="range" value="50"/>
+<div class="handle"></div>
+<span class="ph3">이미지가 아직 없어 대체 그림으로 보여 주는 중 · assets/L11 폴더에 C_01~C_05를 넣으면 바뀝니다</span>
+</div>
+<p class="lookdesc" id="baDesc">교정만 한 결과입니다. 흰색은 희게, 피부는 피부색으로. 모든 룩의 출발점입니다.</p>
+<h4>틸앤오렌지는 왜 「영화 같아」 보일까</h4>
+<article class="concept"><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">틸앤오렌지(Teal &amp; Orange)는 피부와 밝은 곳은 <b>주황</b> 쪽으로, 배경과 그림자는 <b>청록(틸)</b> 쪽으로 미는 룩입니다. 할리우드 영화와 유튜브 브이로그에서 가장 흔한 룩 중 하나입니다.</div></div></article>
+<figure class="svg">
+<div class="svg"><svg aria-label="색상환과 틸앤오렌지 원리: 색상환에서 주황과 청록은 서로 반대편에 있는 보색이다. 피부색은 주황 계열이므로 배경과 그림자를 청록 쪽으로 밀면 인물이 배경에서 도드라진다" role="img" viewbox="0 0 720 360"><defs><marker id="a2" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="5" viewbox="0 0 10 10"><path d="M0,0L10,5L0,10z" fill="#16181d"></path></marker></defs><path d="M180.0,40.0L193.7,40.7L184.7,132.2L180.0,132.0z" fill="hsl(0,80%,55%)"></path><path d="M192.2,40.5L205.8,42.4L188.8,132.8L184.2,132.2z" fill="hsl(5,80%,55%)"></path><path d="M204.3,42.1L217.6,45.2L192.9,133.8L188.3,132.7z" fill="hsl(10,80%,55%)"></path><path d="M216.2,44.8L229.3,49.0L196.9,135.1L192.4,133.6z" fill="hsl(15,80%,55%)"></path><path d="M227.9,48.4L240.5,53.7L200.7,136.7L196.4,134.9z" fill="hsl(20,80%,55%)"></path><path d="M239.2,53.1L251.3,59.5L204.4,138.7L200.3,136.5z" fill="hsl(25,80%,55%)"></path><path d="M250.0,58.8L261.5,66.2L207.9,141.0L204.0,138.4z" fill="hsl(30,80%,55%)"></path><path d="M260.3,65.3L271.1,73.7L211.2,143.6L207.5,140.7z" fill="hsl(35,80%,55%)"></path><path d="M270.0,72.8L280.0,82.0L214.3,146.4L210.9,143.2z" fill="hsl(40,80%,55%)"></path><path d="M279.0,81.0L288.2,91.1L217.1,149.5L213.9,146.1z" fill="hsl(45,80%,55%)"></path><path d="M287.2,90.0L295.5,100.9L219.6,152.9L216.8,149.1z" fill="hsl(50,80%,55%)"></path><path d="M294.7,99.7L302.0,111.3L221.8,156.4L219.3,152.5z" fill="hsl(55,80%,55%)"></path><path d="M301.2,110.0L307.5,122.2L223.7,160.2L221.6,156.0z" fill="hsl(60,80%,55%)"></path><path d="M306.9,120.8L312.1,133.5L225.3,164.1L223.5,159.7z" fill="hsl(65,80%,55%)"></path><path d="M311.6,132.1L315.6,145.2L226.5,168.1L225.1,163.6z" fill="hsl(70,80%,55%)"></path><path d="M315.2,143.8L318.1,157.1L227.4,172.2L226.4,167.6z" fill="hsl(75,80%,55%)"></path><path d="M317.9,155.7L319.6,169.3L227.9,176.3L227.3,171.7z" fill="hsl(80,80%,55%)"></path><path d="M319.5,167.8L320.0,181.5L228.0,180.5L227.8,175.8z" fill="hsl(85,80%,55%)"></path><path d="M320.0,180.0L319.3,193.7L227.8,184.7L228.0,180.0z" fill="hsl(90,80%,55%)"></path><path d="M319.5,192.2L317.6,205.8L227.2,188.8L227.8,184.2z" fill="hsl(95,80%,55%)"></path><path d="M317.9,204.3L314.8,217.6L226.2,192.9L227.3,188.3z" fill="hsl(100,80%,55%)"></path><path d="M315.2,216.2L311.0,229.3L224.9,196.9L226.4,192.4z" fill="hsl(105,80%,55%)"></path><path d="M311.6,227.9L306.3,240.5L223.3,200.7L225.1,196.4z" fill="hsl(110,80%,55%)"></path><path d="M306.9,239.2L300.5,251.3L221.3,204.4L223.5,200.3z" fill="hsl(115,80%,55%)"></path><path d="M301.2,250.0L293.8,261.5L219.0,207.9L221.6,204.0z" fill="hsl(120,80%,55%)"></path><path d="M294.7,260.3L286.3,271.1L216.4,211.2L219.3,207.5z" fill="hsl(125,80%,55%)"></path><path d="M287.2,270.0L278.0,280.0L213.6,214.3L216.8,210.9z" fill="hsl(130,80%,55%)"></path><path d="M279.0,279.0L268.9,288.2L210.5,217.1L213.9,213.9z" fill="hsl(135,80%,55%)"></path><path d="M270.0,287.2L259.1,295.5L207.1,219.6L210.9,216.8z" fill="hsl(140,80%,55%)"></path><path d="M260.3,294.7L248.7,302.0L203.6,221.8L207.5,219.3z" fill="hsl(145,80%,55%)"></path><path d="M250.0,301.2L237.8,307.5L199.8,223.7L204.0,221.6z" fill="hsl(150,80%,55%)"></path><path d="M239.2,306.9L226.5,312.1L195.9,225.3L200.3,223.5z" fill="hsl(155,80%,55%)"></path><path d="M227.9,311.6L214.8,315.6L191.9,226.5L196.4,225.1z" fill="hsl(160,80%,55%)"></path><path d="M216.2,315.2L202.9,318.1L187.8,227.4L192.4,226.4z" fill="hsl(165,80%,55%)"></path><path d="M204.3,317.9L190.7,319.6L183.7,227.9L188.3,227.3z" fill="hsl(170,80%,55%)"></path><path d="M192.2,319.5L178.5,320.0L179.5,228.0L184.2,227.8z" fill="hsl(175,80%,55%)"></path><path d="M180.0,320.0L166.3,319.3L175.3,227.8L180.0,228.0z" fill="hsl(180,80%,55%)"></path><path d="M167.8,319.5L154.2,317.6L171.2,227.2L175.8,227.8z" fill="hsl(185,80%,55%)"></path><path d="M155.7,317.9L142.4,314.8L167.1,226.2L171.7,227.3z" fill="hsl(190,80%,55%)"></path><path d="M143.8,315.2L130.7,311.0L163.1,224.9L167.6,226.4z" fill="hsl(195,80%,55%)"></path><path d="M132.1,311.6L119.5,306.3L159.3,223.3L163.6,225.1z" fill="hsl(200,80%,55%)"></path><path d="M120.8,306.9L108.7,300.5L155.6,221.3L159.7,223.5z" fill="hsl(205,80%,55%)"></path><path d="M110.0,301.2L98.5,293.8L152.1,219.0L156.0,221.6z" fill="hsl(210,80%,55%)"></path><path d="M99.7,294.7L88.9,286.3L148.8,216.4L152.5,219.3z" fill="hsl(215,80%,55%)"></path><path d="M90.0,287.2L80.0,278.0L145.7,213.6L149.1,216.8z" fill="hsl(220,80%,55%)"></path><path d="M81.0,279.0L71.8,268.9L142.9,210.5L146.1,213.9z" fill="hsl(225,80%,55%)"></path><path d="M72.8,270.0L64.5,259.1L140.4,207.1L143.2,210.9z" fill="hsl(230,80%,55%)"></path><path d="M65.3,260.3L58.0,248.7L138.2,203.6L140.7,207.5z" fill="hsl(235,80%,55%)"></path><path d="M58.8,250.0L52.5,237.8L136.3,199.8L138.4,204.0z" fill="hsl(240,80%,55%)"></path><path d="M53.1,239.2L47.9,226.5L134.7,195.9L136.5,200.3z" fill="hsl(245,80%,55%)"></path><path d="M48.4,227.9L44.4,214.8L133.5,191.9L134.9,196.4z" fill="hsl(250,80%,55%)"></path><path d="M44.8,216.2L41.9,202.9L132.6,187.8L133.6,192.4z" fill="hsl(255,80%,55%)"></path><path d="M42.1,204.3L40.4,190.7L132.1,183.7L132.7,188.3z" fill="hsl(260,80%,55%)"></path><path d="M40.5,192.2L40.0,178.5L132.0,179.5L132.2,184.2z" fill="hsl(265,80%,55%)"></path><path d="M40.0,180.0L40.7,166.3L132.2,175.3L132.0,180.0z" fill="hsl(270,80%,55%)"></path><path d="M40.5,167.8L42.4,154.2L132.8,171.2L132.2,175.8z" fill="hsl(275,80%,55%)"></path><path d="M42.1,155.7L45.2,142.4L133.8,167.1L132.7,171.7z" fill="hsl(280,80%,55%)"></path><path d="M44.8,143.8L49.0,130.7L135.1,163.1L133.6,167.6z" fill="hsl(285,80%,55%)"></path><path d="M48.4,132.1L53.7,119.5L136.7,159.3L134.9,163.6z" fill="hsl(290,80%,55%)"></path><path d="M53.1,120.8L59.5,108.7L138.7,155.6L136.5,159.7z" fill="hsl(295,80%,55%)"></path><path d="M58.8,110.0L66.2,98.5L141.0,152.1L138.4,156.0z" fill="hsl(300,80%,55%)"></path><path d="M65.3,99.7L73.7,88.9L143.6,148.8L140.7,152.5z" fill="hsl(305,80%,55%)"></path><path d="M72.8,90.0L82.0,80.0L146.4,145.7L143.2,149.1z" fill="hsl(310,80%,55%)"></path><path d="M81.0,81.0L91.1,71.8L149.5,142.9L146.1,146.1z" fill="hsl(315,80%,55%)"></path><path d="M90.0,72.8L100.9,64.5L152.9,140.4L149.1,143.2z" fill="hsl(320,80%,55%)"></path><path d="M99.7,65.3L111.3,58.0L156.4,138.2L152.5,140.7z" fill="hsl(325,80%,55%)"></path><path d="M110.0,58.8L122.2,52.5L160.2,136.3L156.0,138.4z" fill="hsl(330,80%,55%)"></path><path d="M120.8,53.1L133.5,47.9L164.1,134.7L159.7,136.5z" fill="hsl(335,80%,55%)"></path><path d="M132.1,48.4L145.2,44.4L168.1,133.5L163.6,134.9z" fill="hsl(340,80%,55%)"></path><path d="M143.8,44.8L157.1,41.9L172.2,132.6L167.6,133.6z" fill="hsl(345,80%,55%)"></path><path d="M155.7,42.1L169.3,40.4L176.3,132.1L171.7,132.7z" fill="hsl(350,80%,55%)"></path><path d="M167.8,40.5L181.5,40.0L180.5,132.0L175.8,132.2z" fill="hsl(355,80%,55%)"></path><path d="M252.0,55.3L167.4,323.5" stroke="#16181d" stroke-dasharray="6 4" stroke-width="2.5"></path><circle cx="243.0" cy="70.9" fill="#fff" r="13" stroke="#16181d" stroke-width="3"></circle><text fill="#16181d" font-size="13.5" font-weight="700" text-anchor="start" x="261.8" y="48.2">주황 (피부)</text><circle cx="169.0" cy="305.5" fill="#fff" r="13" stroke="#16181d" stroke-width="3"></circle><text fill="#16181d" font-size="13.5" font-weight="700" text-anchor="end" x="163.4" y="342.4">청록 (틸)</text><circle cx="180" cy="180" fill="#fff" r="46"></circle><text fill="#16181d" font-size="14" font-weight="700" text-anchor="middle" x="180.0" y="178.0">보색</text><text fill="#5b6068" font-size="11.5" font-weight="400" text-anchor="middle" x="180.0" y="196.0">= 정반대</text><rect fill="#1f6f78" height="200" rx="10" width="290" x="400" y="40"></rect><rect fill="#18575e" height="60" width="290" x="400" y="180"></rect><rect fill="#2b8a93" height="80" rx="4" width="60" x="600" y="70"></rect><path d="M480,240C480,190 600,190 600,240z" fill="#3a3330"></path><circle cx="540" cy="145" fill="#e8955a" r="38"></circle><path d="M502,138C505,95 575,95 578,138C560,120 520,120 502,138z" fill="#2a211c"></path><text fill="#16181d" font-size="13" font-weight="700" text-anchor="middle" x="545.0" y="264.0">틸앤오렌지 룩의 화면</text><text fill="#fff" font-size="12" font-weight="700" text-anchor="end" x="650.0" y="228.0">배경·그림자 → 청록</text><path d="M460,102L504,136" marker-end="url(#a2)" stroke="#fff" stroke-width="2"></path><rect fill="#fff" height="22" rx="4" width="92" x="406" y="78"></rect><text fill="#c2410c" font-size="12" font-weight="700" text-anchor="middle" x="452.0" y="94.0">피부 → 주황</text><text fill="#5b6068" font-size="12.5" font-weight="400" text-anchor="middle" x="545.0" y="292.0">반대색끼리 붙으면 서로 더 또렷해 보인다</text><text fill="#5b6068" font-size="12.5" font-weight="400" text-anchor="middle" x="545.0" y="312.0">→ 인물이 배경에서 튀어나와 보인다</text></svg></div>
+<figcaption>색상환과 틸앤오렌지 원리. 피부의 주황과 정반대 자리에 있는 청록을 배경에 쓰면 인물이 도드라집니다.</figcaption>
+</figure>
+<ul>
+<li><b>만드는 법:</b> 루메트리 <span class="path">색상 휠 및 일치</span>에서 <b>어두운 영역 휠</b>을 청록 쪽으로, <b>밝은 영역 휠</b>을 주황 쪽으로 살짝 끕니다. 가운데에서 조금만 움직여도 충분합니다.</li>
+<li><b>과하면:</b> 피부가 주황 인형처럼 되고 하늘·바다가 탁한 청록이 됩니다. 「살짝 그런 느낌」에서 멈추세요.</li>
+<li><b>다른 룩도 같은 원리:</b> 따뜻한 필름은 전체를 노랑·갈색으로 밀고 검정을 살짝 띄워(대비를 낮춰) 부드럽게, 차가운 무드는 파랑 쪽으로 밀고 채도를 낮춥니다.</li>
+</ul>
+
+<article class="concept"><h3 id="sound">5. 사운드 디자인: 효과음과 덕킹</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">사운드 디자인은 대사와 음악 사이를 <b>효과음</b>으로 채우고, 소리끼리 부딪히지 않게 <b>크기를 정리</b>하는 일입니다. 쇼츠에서는 소리가 리텐션 리셋(9강)의 절반을 맡습니다.</div></div></article>
+<div class="sfx">
+<div><b>우쉬 (Whoosh)</b>「슉」. 위프팬, 화면 전환, 글자가 날아들 때. 움직임이 <b>시작하기 2~3프레임 전</b>에 소리를 깔면 더 자연스럽습니다.</div>
+<div><b>팝 (Pop)</b>「뽁」. 자막·아이콘·숫자가 튀어나올 때(10강 키네틱 자막). 짧을수록 경쾌합니다.</div>
+<div><b>라이저 (Riser)</b>「쓰으으읍」 하고 점점 커지는 소리. 반전·결과 공개 직전 1~3초. 끝나는 순간에 컷을 맞춥니다.</div>
+</div>
+<p><b>크기 기준:</b> 7강에서 배운 대로 목소리는 평균 약 -12dB가 기준입니다. 효과음은 목소리보다 작게, 「들릴락 말락」에서 한 단계 위 정도가 알맞습니다. 모든 장면에 효과음을 넣으면 귀가 피곤해집니다. 9강의 리셋처럼 <b>중요한 순간에만</b>.</p>
+<div class="box note"><p>Premiere 27.0(2026년 11월)에는 글로 설명하면 효과음과 배경 음악을 만들어 주는 <b>효과음 생성·음악 생성</b> 기능도 들어 있습니다. 라이브러리에서 맞는 소리를 못 찾았을 때 써 볼 만합니다.</p></div>
+<h4>음악 덕킹: 말할 때만 음악이 작아지게</h4>
+<article class="concept"><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">덕킹(Ducking)은 대사가 나오는 동안만 배경 음악을 자동으로 낮췄다가, 대사가 끝나면 다시 올리는 기능입니다. 오리(duck)가 물속으로 고개를 숙이는 모습에서 온 말입니다.</div></div></article>
+<ol class="steps">
+<li><b>패널 열기</b><span class="path">창 → 기본 사운드</span>(Essential Sound)를 엽니다.</li>
+<li><b>소리 종류 정하기</b>목소리 클립을 선택하고 <b>대화</b>, 음악 클립을 선택하고 <b>음악</b>을 누릅니다. 종류를 알려 줘야 Premiere가 무엇을 낮출지 압니다.</li>
+<li><b>덕킹 켜기</b>음악 클립을 선택한 상태에서 <span class="path">음악 → 더킹</span>을 체크하고, 대상(덕킹할 기준)을 <b>대화</b>로 고릅니다.</li>
+<li><b>얼마나 낮출지</b><b>더킹 양</b>(얼마나 줄일지)과 <b>페이드 지속 시간</b>(얼마나 부드럽게 줄일지)을 정합니다. 처음엔 기본값으로 들어 보고, 대사가 묻히면 더 낮춥니다.</li>
+<li><b>키프레임 확인</b>음악 클립의 볼륨 선에 자동으로 키프레임이 생깁니다. Premiere 27.0부터는 클립을 옮기거나 자르면 <b>덕킹 키프레임이 자동으로 다시 맞춰집니다</b>. 예전처럼 「키프레임 생성」을 다시 누를 필요가 없습니다.</li>
+</ol>
+<figure class="shot" data-id="L11_S_02"><img alt="기본 사운드 패널의 음악 더킹 설정 캡처" onerror="this.closest('figure').classList.add('missing')" src="assets/L11/L11_S_02.webp"/><div class="ph2"><div><b>L11_S_02</b>직접 캡처 · 기본 사운드 패널 (음악 → 더킹)</div></div><figcaption>기본 사운드 패널의 더킹 설정. 대상을 「대화」로 고르면 말할 때만 음악이 작아집니다.</figcaption></figure>
+
+<article class="concept"><h3 id="music">6. 음악 저작권과 쇼츠 길이의 관계</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">YouTube는 업로드된 영상의 소리를 저작권 데이터베이스와 자동으로 대조합니다(Content ID). 일치하면 <b>저작권 신고(클레임)</b>가 붙습니다. 경고(스트라이크)와는 다르지만, 쇼츠에서는 결과가 큽니다.</div></div></article>
+<div class="box warn"><b>핵심 규칙: 1분이 넘는 쇼츠 + 저작권 신고 = 차단</b><br/>
+· 1~3분 쇼츠에 신고가 하나라도 걸려 있으면 <b>전 세계에서 차단</b>됩니다. 재생도, 추천도, 수익도 없습니다. 신고가 해결되면 다시 보입니다.<br/>
+· 3분이 넘는 롱폼은 신고가 걸려도 대개 볼 수는 있습니다(수익이 저작권자에게 가는 등).<br/>
+· 그래서 <b>남의 음악을 쓴 쇼츠는 1분 이하</b>로 만들거나, 아래의 안전한 음악을 씁니다.</div>
+<ul>
+<li><b>쇼츠 오디오 라이브러리:</b> YouTube 앱에서 쇼츠를 만들 때 고르는 음악. 3분 쇼츠에서 대부분 곡은 90초까지 쓸 수 있지만, 일부 곡은 60초나 30초로 제한됩니다(9강).</li>
+<li><b>YouTube 오디오 보관함:</b> YouTube 스튜디오의 무료 음원. 여기 곡은 Content ID 신고가 붙지 않습니다.</li>
+</ul>
+<h4>「무료 음원」을 쓸 때 주의할 점</h4>
+<ol class="steps">
+<li><b>로열티 프리 ≠ 저작권 없음</b>「로열티 프리」는 사용료를 따로 안 낸다는 뜻이지, 주인이 없다는 뜻이 아닙니다. 사이트마다 조건이 다릅니다.</li>
+<li><b>조건 읽기</b>출처 표기(크레딧)가 필수인지, 수익 창출 영상에도 되는지, 편집·자르기가 되는지 확인합니다. 출처 표기가 필수면 설명란에 그대로 적습니다.</li>
+<li><b>증거 남기기</b>다운로드한 날짜, 사이트, 라이선스 문서(또는 화면 캡처)를 프로젝트 폴더에 함께 저장합니다. 잘못된 신고가 붙었을 때 이의 제기의 근거가 됩니다.</li>
+<li><b>「무료」인데 신고가 붙는 경우</b>일부 무료 음원은 유통사가 Content ID에 등록해 두어서 신고가 붙기도 합니다. 1분 넘는 쇼츠라면 그대로 차단되므로, 올린 직후 YouTube 스튜디오에서 신고 여부를 꼭 확인하세요.</li>
+</ol>
+
+<article class="concept"><h3 id="ai">7. 2026 AI 워크플로: AI가 돕고, 사람이 결정한다</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">2026년의 편집 도구에는 AI가 깊이 들어와 있습니다. 중요한 것은 <b>어디에 맡기고, 어디는 내가 쥐고 있는지</b>를 정하는 것입니다. 창작자 다수도 속도는 AI로 얻되 최종 결정은 사람이 해야 한다고 답했습니다.</div></div></article>
+<figure class="svg">
+<div class="svg"><svg aria-label="2026 AI 워크플로 다이어그램: 기획과 촬영은 사람이 하고 AI는 아이디어와 대본 초안을 돕는다. 편집 단계에서 AI가 자막, 리프레이밍, B롤 생성, 덕킹, 롱폼에서 쇼츠 후보 찾기를 돕고, 마지막에 사람이 사실, 저작권, AI 표기, 톤을 검수한 뒤 업로드한다. 검수에서 문제가 있으면 편집으로 되돌아간다" role="img" viewbox="0 0 720 360"><defs><marker id="a3" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="5" viewbox="0 0 10 10"><path d="M0,0L10,5L0,10z" fill="#5b6068"></path></marker><marker id="a4" markerheight="6" markerwidth="6" orient="auto" refx="7" refy="5" viewbox="0 0 10 10"><path d="M0,0L10,5L0,10z" fill="#e23b2e"></path></marker></defs><rect fill="#16181d" height="64" rx="10" width="150" x="20" y="40"></rect><text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="95.0" y="68.0">1. 기획</text><text fill="#e6e8eb" font-size="12" font-weight="400" text-anchor="middle" x="95.0" y="90.0">사람</text><rect fill="#fff" height="84" rx="10" stroke="#16181d" stroke-width="1.5" width="150" x="20" y="116"></rect><rect fill="#f7f5f0" height="24" rx="12" width="130" x="30" y="126"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="95.0" y="143.0">AI: 아이디어 정리</text><rect fill="#f7f5f0" height="24" rx="12" width="130" x="30" y="156"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="95.0" y="173.0">AI: 대본 초안</text><rect fill="#16181d" height="64" rx="10" width="150" x="190" y="40"></rect><text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="265.0" y="68.0">2. 촬영</text><text fill="#e6e8eb" font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="90.0">사람</text><rect fill="#fff" height="84" rx="10" stroke="#16181d" stroke-width="1.5" width="150" x="190" y="116"></rect><rect fill="#f7f5f0" height="24" rx="12" width="130" x="200" y="126"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="143.0">내 얼굴·목소리</text><rect fill="#f7f5f0" height="24" rx="12" width="130" x="200" y="156"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="265.0" y="173.0">진짜 현장</text><rect fill="#2563eb" height="64" rx="10" width="160" x="360" y="40"></rect><text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="440.0" y="68.0">3. AI 보조 편집</text><text fill="#e6e8eb" font-size="12" font-weight="400" text-anchor="middle" x="440.0" y="90.0">AI가 돕고 사람이 고름</text><rect fill="#fff" height="174" rx="10" stroke="#2563eb" stroke-dasharray="6 4" stroke-width="1.5" width="160" x="360" y="116"></rect><rect fill="#f7f5f0" height="24" rx="12" width="140" x="370" y="126"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="440.0" y="143.0">자동 자막</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="370" y="156"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="440.0" y="173.0">리프레이밍</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="370" y="186"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="440.0" y="203.0">B롤 생성</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="370" y="216"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="440.0" y="233.0">자동 덕킹</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="370" y="246"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="440.0" y="263.0">쇼츠 후보 찾기</text><rect fill="#e23b2e" height="64" rx="10" width="160" x="540" y="40"></rect><text fill="#fff" font-size="15" font-weight="700" text-anchor="middle" x="620.0" y="68.0">4. 최종 검수</text><text fill="#e6e8eb" font-size="12" font-weight="400" text-anchor="middle" x="620.0" y="90.0">사람</text><rect fill="#fff" height="144" rx="10" stroke="#e23b2e" stroke-width="1.5" width="160" x="540" y="116"></rect><rect fill="#f7f5f0" height="24" rx="12" width="140" x="550" y="126"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="620.0" y="143.0">사실·맞춤법</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="550" y="156"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="620.0" y="173.0">음악 저작권</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="550" y="186"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="620.0" y="203.0">AI 표기 여부</text><rect fill="#f7f5f0" height="24" rx="12" width="140" x="550" y="216"></rect><text fill="#16181d" font-size="12" font-weight="400" text-anchor="middle" x="620.0" y="233.0">내 톤인가?</text><path d="M172,72H186" marker-end="url(#a3)" stroke="#5b6068" stroke-width="2"></path><path d="M342,72H356" marker-end="url(#a3)" stroke="#5b6068" stroke-width="2"></path><path d="M522,72H536" marker-end="url(#a3)" stroke="#5b6068" stroke-width="2"></path><path d="M700,72H712" stroke="#5b6068" stroke-width="2"></path><text fill="#5b6068" font-size="12.5" font-weight="700" text-anchor="end" x="700.0" y="30.0">업로드 →</text><path d="M620,290C620,330 440,330 440,290" fill="none" marker-end="url(#a4)" stroke="#e23b2e" stroke-width="2.5"></path><text fill="#e23b2e" font-size="12.5" font-weight="700" text-anchor="middle" x="530.0" y="348.0">문제가 있으면 편집으로 되돌아간다</text><rect fill="#f7f5f0" height="76" rx="10" width="320" x="20" y="230"></rect><rect fill="#16181d" height="14" rx="3" width="26" x="34" y="246"></rect><text fill="#16181d" font-size="12.5" font-weight="400" text-anchor="start" x="68.0" y="258.0">사람이 결정하는 단계</text><rect fill="#fff" height="14" rx="3" stroke="#2563eb" stroke-dasharray="4 3" stroke-width="1.5" width="26" x="34" y="276"></rect><text fill="#16181d" font-size="12.5" font-weight="400" text-anchor="start" x="68.0" y="288.0">AI가 일을 덜어 주는 단계 (선택은 사람)</text></svg></div>
+<figcaption>AI 워크플로 다이어그램. 기획·촬영·최종 검수는 사람이, 반복 작업은 AI가 맡습니다.</figcaption>
+</figure>
+<h4>① AI 생성 B롤</h4>
+<p>말로 설명하면 짧은 영상을 만들어 주는 도구들입니다. 2026년 11월 현재 많이 쓰이는 것들은 다음과 같습니다. 이 분야는 몇 달마다 새 버전이 나오니, 이름보다 <b>쓰는 원칙</b>을 기억하세요.</p>
+<table class="t">
+<thead><tr><th style="width:24%">도구</th><th>특징 (2026년 기준)</th></tr></thead>
+<tbody>
+<tr><td data-l="도구"><b>Google Veo</b></td><td data-l="특징 (2026년 기준)">이 수업의 예시 영상을 만든 도구. Veo 3.1은 4K와 소리(대사·효과음) 생성까지 지원. Gemini 앱에서는 새 모델(Omni)로 바뀌는 중</td></tr>
+<tr><td data-l="도구"><b>Kling</b></td><td data-l="특징 (2026년 기준)">2월에 3.0, 10월에 4.0 출시. 여러 컷을 이어 만드는 기능, 짧은 소셜 영상에 많이 쓰임</td></tr>
+<tr><td data-l="도구"><b>Runway</b></td><td data-l="특징 (2026년 기준)">Gen-4.5. 카메라 움직임 지정과 기존 영상 편집 도구가 강점</td></tr>
+<tr><td data-l="도구"><b>Premiere 안에서</b></td><td data-l="특징 (2026년 기준)">Premiere의 생성형 미디어 도구로 타임라인 안에서 바로 영상과 효과음을 생성</td></tr>
+</tbody></table>
+<ul>
+<li><b>잘 맞는 곳:</b> 찍기 어려운 장면(하늘에서 본 도시, 우주, 과거 재현), 설명용 인서트, 전환용 짧은 컷.</li>
+<li><b>안 맞는 곳:</b> 내 얼굴, 내 가게, 실제 사건처럼 <b>「진짜」여야 하는 장면</b>. 사실처럼 보이는 AI 장면은 아래의 AI 표기 대상입니다.</li>
+<li><b>팁:</b> 2~4초짜리 짧은 컷으로 쓰고, 실제 촬영 영상과 같은 색(룩)을 입혀 튀지 않게 합니다.</li>
+</ul>
+<h4>② AI 자막과 리프레이밍</h4>
+<p>9강에서 배운 <b>자동 캡션</b>과 <b>오토 리프레임</b>이 대표적인 AI 편집 기능입니다. 둘 다 결과를 <b>반드시 한 번 확인</b>해야 합니다. 고유명사·숫자 오타, 주인공을 놓친 프레임은 사람이 고칩니다.</p>
+<h4>③ 롱폼 → 쇼츠 리퍼포징</h4>
+<article class="concept"><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">리퍼포징(Repurposing)은 이미 만든 긴 영상에서 쇼츠 여러 개를 잘라 내는 작업입니다. AI 도구가 말소리와 화면을 분석해 「쇼츠가 될 만한 구간」 후보를 찾아 주고, 세로로 리프레임하고, 자막까지 붙여 줍니다.</div></div></article>
+<ol class="steps">
+<li><b>후보는 AI가</b>긴 영상에서 하이라이트 후보 5~10개를 받습니다.</li>
+<li><b>선택은 내가</b>그중 「첫 2초에 훅이 있는」 구간만 고릅니다(9강). AI가 고른 구간은 앞뒤 맥락이 잘려 어색한 경우가 많습니다.</li>
+<li><b>다듬기도 내가</b>앞에 훅 문구, 끝에 루프, 자막 오타를 손봅니다. 같은 틀로 찍어 낸 듯한 쇼츠만 반복해 올리면 아래 「진정성」 문제에 걸립니다.</li>
+</ol>
+<h4>④ 진정성(로파이) 트렌드와 과편집의 역풍</h4>
+<p>AI로 매끈한 영상을 누구나 만들 수 있게 되자, 시청자는 오히려 <b>사람 냄새 나는 영상</b>을 찾기 시작했습니다. 2025년이 AI 생성 콘텐츠가 소셜 미디어를 뒤덮은 해였다면, 2026년은 그 반작용이 본격화된 해라는 분석이 나옵니다.</p>
+<ul>
+<li><b>로파이(Lo-fi):</b> 꾸미지 않은 휴대폰 화면, 약간의 흔들림과 거친 질감을 일부러 남기는 스타일. 「완벽함」이 오히려 「인공적」이라는 신호가 된다는 분석도 있습니다.</li>
+<li><b>과편집의 역풍:</b> 효과·트랜지션·AI 장면을 잔뜩 쌓으면 「또 그런 영상」으로 보입니다(10강의 트랜지션 과용 주의와 같은 이야기).</li>
+<li><b>그렇다고 대충 해도 된다는 뜻은 아닙니다.</b> 소리가 잘 들리고, 색이 자연스럽고, 이야기가 분명한 것은 그대로 기본입니다. <b>「덜 꾸미되, 기본은 탄탄하게」</b>가 2026년의 정답에 가깝습니다.</li>
+</ul>
+
+<article class="concept"><h3 id="policy">8. YouTube의 AI 콘텐츠 표기 정책</h3><div class="cstep def"><span class="k">한 줄 정의</span><div class="v">YouTube는 <b>사실처럼 보이는</b> AI 생성·변형 콘텐츠를 올릴 때, 업로드 화면에서 「변형되거나 합성된 콘텐츠」라고 직접 표시(공개)하도록 요구합니다.</div></div></article>
+<table class="t">
+<thead><tr><th style="width:50%">표시해야 하는 것</th><th>표시하지 않아도 되는 것</th></tr></thead>
+<tbody>
+<tr><td data-l="표시해야 하는 것">실제 사람이 하지 않은 말·행동을 하는 것처럼 보이는 영상<br/>실제 장소·사건처럼 보이는 AI 생성 장면<br/>진짜처럼 들리는 AI 목소리</td><td data-l="표시하지 않아도 되는 것">누가 봐도 비현실적인 장면(유니콘을 타는 사람 등), 애니메이션<br/>색 보정, 조명 필터 같은 <b>사소한 수정</b><br/>자막 생성, 대본 아이디어 같은 <b>보조 작업</b></td></tr>
+</tbody></table>
+<ul>
+<li><b>2026년 5월부터 달라진 점:</b> 사실적인 AI 콘텐츠의 라벨이 <b>더 잘 보이는 자리</b>로 옮겨졌습니다. 롱폼은 영상 바로 아래에 표시됩니다. YouTube가 <b>자동으로 AI 콘텐츠를 감지</b>해 라벨을 붙이기도 하며, 잘못 붙었다고 생각하면 YouTube 스튜디오에서 바꿀 수 있습니다.</li>
+<li><b>지울 수 없는 라벨:</b> YouTube 자체 도구(Veo 등)로 만든 콘텐츠나, AI 생성 정보(C2PA 메타데이터)가 들어 있는 영상의 라벨은 지울 수 없습니다.</li>
+<li><b>표시해도 손해 없음:</b> YouTube 고객센터는 AI 콘텐츠를 공개해도 <b>시청자 수가 제한되거나 수익 창출 자격에 영향을 주지 않는다</b>고 안내합니다. 표시하지 않고 숨기는 쪽이 위험합니다.</li>
+</ul>
+<div class="box tip"><b>수익 창출과 「진정성 없는 콘텐츠」</b><br/>2026년 7월 YouTube는 수익 창출이 안 되는 「진정성 없는 콘텐츠」를 세 가지로 구체화했습니다. <b>① 틀에 찍어 낸 듯 반복적인 콘텐츠, ② 불쾌하거나 자극적인 콘텐츠, ③ 민감한 주제를 다루는 AI 가상 인물</b>. 새 규칙이 아니라 기존 규칙을 자세히 설명한 것입니다. 대본·썸네일·편집에 AI를 <b>도구로</b> 쓰는 것은 문제가 아닙니다. 사람이 방향을 잡고, 영상마다 고유한 가치가 있으면 됩니다.</div>
+</section><section class="block" id="lab"><h2><span class="no">④</span>따라 하기 실습: 교정 한 번, 룩 두 가지</h2>
+<p><b>재료:</b> 내가 찍은 영상 한 클립. 로그로 찍은 영상이 가장 좋고, 없다면 흐리게 나온 실내 영상이나 색이 틀어진 영상도 괜찮습니다(위 L11_C_01처럼 회색빛이면 딱 좋습니다).</p>
+<div class="tools"><button id="printBtn" type="button">인쇄하기</button><button id="clearBtn" type="button">기록 비우기</button><span class="saved" id="saved"></span></div>
+<ol class="steps">
+<li><b>준비</b>클립을 시퀀스에 놓고 <span class="path">창 → Lumetri 색상</span>을 엽니다. 로그 영상이 아직 회색이면 <span class="path">기본 교정 → 입력 LUT</span>에 카메라의 변환 LUT를 넣습니다(이미 정상 색이면 건너뜁니다).</li>
+<li><b>교정 ① 화이트밸런스</b>스포이트로 흰색·회색 물체를 클릭합니다. 온도·색조로 다듬습니다.</li>
+<li><b>교정 ②③ 노출과 대비</b>얼굴 밝기를 기준으로 노출을 맞추고, 흰색·검정으로 화면을 단단하게 만듭니다.</li>
+<li><b>교정 ④ 채도</b>피부가 자연스러운 선까지만 올립니다. 여기까지가 「자연스러운 교정」(L11_C_02)입니다.</li>
+<li><b>룩 A · 틸앤오렌지</b>조정 레이어를 V2에 깔고 루메트리를 넣습니다. 어두운 영역 휠 → 청록, 밝은 영역 휠 → 주황. 살짝만.</li>
+<li><b>룩 B · 따뜻한 필름 또는 차가운 무드</b>조정 레이어를 하나 더 V3에 깔고 다른 룩을 만듭니다. 크리에이티브 → 룩의 LUT를 써도 되고, 강도는 50~70%로 낮춥니다.</li>
+<li><b>비교하고 고르기</b>V2·V3 트랙의 눈 아이콘을 켜고 끄며 교정만 / 룩 A / 룩 B를 비교합니다. 내 영상 이야기에 맞는 하나를 고르고, 이유를 아래 표에 적습니다.</li>
+<li><b>소리 마무리</b>같은 클립에 음악을 깔고 기본 사운드에서 덕킹을 켭니다. 전환 지점에 우쉬, 자막 등장에 팝을 하나씩만 넣어 봅니다.</li>
+</ol>
+<table class="form t">
+<thead><tr><th style="width:24%">단계</th><th style="width:9%">완료</th><th>바꾼 값 · 느낌 메모</th></tr></thead>
+<tbody>
+<tr><td data-l="단계"><b>화이트밸런스</b></td><td data-l="완료"><input aria-label="화이트밸런스 완료" data-k="s1" type="checkbox"/></td><td contenteditable="true" data-k="m1" data-l="바꾼 값 · 느낌 메모"></td></tr>
+<tr><td data-l="단계"><b>노출·대비</b></td><td data-l="완료"><input aria-label="노출 대비 완료" data-k="s2" type="checkbox"/></td><td contenteditable="true" data-k="m2" data-l="바꾼 값 · 느낌 메모"></td></tr>
+<tr><td data-l="단계"><b>채도</b></td><td data-l="완료"><input aria-label="채도 완료" data-k="s3" type="checkbox"/></td><td contenteditable="true" data-k="m3" data-l="바꾼 값 · 느낌 메모"></td></tr>
+<tr><td data-l="단계"><b>룩 A (이름: )</b></td><td data-l="완료"><input aria-label="룩 A 완료" data-k="s4" type="checkbox"/></td><td contenteditable="true" data-k="m4" data-l="바꾼 값 · 느낌 메모"></td></tr>
+<tr><td data-l="단계"><b>룩 B (이름: )</b></td><td data-l="완료"><input aria-label="룩 B 완료" data-k="s5" type="checkbox"/></td><td contenteditable="true" data-k="m5" data-l="바꾼 값 · 느낌 메모"></td></tr>
+<tr><td data-l="단계"><b>최종 선택과 이유</b></td><td data-l="완료"><input aria-label="최종 선택 완료" data-k="s6" type="checkbox"/></td><td contenteditable="true" data-k="m6" data-l="바꾼 값 · 느낌 메모"></td></tr>
+</tbody></table>
+</section><section class="block" id="mist"><h2><span class="no">⑤</span>자주 하는 실수와 해결법</h2>
+<div class="mistake"><div class="x"><b>로그 원본에 바로 시네마틱 LUT를 씌운다</b>색이 엉뚱하게 나옵니다.</div><div class="o"><b>이렇게 고칩니다</b>변환 → 교정 → 룩 순서를 지킵니다.</div></div><div class="mistake"><div class="x"><b>LUT를 100%로 쓴다</b>대부분 과합니다.</div><div class="o"><b>이렇게 고칩니다</b>강도를 50~70%로 낮춥니다.</div></div><div class="mistake"><div class="x"><b>클립마다 룩을 따로 넣는다</b>나중에 바꾸려면 전부 다시 해야 합니다.</div><div class="o"><b>이렇게 고칩니다</b>룩은 조정 레이어 한 장에.</div></div><div class="mistake"><div class="x"><b>채도를 끝까지 올린다</b>피부가 주황색, 하늘이 형광색이 됩니다.</div><div class="o"><b>이렇게 고칩니다</b>피부를 기준으로 멈춥니다.</div></div><div class="mistake"><div class="x"><b>밝은 노트북 화면에서만 색을 본다</b>휴대폰에서는 다르게 보입니다.</div><div class="o"><b>이렇게 고칩니다</b>내보낸 뒤 휴대폰으로 꼭 확인합니다.</div></div><div class="mistake"><div class="x"><b>음악이 대사를 덮는다</b></div><div class="o"><b>이렇게 고칩니다</b>기본 사운드에서 덕킹을 켜고, 대사가 묻히면 더킹 양을 늘립니다.</div></div><div class="mistake"><div class="x"><b>「무료 음원」이라 확인 없이 1분 넘는 쇼츠에 썼다</b>신고가 붙으면 차단됩니다.</div><div class="o"><b>이렇게 고칩니다</b>라이선스를 확인하고 업로드 직후 신고 여부를 봅니다.</div></div><div class="mistake"><div class="x"><b>사실처럼 보이는 AI 장면을 표시 없이 올렸다</b></div><div class="o"><b>이렇게 고칩니다</b>업로드할 때 「변형되거나 합성된 콘텐츠」에 「예」를 고릅니다.</div></div>
+</section><section class="block" id="check"><h2><span class="no">⑥</span>체크리스트</h2>
+<ul class="checklist">
+<li><label><input data-k="c1" type="checkbox"/><span>색보정(교정)과 컬러 그레이딩(분위기)의 차이를 설명할 수 있다.</span></label></li>
+<li><label><input data-k="c2" type="checkbox"/><span>로그 원본이 회색인 이유와 변환 LUT의 역할을 안다.</span></label></li>
+<li><label><input data-k="c3" type="checkbox"/><span>루메트리에서 화이트밸런스 → 노출 → 대비 → 채도 → 룩 순서로 작업할 수 있다.</span></label></li>
+<li><label><input data-k="c4" type="checkbox"/><span>조정 레이어로 룩 두 가지를 만들어 비교할 수 있다.</span></label></li>
+<li><label><input data-k="c5" type="checkbox"/><span>틸앤오렌지가 보색 원리라는 것을 안다.</span></label></li>
+<li><label><input data-k="c6" type="checkbox"/><span>우쉬·팝·라이저를 알맞은 순간에 넣을 수 있다.</span></label></li>
+<li><label><input data-k="c7" type="checkbox"/><span>기본 사운드 패널로 음악 덕킹을 켤 수 있다.</span></label></li>
+<li><label><input data-k="c8" type="checkbox"/><span>1분 넘는 쇼츠에 저작권 신고가 붙으면 차단된다는 것을 안다.</span></label></li>
+<li><label><input data-k="c9" type="checkbox"/><span>AI에 맡길 일과 사람이 결정할 일을 나눌 수 있다.</span></label></li>
+<li><label><input data-k="c10" type="checkbox"/><span>YouTube에 AI 표기가 필요한 경우와 필요 없는 경우를 구분할 수 있다.</span></label></li>
+</ul><p aria-live="polite" class="progress"></p>
+</section><section class="block" id="hw"><h2><span class="no">⑦</span>과제</h2><div class="hw">
+<ol>
+<li><b>실습 제출:</b> 교정만 한 버전, 룩 A, 룩 B의 같은 장면 캡처 세 장과 점검표를 제출합니다.</li>
+<li><b>내 쇼츠에 적용:</b> 9~10강에서 만든 쇼츠에 고른 룩과 덕킹, 효과음 두세 개를 넣어 다시 내보냅니다.</li>
+<li><b>AI 표기 판단 연습:</b> 내가 AI로 만들거나 고친 부분을 모두 적고, 각각 표기가 필요한지 「예/아니오」와 이유를 적어 보세요.</li>
+<li><b>다음 강 준비:</b> 12강은 지금까지 배운 것을 모두 모아 하나의 프로젝트를 완성합니다. 만들고 싶은 롱폼 한 편과 쇼츠 한 편의 주제를 정해 오세요.</li>
+</ol>
+</div></section><section class="block" id="gloss"><h2><span class="no">⑧</span>용어집</h2>
+<dl class="gloss"><div><dt>색보정 (교정)</dt><dd>화면을 눈으로 본 그대로 정확하게 바로잡는 작업</dd></div><div><dt>컬러 그레이딩</dt><dd>교정한 화면에 이야기에 맞는 분위기(룩)를 입히는 작업</dd></div><div><dt>로그 (Log)</dt><dd>밝고 어두운 정보를 많이 담으려고 대비·채도를 눌러 저장하는 촬영 방식. 원본이 회색으로 보인다</dd></div><div><dt>Rec.709</dt><dd>일반 영상(HD)의 표준 색 기준. 변환 LUT가 로그를 이 기준으로 바꾼다</dd></div><div><dt>LUT</dt><dd>색을 다른 색으로 바꾸는 변환표. 기술용(변환)과 분위기용(크리에이티브)이 있다</dd></div><div><dt>루메트리 컬러</dt><dd>Premiere의 색 작업 패널</dd></div><div><dt>화이트밸런스</dt><dd>흰색이 흰색으로 보이게 색온도와 색조를 맞추는 것</dd></div><div><dt>채도 / 생동감</dt><dd>색의 진하기. 생동감은 옅은 색 위주로 올려 피부를 지킨다</dd></div><div><dt>룩</dt><dd>영상 전체에 입히는 색 분위기</dd></div><div><dt>틸앤오렌지</dt><dd>피부는 주황, 배경·그림자는 청록으로 미는 보색 룩</dd></div><div><dt>보색</dt><dd>색상환에서 정반대에 있는 색. 붙으면 서로 더 또렷해 보인다</dd></div><div><dt>우쉬 · 팝 · 라이저</dt><dd>전환용 「슉」, 등장용 「뽁」, 긴장을 키우는 「쓰으읍」 효과음</dd></div><div><dt>덕킹</dt><dd>대사가 나올 때만 음악을 자동으로 낮추는 기능</dd></div><div><dt>Content ID</dt><dd>업로드 영상을 저작권 데이터베이스와 자동 대조하는 YouTube 시스템</dd></div><div><dt>로열티 프리</dt><dd>사용료를 따로 내지 않는 조건의 음원. 저작권이 없다는 뜻은 아니다</dd></div><div><dt>리퍼포징</dt><dd>긴 영상에서 쇼츠 등 다른 형식의 영상을 잘라 다시 만드는 것</dd></div><div><dt>로파이 (Lo-fi)</dt><dd>꾸미지 않은 거친 질감을 살린 스타일</dd></div><div><dt>변형되거나 합성된 콘텐츠</dt><dd>사실처럼 보이는 AI 생성·변형 콘텐츠. YouTube 업로드 때 공개해야 한다</dd></div></dl>
+</section><section class="block" id="src"><h2><span class="no">⑨</span>출처</h2>
+<ol class="src">
+<li>YouTube 고객센터, 「변형되거나 합성된 콘텐츠 사용 공개」 — 사실적이거나 의미 있는 AI 변형은 공개 필요, 비현실적이거나 사소한 수정은 불필요, 공개해도 시청자·수익 자격에 영향 없음. <a href="https://support.google.com/youtube/answer/14328491">support.google.com/youtube/answer/14328491</a></li>
+<li>YouTube 블로그, 「Improving AI labels for viewers and creators」(2026.5) — 사실적 AI 콘텐츠 라벨의 위치 변경, 자동 감지, 비현실적·사소한 변형은 설명란 표시. <a href="https://blog.youtube/news-and-events/improving-ai-labels-for-viewers-and-creators/">blog.youtube</a></li>
+<li>MiniMatters, 「YouTube AI Content Labeling Update in May 2026」 — 롱폼은 영상 바로 아래 라벨, 색 보정·조명 필터는 공개 불필요 예시. <a href="https://minimatters.com/youtube-ai-content-labeling-update-in-may-2026/">minimatters.com</a></li>
+<li>BusinessDay, YouTube AI 라벨 자동 감지 보도 — YouTube 자체 도구(Veo 등)나 C2PA 메타데이터가 있는 영상의 라벨은 영구. <a href="https://businessday.ng/?p=1140674">businessday.ng</a></li>
+<li>TechCrunch, 「YouTube clarifies policies around AI slop」(2026.7) / Tubefilter — 진정성 없는 콘텐츠 세 가지 유형(반복·템플릿형, 불쾌한 콘텐츠, 민감 주제 AI 가상 인물). <a href="https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/">techcrunch.com</a> · <a href="https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/">tubefilter.com</a></li>
+<li>Metricool, 「YouTube Clarifies Its AI Content Rules」 — 브레인스토밍·대본·썸네일·편집에 AI를 쓰는 것은 YPP 자격을 잃지 않음. <a href="https://metricool.com/youtube-ai-content-rules-monetization/">metricool.com</a></li>
+<li>YouTube 고객센터, 「3분 길이의 YouTube Shorts 이해하기」 — 1분 넘는 쇼츠에 활성 Content ID 신고가 있으면 전 세계 차단, 쇼츠 오디오 라이브러리 90/60/30초, 오디오 보관함 곡은 신고 없음. <a href="https://support.google.com/youtube/answer/15424877?hl=ko">support.google.com/youtube/answer/15424877</a></li>
+<li>YouTube 고객센터, 「Content ID 신고 알아보기」 — 3분 넘는 영상은 신고가 있어도 대개 시청 가능, 1~3분 쇼츠는 차단. <a href="https://support.google.com/youtube/answer/6013276">support.google.com/youtube/answer/6013276</a></li>
+<li>Adobe, Premiere 데스크톱 릴리스 노트·27.0 안내(2026.11) — 자동 덕킹 키프레임 자동 갱신, 음악·효과음 생성. <a href="https://helpx.adobe.com/premiere-pro/kb/fixed-issues.html">helpx.adobe.com</a> · <a href="https://community.adobe.com/announcements-727/welcome-to-adobe-premiere-27-0-1655028">community.adobe.com</a></li>
+<li>Adobe 블로그(2026.9) — 생성형 미디어 도구, 다이내믹 자동 덕킹, 자동 색상, 최종 창작 결정은 사람에게 있어야 한다는 설문 결과. <a href="https://blog.adobe.com/en/publish/2026/09/08/generate-create-directly-in-your-timeline-with-new-ai-powered-innovations-in-premiere-after-effects">blog.adobe.com</a></li>
+<li>Pinggy, 「Best Video Generation AI Models in 2026」(2026.10) / Hackceleration — Veo 3.1, Kling 3.0·4.0, Runway Gen-4.5, Gemini 앱의 Omni 전환. <a href="https://pinggy.io/blog/best_video_generation_ai_models/">pinggy.io</a> · <a href="https://hackceleration.com/labs/to-watch/ai-video-generators">hackceleration.com</a></li>
+<li>Digiday, 「After an oversaturation of AI-generated content, creators' authenticity and 'messiness' are in high demand」 — 2026년 진정성 트렌드. <a href="https://digiday.com/media/after-an-oversaturation-of-ai-generated-content-creators-authenticity-and-messiness-are-in-high-demand/">digiday.com</a></li>
+<li>Podcastvideos, 「The Rise of Anti-Aesthetic Content」(2026.2) — 로파이 선호, 「완벽함」이 「인공적」 신호가 된다는 분석. <a href="https://www.podcastvideos.com/rise-of-anti-aesthetic-lo-fi-video-content-trends-2026/">podcastvideos.com</a></li>
+</ol>
+<p class="src" style="color:var(--ink-2)">순서도, 색상환, AI 워크플로 다이어그램은 이해를 돕기 위한 개념도입니다. 전후 비교의 대체 그림은 이미지가 없을 때 원리를 보여 주는 근사치이며, 실제 보정 결과와 다릅니다. AI 도구의 이름과 버전은 2026년 11월 기준이며 자주 바뀝니다. 메뉴 이름은 버전과 언어 설정에 따라 다를 수 있습니다.</p>
+</section><nav aria-label="이전·다음 강" class="pager"><a href="L10.html"><small>← 이전 강</small>L10 애프터 이펙트 기초</a><a class="next" href="L12.html"><small>다음 강 →</small>L12 실전 프로젝트와 피드백</a></nav></main>
+<footer class="foot">유튜브·쇼츠 영상제작 12강 배포용 교안 · 기준 시점 2026년 11월 · 정책과 메뉴 이름은 바뀔 수 있으니 각 강의 출처에서 최신 내용을 확인하세요.</footer>
+<script>
+{
+const ba=document.getElementById('ba'),rg=document.getElementById('baRange');
+const set=v=>ba.style.setProperty('--p',v+'%');
+rg.addEventListener('input',()=>set(rg.value));
+const looks={'02':['자연스러운 교정','f-nat','교정만 한 결과입니다. 흰색은 희게, 피부는 피부색으로. 모든 룩의 출발점입니다.'],
+'03':['틸앤오렌지','f-to','피부와 밝은 곳은 주황, 배경과 그림자는 청록. 인물이 배경에서 도드라집니다.'],
+'04':['따뜻한 필름','f-warm','노랑·갈색으로 밀고 검정을 살짝 띄워 부드럽게. 추억, 일상 브이로그에 어울립니다.'],
+'05':['차가운 무드','f-cool','파랑 쪽으로 밀고 채도를 낮춤. 긴장감, 새벽, 도시의 밤에 어울립니다.']};
+const af=document.getElementById('baAfter'),img=document.getElementById('baAfterImg'),fk=document.getElementById('baFake'),lab=document.getElementById('baLab'),desc=document.getElementById('baDesc');
+document.querySelectorAll('.looktabs button').forEach(b=>b.addEventListener('click',()=>{
+ const k=b.dataset.look,l=looks[k];
+ document.querySelectorAll('.looktabs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ af.classList.remove('missing');img.src='assets/L11/L11_C_'+k+'.webp';
+ fk.className='fake '+l[1];lab.innerHTML='L11_C_'+k+'<small>'+l[0]+'</small>';desc.textContent=l[2];
+}));
+}
+</script><script>
+{
+document.querySelectorAll('.vid video').forEach(v=>{
+ const miss=()=>v.parentNode.classList.add('missing');
+ v.addEventListener('error',miss);
+ setTimeout(()=>{if(v.networkState===3||v.error)miss()},1500);
+});
+const K='L11-form-v1';let store={};
+try{store=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){store={}}
+const saved=document.getElementById('saved');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(store));saved.textContent='자동 저장됨'}catch(e){saved.textContent='이 브라우저에서는 저장되지 않아요. 인쇄해서 쓰세요.'}};
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{
+ if(store[el.dataset.k])el.textContent=store[el.dataset.k];
+ el.addEventListener('input',()=>{store[el.dataset.k]=el.textContent;save()});
+});
+document.querySelectorAll('input[type=checkbox][data-k]').forEach(el=>{
+ el.checked=!!store[el.dataset.k];
+ el.addEventListener('change',()=>{store[el.dataset.k]=el.checked;save()});
+});
+document.getElementById('printBtn').addEventListener('click',()=>{try{window.print()}catch(e){}});
+const clearBtn=document.getElementById('clearBtn');
+clearBtn.addEventListener('click',()=>{
+ if(clearBtn.dataset.arm!=='1'){clearBtn.dataset.arm='1';clearBtn.textContent='한 번 더 누르면 모두 지워져요';setTimeout(()=>{clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기'},3000);return}
+ store={};try{localStorage.removeItem(K)}catch(e){}
+ document.querySelectorAll('[contenteditable][data-k]').forEach(el=>el.textContent='');
+ document.querySelectorAll('input[data-k]').forEach(el=>el.checked=false);
+ clearBtn.dataset.arm='';clearBtn.textContent='기록 비우기';saved.textContent='비웠어요';
+});
+}
+</script>
+</body>
+</html>
