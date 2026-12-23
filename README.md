@@ -2,7 +2,12 @@
 
 스마트폰 촬영부터 프리미어 프로 편집, 애프터 이펙트 모션까지, 입문자가 롱폼 1편과 쇼츠 3편을 완성하는 교안입니다.
 
-교안 보기: https://kangjinhozzio.github.io/video-course/
+## 접속 주소
+
+- 교안 보기: https://kangjinhozzio.github.io/video-course/
+- GitHub 저장소: https://github.com/KangJinHoZzio/video-course
+
+## 구성
 
 - `index.html`: 목차
 - `L01.html` ~ `L12.html`: 강별 교안
