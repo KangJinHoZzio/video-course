@@ -7,6 +7,10 @@
 - 교안 보기: https://kangjinhozzio.github.io/video-course/
 - GitHub 저장소: https://github.com/KangJinHoZzio/video-course
 
+| 교안 보기 | GitHub 저장소 |
+|:---:|:---:|
+| <a href="https://kangjinhozzio.github.io/video-course/"><img src="assets/qr-site.png" width="200" alt="교안 보기 QR 코드"></a> | <a href="https://github.com/KangJinHoZzio/video-course"><img src="assets/qr-repo.png" width="200" alt="GitHub 저장소 QR 코드"></a> |
+
 ## 구성
 
 - `index.html`: 목차
